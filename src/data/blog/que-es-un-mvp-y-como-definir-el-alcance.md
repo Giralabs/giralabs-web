@@ -5,7 +5,7 @@ description: "Qué es realmente un MVP, en qué se diferencia de una versión in
 date: "2026-09-08"
 tags: ["MVP", "Producto", "Estrategia"]
 readingTime: "7 min"
-image: "../../assets/blog/mvp_scope.webp"
+image: "/img/blog/mvp_scope.webp"
 ---
 
 "MVP" se ha convertido en una palabra comodín que cada uno usa como le conviene. Para unos es "la versión barata". Para otros, "la versión sin acabar". Para el proveedor que quiere cerrar el proyecto, es "todo lo que me has pedido, pero peor".
@@ -88,4 +88,4 @@ La fase de descubrimiento existe exactamente para esto. Antes de dar un precio, 
 
 Con frecuencia el resultado es un proyecto más pequeño —y por tanto más barato— que el que venía a pedir el cliente. No es generosidad: es que los proyectos pequeños se terminan y los grandes se atascan.
 
-Aplicamos exactamente esto en [Bipsy](/proyecto/bipsy), nuestro producto propio, ya publicado en el App Store, y lo contamos en abierto. Si estás definiendo el alcance de algo, [escríbenos](/contacto) y lo miramos juntos.
+Aplicamos exactamente esto en [Bipsy](/proyectos/bipsy), nuestro producto propio, ya publicado en el App Store, y lo contamos en abierto. Si estás definiendo el alcance de algo, [escríbenos](/contacto) y lo miramos juntos.

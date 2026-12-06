@@ -5,7 +5,7 @@ description: "Los errores más frecuentes al contratar el desarrollo de una apli
 date: "2026-09-17"
 tags: ["Aplicaciones móviles", "Contratación", "Producto"]
 readingTime: "8 min"
-image: "../../assets/blog/app_mistakes.webp"
+image: "/img/blog/app_mistakes.webp"
 ---
 
 Casi ninguno de los proyectos que salen mal lo hacen por un problema técnico. Salen mal por decisiones que se tomaron antes de escribir la primera línea de código, casi siempre con la mejor intención.
@@ -60,7 +60,7 @@ Se invierten meses y decenas de miles de euros en una app que nadie ha pedido. S
 
 **Cómo evitarlo:** habla con veinte usuarios potenciales antes de escribir código. No les preguntes si usarían tu app —todo el mundo dice que sí por educación—: pregúntales cómo resuelven hoy ese problema y qué les cuesta. Si nadie tiene el problema, no hay app que lo arregle.
 
-Es exactamente lo que hicimos con [Bipsy](/proyecto/bipsy) antes de construir nada: entrevistas con barberías y peluquerías sobre cómo gestionan hoy su agenda.
+Es exactamente lo que hicimos con [Bipsy](/proyectos/bipsy) antes de construir nada: entrevistas con barberías y peluquerías sobre cómo gestionan hoy su agenda.
 
 
 ## 7. Lanzar y desaparecer
@@ -78,4 +78,4 @@ Si te fijas, seis de los siete no son errores técnicos: son errores de expectat
 
 Por eso insistimos tanto en la fase de descubrimiento antes de dar un precio. No es burocracia: es donde se evitan estos siete.
 
-Si estás a punto de encargar una app y quieres una segunda opinión sobre el planteamiento —no sobre el código—, [escríbenos](/contacto). Y si quieres ver cómo estructuramos estos proyectos, está en [creación de aplicaciones móviles](/servicio/aplicaciones-moviles).
+Si estás a punto de encargar una app y quieres una segunda opinión sobre el planteamiento —no sobre el código—, [escríbenos](/contacto). Y si quieres ver cómo estructuramos estos proyectos, está en [creación de aplicaciones móviles](/estudio#servicios).

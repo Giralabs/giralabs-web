@@ -5,7 +5,7 @@ description: "Descubre qué es la ciberseguridad secure by design y cómo esta n
 date: "2026-06-16"
 tags: ["Ciberseguridad", "Secure by Design", "Software a medida"]
 readingTime: "8 min"
-image: "../../assets/blog/secure_by_design.webp"
+image: "/img/blog/secure_by_design.webp"
 ---
 
 El desarrollo de software empresarial ha cambiado radicalmente. Durante mucho tiempo, la ciberseguridad se percibió como un elemento secundario, un escudo añadido a la aplicación al final. En el contexto empresarial, era habitual encargar un desarrollo y, justo antes del lanzamiento, plantear la seguridad como un trámite menor: un certificado SSL, un plugin básico y confiar en la suerte.
@@ -49,7 +49,7 @@ Si está pensando en contratar la creación de una aplicación a medida, una int
 
 ## Cómo lo aplicamos en Giralabs
 
-En **Giralabs**, entendemos que la ciberseguridad no es un complemento cosmético, sino un pilar fundacional de la calidad de nuestra ingeniería. Cuando una pyme confía en nosotros para el [desarrollo de software a medida](/servicio/software-a-medida) o para acometer la [digitalización de empresas](/servicio/digitalizacion-empresas), aplicamos la filosofía de seguridad desde el diseño en cada decisión de desarrollo.
+En **Giralabs**, entendemos que la ciberseguridad no es un complemento cosmético, sino un pilar fundacional de la calidad de nuestra ingeniería. Cuando una pyme confía en nosotros para el [desarrollo de software a medida](/estudio#servicios) o para acometer la [digitalización de empresas](/estudio#servicios), aplicamos la filosofía de seguridad desde el diseño en cada decisión de desarrollo.
 
 Nuestra metodología incluye:
 

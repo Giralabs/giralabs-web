@@ -1,9 +1,0 @@
----
-import BlogIndex from '../../components/blog/BlogIndex.astro';
-
-export const prerender = true;
-
-const posts = Object.values(import.meta.glob('../../data/blog/en/*.md', { eager: true })) as any[];
----
-
-<BlogIndex posts={posts} lang="en" />

@@ -5,7 +5,7 @@ description: "Bipsy y Bipsy Business, nuestras dos apps de reservas para barber�
 date: "2026-11-16"
 tags: ["Bipsy", "Lanzamiento", "Apps móviles"]
 readingTime: "4 min"
-image: "../../assets/blog/bipsy-en-el-app-store.webp"
+image: "/img/blog/bipsy-en-el-app-store.webp"
 carousel: "bipsy-launch"
 carouselCaption: "El carrusel con el que lo anunciamos en Instagram (@bipsy_es). Usa las flechas o desliza para pasar de lámina."
 ---
@@ -39,4 +39,4 @@ Bipsy es nuestro producto, pero lo hemos construido exactamente como construimos
 - **Un solo código para iOS y Android.** Las dos apps están hechas en Flutter, así que llegar a Android no es empezar de cero, sino terminar de pulir y publicar.
 - **La tienda también es parte del producto.** Fichas, capturas, textos legales y la revisión de Apple llevan su tiempo, y conviene planificarlo desde el principio. Lo contamos en detalle en [cómo publicar una app en App Store y Google Play](/blog/publicar-app-store-google-play-requisitos-rechazos).
 
-Si quieres ver cómo está hecho por dentro, en la [página del proyecto](/proyecto/bipsy) tienes las pantallas reales, la hoja de ruta y el stack. Y si tienes una idea de app para tu empresa, [cuéntanosla](/contacto): es justo lo que hacemos.
+Si quieres ver cómo está hecho por dentro, en la [página del proyecto](/proyectos/bipsy) tienes las pantallas reales, la hoja de ruta y el stack. Y si tienes una idea de app para tu empresa, [cuéntanosla](/contacto): es justo lo que hacemos.

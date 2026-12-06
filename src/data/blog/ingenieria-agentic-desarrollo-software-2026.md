@@ -5,7 +5,7 @@ description: "Descubre cómo la ingeniería agéntica y los agentes autónomos d
 date: "2026-06-02"
 tags: ["IA", "Ingeniería agéntica", "Software a medida"]
 readingTime: "7 min"
-image: "../../assets/blog/agentic_engineering.webp"
+image: "/img/blog/agentic_engineering.webp"
 ---
 
 El desarrollo de software está viviendo la transformación más profunda de su historia. Si echamos la vista atrás, apenas unos años nos separan de la época en la que la Inteligencia Artificial en programación se limitaba a herramientas reactivas de autocompletado de código. En aquel entonces, soluciones como GitHub Copilot actuaban como una especie de corrector ortográfico avanzado: sugerían la siguiente línea de código o completaban una función predecible a partir de lo que el programador ya estaba escribiendo.
@@ -31,7 +31,7 @@ Esta capacidad para operar con un bucle de retroalimentación (escribir -> falla
 
 ## Qué gana una empresa que contrata software a medida hoy
 
-La incorporación de agentes autónomos al flujo de desarrollo redefine por completo la propuesta de valor para las empresas que deciden invertir en [servicios](/servicios) de desarrollo tecnológico. Las ventajas son inmediatas y tangibles:
+La incorporación de agentes autónomos al flujo de desarrollo redefine por completo la propuesta de valor para las empresas que deciden invertir en [servicios](/estudio#servicios) de desarrollo tecnológico. Las ventajas son inmediatas y tangibles:
 
 *   **Velocidad de entrega sin precedentes:** Tareas rutinarias de infraestructura, configuración inicial de bases de datos, escritura de pruebas repetitivas o migraciones de APIs que antes tomaban días o semanas, ahora se resuelven en cuestión de horas. Esto reduce el *Time-to-Market* de forma drástica, permitiendo lanzar Productos Mínimos Viables (MVPs) y nuevas funcionalidades al mercado mucho antes que la competencia.
 *   **Mayor enfoque en el valor de negocio:** Al liberar a los desarrolladores de la escritura manual de código genérico o repetitivo, los ingenieros pueden centrarse en lo que realmente importa para el éxito de la empresa: la arquitectura del sistema, la lógica de negocio compleja, la experiencia de usuario y la seguridad.
@@ -43,7 +43,7 @@ No obstante, esta aceleración tecnológica introduce un desafío crítico. La f
 
 Es tentador caer en la narrativa de que "la IA ya programa sola" y que los desarrolladores profesionales pronto no serán necesarios. Sin embargo, en 2026 la realidad del sector demuestra lo contrario: **el valor de un ingeniero de software senior es hoy más alto que nunca**, aunque su rol haya cambiado.
 
-Los agentes de IA, por muy avanzados que sean, carecen de ciertas capacidades humanas esenciales para el éxito de cualquier proyecto de [desarrollo de software a medida](/servicio/software-a-medida):
+Los agentes de IA, por muy avanzados que sean, carecen de ciertas capacidades humanas esenciales para el éxito de cualquier proyecto de [desarrollo de software a medida](/estudio#servicios):
 
 *   **Comprensión del contexto de negocio:** Un agente autónomo puede saber cómo estructurar una base de datos, pero no entiende por qué un cliente prefiere un flujo de compra simplificado o cómo las decisiones técnicas afectarán al modelo de negocio de la empresa a largo plazo.
 *   **Pensamiento arquitectónico a gran escala:** Los agentes de IA tienden a optimizar soluciones a nivel local (el archivo o módulo que están editando en ese momento). Sin embargo, carecen de la visión global necesaria para diseñar sistemas distribuidos, escalables y con alta disponibilidad que no colapsen bajo millones de peticiones.
@@ -54,7 +54,7 @@ En definitiva, la IA actúa como un motor de propulsión increíblemente potente
 
 ## Cómo lo aplicamos en Giralabs
 
-En **Giralabs**, entendemos que el futuro de la tecnología no reside en dar la espalda a la innovación, sino en liderarla con responsabilidad y criterio técnico. Por eso, hemos integrado la ingeniería agéntica en el corazón de nuestra metodología de desarrollo para la creación de [aplicaciones móviles](/servicio/aplicaciones-moviles) y plataformas web premium.
+En **Giralabs**, entendemos que el futuro de la tecnología no reside en dar la espalda a la innovación, sino en liderarla con responsabilidad y criterio técnico. Por eso, hemos integrado la ingeniería agéntica en el corazón de nuestra metodología de desarrollo para la creación de [aplicaciones móviles](/estudio#servicios) y plataformas web premium.
 
 No utilizamos la Inteligencia Artificial para sustituir el talento de nuestros ingenieros, sino para dotarles de superpoderes. Nuestros desarrolladores actúan como **directores y auditores de orquestas agénticas**: definen las especificaciones con rigor de ingeniería, guían a los agentes autónomos en la escritura de módulos específicos y someten cada línea de código generado a revisiones exhaustivas y pruebas rigurosas de seguridad.
 

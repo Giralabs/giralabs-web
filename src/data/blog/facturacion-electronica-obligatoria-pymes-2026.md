@@ -5,7 +5,7 @@ description: "Descubre cómo afectará la facturación electrónica obligatoria 
 date: "2026-07-01"
 tags: ["Digitalización", "Normativa", "Software a medida"]
 readingTime: "8 min"
-image: "../../assets/blog/electronic_invoicing.webp"
+image: "/img/blog/electronic_invoicing.webp"
 ---
 
 Durante la última década, la digitalización en el ámbito administrativo ha sido, para la gran mayoría de las pequeñas y medianas empresas españolas, un proceso progresivo y voluntario. Cada negocio avanzaba a su propio ritmo: algunos adoptaban herramientas en la nube para gestionar sus cuentas, mientras otros preferían seguir emitiendo facturas en formatos tradicionales o enviando archivos PDF simples por correo electrónico. Sin embargo, este escenario de digitalización a la carta está llegando a su fin. 
@@ -48,7 +48,7 @@ De este modo, lo que comienza como una adaptación obligatoria a una ley tributa
 
 En **Giralabs**, somos especialistas en transformar obligaciones complejas en soluciones tecnológicas sencillas y eficientes. Ayudamos a autónomos y pymes a superar la transición hacia la facturación electrónica sin complicaciones, diseñando herramientas a medida que se integren de forma natural en su día a día.
 
-A través de nuestro servicio de [digitalización de empresas](/servicio/digitalizacion-empresas) y el [desarrollo de software a medida](/servicio/software-a-medida), diseñamos soluciones robustas adaptadas a tu negocio:
+A través de nuestro servicio de [digitalización de empresas](/estudio#servicios) y el [desarrollo de software a medida](/estudio#servicios), diseñamos soluciones robustas adaptadas a tu negocio:
 *   **Integración de APIs de facturación:** Si ya cuentas con un sistema propio o una aplicación a medida, desarrollamos los módulos conectores necesarios para emitir y recibir facturas en los formatos estructurados legales, enlazándolos directamente con el sistema Verifactu.
 *   **Desarrollo de portales de facturación personalizados:** Creamos plataformas y paneles de control internos intuitivos desde donde puedes gestionar tus clientes, emitir facturas conformes a la ley y automatizar la relación con tu asesoría contable.
 *   **Soporte técnico y mantenimiento continuo:** Nos aseguramos de que el software de tu negocio se mantenga actualizado ante cualquier cambio legislativo futuro, para que no tengas que preocuparte por aspectos técnicos o normativos.

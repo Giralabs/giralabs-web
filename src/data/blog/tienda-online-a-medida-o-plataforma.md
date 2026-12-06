@@ -5,7 +5,7 @@ description: "Shopify, WooCommerce o e-commerce a medida: costes reales, comisio
 date: "2026-10-14"
 tags: ["E-commerce", "Tiendas online", "Estrategia"]
 readingTime: "8 min"
-image: "../../assets/blog/ecommerce_choice.webp"
+image: "/img/blog/ecommerce_choice.webp"
 ---
 
 Montar una tienda online tiene hoy tantas opciones que la parálisis es habitual. Y la conversación suele plantearse mal, como una guerra de plataformas: Shopify contra WooCommerce contra "hacérselo a medida".
@@ -87,4 +87,4 @@ Inconveniente: es más caro que una plantilla y necesitas a alguien que lo mante
 
 Y una recomendación general: si no estás seguro, **empieza con plataforma**. Migrar de plataforma a medida cuando el negocio ya funciona es una decisión informada. Empezar a medida sin saber si vas a vender es una apuesta cara.
 
-Si quieres que miremos tu caso concreto antes de decidir, [cuéntanoslo](/contacto). El detalle de cómo abordamos estos proyectos está en [tiendas online](/servicio/tiendas-online).
+Si quieres que miremos tu caso concreto antes de decidir, [cuéntanoslo](/contacto). El detalle de cómo abordamos estos proyectos está en [tiendas online](/estudio#servicios).

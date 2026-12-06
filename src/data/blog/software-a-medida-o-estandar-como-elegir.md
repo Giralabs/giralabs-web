@@ -5,7 +5,7 @@ description: "Criterios prácticos para decidir entre comprar software estándar
 date: "2026-07-14"
 tags: ["Software a medida", "Digitalización", "Estrategia"]
 readingTime: "8 min"
-image: "../../assets/blog/custom_vs_offtheshelf.webp"
+image: "/img/blog/custom_vs_offtheshelf.webp"
 ---
 
 Hay una conversación que se repite en casi todas las pymes que crecen: llevamos años apañándonos con hojas de cálculo y un programa que se nos ha quedado corto, ¿compramos algo o nos lo hacemos a medida?
@@ -74,4 +74,4 @@ Cuando alguien nos llama para un desarrollo a medida, la primera fase no es escr
 
 Perdemos horas de proyecto y ganamos una conversación honesta. A cinco años vista, sale mejor para todos.
 
-Si estás en esa duda ahora mismo, [cuéntanos el caso](/contacto) y lo miramos sin compromiso. Y si quieres ver cómo abordamos estos proyectos, tienes el detalle en [software a medida](/servicio/software-a-medida) y en [digitalización de empresas](/servicio/digitalizacion-empresas).
+Si estás en esa duda ahora mismo, [cuéntanos el caso](/contacto) y lo miramos sin compromiso. Y si quieres ver cómo abordamos estos proyectos, tienes el detalle en [software a medida](/estudio#servicios) y en [digitalización de empresas](/estudio#servicios).

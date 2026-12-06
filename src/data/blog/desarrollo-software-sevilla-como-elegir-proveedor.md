@@ -5,7 +5,7 @@ description: "Guía para elegir empresa de desarrollo de software en Sevilla: qu
 date: "2026-10-27"
 tags: ["Sevilla", "Desarrollo de software", "Contratación"]
 readingTime: "8 min"
-image: "../../assets/blog/sevilla_software.webp"
+image: "/img/blog/sevilla_software.webp"
 ---
 
 Contratar desarrollo de software se parece bastante a contratar una reforma. Pides tres presupuestos, te llegan tres números que se diferencian en un factor de cuatro, y no tienes forma evidente de saber cuál corresponde a un trabajo bien hecho. La diferencia es que en una reforma, al menos, ves la obra.
@@ -76,7 +76,7 @@ Cuando lo tengas, verás que la diferencia de precio casi siempre se explica por
 
 Aquí una cosa incómoda y honesta: buena parte del trabajo de desarrollo a medida está bajo acuerdo de confidencialidad. Un proveedor serio a menudo no puede enseñarte el software interno que ha construido para otra empresa.
 
-Eso no es excusa para no enseñar nada. Lo que sí puede hacer es explicarte el problema y la solución sin nombrar al cliente, enseñarte producto propio, o ponerte en contacto con alguien que dé referencias. En nuestro caso, lo que podemos abrir de par en par es [Bipsy](/proyecto/bipsy), nuestro producto propio: se ve cómo lo pensamos, cómo lo diseñamos y en qué punto está.
+Eso no es excusa para no enseñar nada. Lo que sí puede hacer es explicarte el problema y la solución sin nombrar al cliente, enseñarte producto propio, o ponerte en contacto con alguien que dé referencias. En nuestro caso, lo que podemos abrir de par en par es [Bipsy](/proyectos/bipsy), nuestro producto propio: se ve cómo lo pensamos, cómo lo diseñamos y en qué punto está.
 
 
 ## Preguntas para la primera reunión
@@ -92,4 +92,4 @@ Llévalas escritas. Las respuestas te van a decir más que cualquier presentaci�
 
 La sexta es la que más información da. Quien no ha rechazado nunca nada, acepta cualquier cosa.
 
-Si estás en ese punto y quieres una conversación sin compromiso, [cuéntanos qué tienes entre manos](/contacto). Y si quieres ver antes cómo enfocamos cada tipo de proyecto, están detallados en [nuestros servicios](/servicios).
+Si estás en ese punto y quieres una conversación sin compromiso, [cuéntanos qué tienes entre manos](/contacto). Y si quieres ver antes cómo enfocamos cada tipo de proyecto, están detallados en [nuestros servicios](/estudio#servicios).

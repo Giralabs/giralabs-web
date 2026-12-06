@@ -1,0 +1,351 @@
+---
+import Base from '../../layouts/Base.astro';
+import Footer from '../../components/Footer.astro';
+import Arrow from '../../components/Arrow.astro';
+import { POSTS, fmtDate } from '../../data/posts';
+
+const [featured, ...rest] = POSTS;
+const f = featured.frontmatter;
+const topics = Array.from(new Set(rest.map((p) => p.frontmatter.tags?.[0]).filter(Boolean))) as string[];
+---
+
+<Base
+  page="blog"
+  title="Blog"
+  description="El blog de Giralabs: ideas y guías sobre desarrollo de apps móviles, páginas web, software a medida, diseño e inteligencia artificial."
+>
+  <section class="bl-hero wrap" aria-labelledby="bl-title">
+    <p class="eyebrow muted" data-fade>Nuestras ideas</p>
+    <h1 id="bl-title" class="bl-hero__title" data-split data-stagger="0.06">Blog</h1>
+    <p class="lead bl-hero__sub" data-fade data-delay="0.3">
+      Contamos lo que aprendemos haciendo apps, webs y software: <span class="serif">precios, plazos, errores y decisiones, sin tecnicismos.</span>
+    </p>
+  </section>
+
+  <!-- Latest -->
+  <section class="bl-feat wrap" aria-label="Último artículo">
+    <a class="feat" href={`/blog/${f.slug}`} data-cursor="Leer">
+      <div class="feat__media" data-clip>
+        {f.image && <img src={f.image} alt="" width="1200" height="750" data-parallax="0.06" />}
+      </div>
+      <div class="feat__text" data-fade data-delay="0.2">
+        <p class="feat__meta"><span class="tag">Lo último</span><time datetime={f.date}>{fmtDate(f.date)}</time> · {f.readingTime} de lectura</p>
+        <h2 class="feat__title">{f.title}</h2>
+        <p class="feat__desc">{f.description}</p>
+        <span class="pill pill--dark">
+          <span class="roll"><span>Leer artículo</span><span>Leer artículo</span></span>
+          <Arrow />
+        </span>
+      </div>
+    </a>
+  </section>
+
+  <!-- All posts -->
+  <section class="section bl-list wrap" aria-labelledby="all-title">
+    <div class="bl-list__head">
+      <h2 id="all-title" class="h2" data-split>Todos los <span class="serif">artículos</span></h2>
+      <div class="chips" role="tablist" aria-label="Filtrar por tema" data-fade>
+        <button class="chip is-active" role="tab" aria-selected="true" data-topic="all">Todos <sup>{POSTS.length - 1}</sup></button>
+        {topics.map((t) => (
+          <button class="chip" role="tab" aria-selected="false" data-topic={t}>{t}</button>
+        ))}
+      </div>
+    </div>
+
+    <ul class="posts" role="list" data-posts>
+      {rest.map((p) => {
+        const m = p.frontmatter;
+        return (
+          <li class="post" data-topic={m.tags?.[0]} data-img={m.image}>
+            <a class="post__row" href={`/blog/${m.slug}`} data-cursor="Leer">
+              <time class="post__date" datetime={m.date}>{fmtDate(m.date, 'short')}</time>
+              <span class="post__title">{m.title}</span>
+              <span class="post__tag">{m.tags?.[0]}</span>
+              <span class="post__time">{m.readingTime}</span>
+              {m.image && <img class="post__thumb" src={m.image} alt="" loading="lazy" />}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <div class="bl-peek" data-peek aria-hidden="true"><img alt="" data-peek-img /></div>
+
+  <Footer />
+</Base>
+
+<script>
+  import { finePointer, reducedMotion } from '../../scripts/state';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  // Topic filter
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-topic].chip');
+  const posts = document.querySelectorAll<HTMLElement>('.post');
+  chips.forEach((c) =>
+    c.addEventListener('click', () => {
+      chips.forEach((o) => {
+        o.classList.toggle('is-active', o === c);
+        o.setAttribute('aria-selected', String(o === c));
+      });
+      const t = c.dataset.topic;
+      posts.forEach((p, i) => {
+        const show = t === 'all' || p.dataset.topic === t;
+        p.hidden = !show;
+        if (show && !reducedMotion) p.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: i * 25, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+      });
+      ScrollTrigger.refresh();
+    }),
+  );
+
+  // Cover that peeks out next to the pointer
+  const peek = document.querySelector<HTMLElement>('[data-peek]')!;
+  const peekImg = document.querySelector<HTMLImageElement>('[data-peek-img]')!;
+  if (finePointer) {
+    let x = 0, y = 0, tx = 0, ty = 0, on = false;
+    const loop = () => {
+      x += (tx - x) * 0.15;
+      y += (ty - y) * 0.15;
+      peek.style.transform = `translate3d(${x + 24}px, ${y - 90}px, 0) scale(${on ? 1 : 0.6})`;
+      requestAnimationFrame(loop);
+    };
+    loop();
+    window.addEventListener('pointermove', (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+    });
+    posts.forEach((p) => {
+      p.addEventListener('pointerenter', (e) => {
+        if (!on) {
+          x = tx = e.clientX;
+          y = ty = e.clientY;
+        }
+        if (p.dataset.img) peekImg.src = p.dataset.img;
+        on = true;
+        peek.classList.add('is-on');
+      });
+      p.addEventListener('pointerleave', () => {
+        on = false;
+        peek.classList.remove('is-on');
+      });
+    });
+  }
+</script>
+
+<style>
+  .bl-hero {
+    padding-top: calc(var(--header-h) + 3rem);
+    padding-bottom: clamp(2rem, 4vw, 3.5rem);
+  }
+  .bl-hero__title {
+    margin: 0.6rem 0 0;
+    font-size: clamp(6rem, 22vw, 22rem);
+    line-height: 0.82;
+    letter-spacing: -0.075em;
+    font-weight: 450;
+  }
+  .bl-hero__sub {
+    max-width: 30ch;
+    margin-top: 1.6rem;
+  }
+
+  .feat {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+  }
+  .feat__media {
+    aspect-ratio: 16 / 10;
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--bg-2);
+  }
+  .feat__media img {
+    width: 100%;
+    height: 112%;
+    object-fit: cover;
+    transition: scale 1.4s var(--ease);
+  }
+  .feat:hover .feat__media img {
+    scale: 1.05;
+  }
+  .feat__text {
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+  }
+  .feat__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--ink-2);
+  }
+  .tag {
+    padding: 0.3rem 0.7rem;
+    border-radius: 99px;
+    background: var(--apricot);
+    color: var(--ink);
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+  .feat__title {
+    margin: 0;
+    font-size: clamp(2rem, 3.8vw, 3.6rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    font-weight: 450;
+  }
+  .feat__desc {
+    margin: 0;
+    color: var(--ink-2);
+    max-width: 44ch;
+  }
+
+  .bl-list__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    max-width: 44rem;
+    justify-content: flex-end;
+  }
+  .chip {
+    height: 2.1rem;
+    padding: 0 0.9rem;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: background 0.4s var(--ease), color 0.4s, box-shadow 0.4s;
+  }
+  .chip:hover {
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+  .chip.is-active {
+    background: var(--ink);
+    color: var(--white);
+  }
+  .chip sup {
+    font-size: 0.65em;
+  }
+
+  .posts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .post {
+    border-bottom: 1px solid var(--line);
+  }
+  .post[hidden] {
+    display: none;
+  }
+  .post__row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr) 13rem 4rem;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    transition: padding 0.6s var(--ease), color 0.4s;
+  }
+  .post__date,
+  .post__time {
+    font-size: 0.8rem;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .post__time {
+    text-align: right;
+  }
+  .post__title {
+    font-size: clamp(1.25rem, 2vw, 1.9rem);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+  .post__tag {
+    font-size: 0.78rem;
+    color: var(--ink-2);
+  }
+  .post__thumb {
+    display: none;
+  }
+  @media (hover: hover) {
+    .post__row:hover {
+      padding-left: 1rem;
+    }
+    .posts:hover .post__row:not(:hover) {
+      color: var(--ink-3);
+    }
+  }
+
+  .bl-peek {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 60;
+    width: 15rem;
+    aspect-ratio: 16 / 11;
+    border-radius: 14px;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s var(--ease);
+    box-shadow: 0 30px 60px -24px rgba(20, 10, 5, 0.45);
+  }
+  .bl-peek.is-on {
+    opacity: 1;
+  }
+  .bl-peek img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 860px) {
+    .feat {
+      grid-template-columns: 1fr;
+    }
+    .chips {
+      justify-content: flex-start;
+    }
+    .post__row {
+      grid-template-columns: minmax(0, 1fr) 5.5rem;
+      grid-template-areas: 'title thumb' 'meta thumb';
+      gap: 0.4rem 1rem;
+      align-items: start;
+    }
+    .post__title {
+      grid-area: title;
+    }
+    .post__date {
+      grid-area: meta;
+    }
+    .post__tag,
+    .post__time {
+      display: none;
+    }
+    .post__thumb {
+      display: block;
+      grid-area: thumb;
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .bl-peek {
+      display: none;
+    }
+  }
+</style>

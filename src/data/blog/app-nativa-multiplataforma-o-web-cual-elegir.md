@@ -5,7 +5,7 @@ description: "Diferencias reales entre app nativa, multiplataforma con Flutter y
 date: "2026-08-12"
 tags: ["Aplicaciones móviles", "Flutter", "Arquitectura"]
 readingTime: "8 min"
-image: "../../assets/blog/native_vs_cross.webp"
+image: "/img/blog/native_vs_cross.webp"
 ---
 
 Casi todas las conversaciones sobre desarrollo móvil empiezan mal: alguien ya ha decidido la tecnología antes de definir el problema. Llega el "quiero una app en Flutter" o el "tiene que ser nativa" sin que nadie haya preguntado quién va a usarla, cada cuánto y para qué.
@@ -50,7 +50,7 @@ Y esto cubre a la mayoría de los proyectos empresariales. Necesitas estar en la
 
 Flutter, en concreto, funciona muy bien cuando el diseño es propio y consistente entre plataformas, que es lo que suele querer una marca. Un equipo, un código, y la interfaz se ve exactamente igual en los dos sistemas porque Flutter dibuja sus propios componentes.
 
-Es lo que usamos en la mayoría de proyectos y también en [Bipsy](/proyecto/bipsy), nuestro producto propio, precisamente porque son dos aplicaciones conectadas y mantener cuatro bases de código nativas sería inviable.
+Es lo que usamos en la mayoría de proyectos y también en [Bipsy](/proyectos/bipsy), nuestro producto propio, precisamente porque son dos aplicaciones conectadas y mantener cuatro bases de código nativas sería inviable.
 
 ### Elige nativo si...
 
@@ -88,4 +88,4 @@ No es irreversible, pero es caro. Cambiar de PWA a app suele ser asumible porque
 
 Por eso merece la pena dedicar tiempo a la decisión antes de escribir la primera línea. En nuestros proyectos esa conversación ocurre en la fase de descubrimiento, y a veces termina con nosotros recomendando algo más barato de lo que el cliente venía a pedir.
 
-Si estás en ese punto, [hablemos](/contacto) antes de que la decisión esté tomada. Y si quieres ver el detalle de cómo trabajamos el [desarrollo de aplicaciones móviles](/servicio/aplicaciones-moviles), ahí está explicado fase por fase.
+Si estás en ese punto, [hablemos](/contacto) antes de que la decisión esté tomada. Y si quieres ver el detalle de cómo trabajamos el [desarrollo de aplicaciones móviles](/estudio#servicios), ahí está explicado fase por fase.

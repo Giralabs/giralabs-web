@@ -5,7 +5,7 @@ description: "Guía práctica para dejar el cuaderno y el WhatsApp en la gestió
 date: "2026-08-27"
 tags: ["Digitalización", "Reservas", "Bipsy"]
 readingTime: "8 min"
-image: "../../assets/blog/booking_salon.webp"
+image: "/img/blog/booking_salon.webp"
 ---
 
 Si tienes una barbería, una peluquería o un centro de estética, esta escena te va a sonar. Estás con un cliente en la silla, tijeras en la mano, y suena el teléfono. No puedes cogerlo. Media hora después ves un WhatsApp de las once de la noche preguntando si queda hueco el jueves. Contestas al día siguiente y ya no le viene bien.
@@ -53,7 +53,7 @@ Dos cosas que conviene mirar con lupa antes de firmar:
 
 Tiene sentido cuando tu operativa es particular: varios locales, servicios encadenados, cabinas o recursos compartidos, integración con tu TPV o tu facturación. No es la opción por defecto para un salón con dos profesionales, y quien te diga lo contrario te está vendiendo algo que no necesitas.
 
-En [Giralabs](/servicio/digitalizacion-empresas) hacemos estos desarrollos, y también decimos que no cuando el caso no lo justifica.
+En [Giralabs](/estudio#servicios) hacemos estos desarrollos, y también decimos que no cuando el caso no lo justifica.
 
 
 ## Cómo elegir sin equivocarte
@@ -82,8 +82,8 @@ Y avisa a tu clientela habitual con un cartel y un mensaje. La gente no adopta l
 
 ## En qué estamos trabajando nosotros
 
-Todo esto no lo escribimos desde fuera. Hemos creado **[Bipsy](/proyecto/bipsy)**, un ecosistema de reservas pensado exactamente para este tipo de negocio: una app para que el cliente encuentre el salón y reserve en dos toques, y **Bipsy Business** para que tú veas la agenda del día entera en el móvil y confirmes con un gesto.
+Todo esto no lo escribimos desde fuera. Hemos creado **[Bipsy](/proyectos/bipsy)**, un ecosistema de reservas pensado exactamente para este tipo de negocio: una app para que el cliente encuentre el salón y reserve en dos toques, y **Bipsy Business** para que tú veas la agenda del día entera en el móvil y confirmes con un gesto.
 
 Las dos apps **ya están en el App Store**, y la versión de Android llega en unas semanas. Cada decisión que tomamos salió de conversaciones con barberías y peluquerías reales sobre cómo gestionan hoy su día a día.
 
-Si tienes un salón, el primer mes de Bipsy Business es gratis. Tienes todos los detalles en la [página de Bipsy](/proyecto/bipsy), y si prefieres hablarlo antes, [escríbenos directamente](/contacto).
+Si tienes un salón, el primer mes de Bipsy Business es gratis. Tienes todos los detalles en la [página de Bipsy](/proyectos/bipsy), y si prefieres hablarlo antes, [escríbenos directamente](/contacto).

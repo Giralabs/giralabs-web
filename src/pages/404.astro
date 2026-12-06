@@ -1,375 +1,55 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.astro';
-import { translations } from '../i18n/translations';
-import Footer from '../components/Footer.astro';
-
-Astro.response.status = 404;
-
-export const prerender = true;
-const lang = 'es';
-const T = translations[lang];
-
-const localizedPath = (path: string) => {
-  if (lang === 'en') {
-    if (path === '/') return '/en/';
-    if (path.startsWith('/en/')) return path;
-    return `/en${path}`;
-  }
-  return path;
-};
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
 ---
 
-<Layout
-  title={`${T.error_404_meta_title} | Giralabs`}
-  description={T.error_404_meta_description}
-  noindex
-  lang={lang}
->
-
-
-  <!-- Navbar -->
-  <Navbar lang={lang} />
-
-  <!-- ==================== 404 ERROR CONTENT ==================== -->
-  <main class="error-container">
-    <section class="error-wrapper reveal">
-      <div class="error-glass-card">
-        <div class="card-border"></div>
-        <div class="card-effects">
-          <div class="card-spotlight"></div>
-          <div class="card-sweep"></div>
-        </div>
-
-        <div class="card-inner">
-          <!-- Widget: CSS Glitching 404 Graphic -->
-          <div class="widget-container">
-            <div class="glitch-widget">
-              <span class="glitch-number shadow-text" aria-hidden="true">404</span>
-              <span class="glitch-number main-text">404</span>
-              <span class="glitch-number accent-text" aria-hidden="true">404</span>
-            </div>
-            <div class="radar-ping"></div>
-          </div>
-
-          <h1 class="error-subtitle" data-i18n="error_404_subtitle">{T.error_404_subtitle}</h1>
-          <p class="error-desc" data-i18n="error_404_desc">{T.error_404_desc}</p>
-
-          <div class="error-actions">
-            <a href={localizedPath("/")} class="cta-primary home-btn" data-i18n="error_404_btn">
-              {T.error_404_btn}
-            </a>
-            <a href={localizedPath("/servicios")} class="cta-secondary services-btn" data-i18n="nav_services_all">
-              {T.nav_services_all}
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <Footer lang={lang} />
-
-  <!-- ==================== INTERACTION SCRIPTS ==================== -->
-  <script>
-    import { initSpotlight } from '../lib/spotlight';
-    // Pointer-following spotlight: rect cached on entry, one write per frame
-    initSpotlight('.error-glass-card');
-
-    // Trigger visual scroll animations
-    const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
-    // A ratio threshold measures a share of the target's own height, and these
-    // reveal targets are whole sections that are often taller than the viewport,
-    // so the share could never be met and the section stayed invisible. The
-    // negative bottom rootMargin is what delays the reveal until it is properly
-    // in view.
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
-    revealEls.forEach(el => observer.observe(el));
-  </script>
-</Layout>
+<Base page="404" title="Página no encontrada" description="La página que buscas no existe o ha cambiado de sitio.">
+  <section class="nf wrap">
+    <p class="eyebrow muted">Error 404</p>
+    <h1 class="nf__title" data-split data-stagger="0.08">404<span class="serif">/</span>perdida</h1>
+    <img class="nf__capsule" src="/img/brand/capsule.webp" alt="" width="600" height="630" />
+    <p class="lead nf__lead">Esta página se ha ido de paseo. <span class="serif">Quizá te interese alguna de estas:</span></p>
+    <div class="nf__links">
+      <a class="pill pill--dark" href="/"><span class="roll"><span>Volver al inicio</span><span>Volver al inicio</span></span><Arrow /></a>
+      <a class="pill" href="/proyectos"><span class="roll"><span>Ver nuestro trabajo</span><span>Ver nuestro trabajo</span></span><Arrow /></a>
+    </div>
+  </section>
+</Base>
 
 <style>
-  /* ========================================
-     GLOBAL STYLES & ACCENTS
-     ======================================== */
-
-  /* ========================================
-     CONTAINER LAYOUT
-     ======================================== */
-  .error-container {
+  .nf {
     position: relative;
-    z-index: 2;
-    min-height: calc(100vh - 120px); /* Fill screen minus navbar/footer spaces */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8rem 2rem 5rem;
-  }
-
-  .error-wrapper {
-    width: 100%;
-    max-width: 580px;
-  }
-
-  .error-glass-card {
-    position: relative;
-    border-radius: 32px;
-    background: rgba(255, 255, 255, 0.35);
-    backdrop-filter: blur(24px) saturate(180%);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
-    overflow: hidden;
-    box-shadow: 
-      0 12px 40px rgba(0,0,0,0.03),
-      0 0 0 0.5px rgba(0,0,0,0.02) inset,
-      0 1px 0 rgba(255,255,255,0.7) inset;
-    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease;
-  }
-
-  .error-glass-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 
-      0 18px 45px rgba(0,0,0,0.05),
-      0 0 0 0.5px rgba(0,0,0,0.01) inset,
-      0 1px 0 rgba(255,255,255,0.85) inset;
-  }
-
-  .card-border {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    border-radius: 32px;
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    z-index: 2;
-  }
-
-  .card-effects {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    overflow: hidden;
-    border-radius: 32px;
-  }
-
-  .card-spotlight {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    background: radial-gradient(350px circle at var(--mx, 0px) var(--my, 0px), rgba(0,0,0,0.03) 0%, rgba(255,255,255,0.2) 60%, transparent 100%);
-    transition: opacity 0.5s ease;
-  }
-
-  .error-glass-card:hover .card-spotlight {
-    opacity: 1;
-  }
-
-  .card-sweep {
-    position: absolute;
-    top: 0;
-    left: -150%;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(
-      to right,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.25) 50%,
-      rgba(255, 255, 255, 0) 100%
-    );
-    transform: skewX(-25deg);
-    pointer-events: none;
-    transition: none;
-    z-index: 1;
-  }
-
-  .error-glass-card:hover .card-sweep {
-    animation: shine 1.2s cubic-bezier(0.25, 1, 0.5, 1);
-  }
-
-  @keyframes shine {
-    100% {
-      left: 150%;
-    }
-  }
-
-  .card-inner {
-    position: relative;
-    z-index: 2;
-    padding: 5rem 4rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    justify-items: center;
     text-align: center;
+    gap: 1.5rem;
+    padding-block: 7rem;
+    overflow: hidden;
   }
-
-  /* ========================================
-     GLITCH 404 WIDGET
-     ======================================== */
-  .widget-container {
-    position: relative;
-    height: 100px;
-    width: 100%;
-    margin-bottom: 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .nf__title {
+    margin: 0;
+    font-size: clamp(5rem, 18vw, 18rem);
+    line-height: 0.85;
+    letter-spacing: -0.07em;
+    font-weight: 450;
   }
-
-  .glitch-widget {
-    position: relative;
-    font-size: 5.5rem;
-    font-weight: 950;
-    letter-spacing: -0.05em;
-    line-height: 1;
-    font-family: inherit;
-    user-select: none;
-  }
-
-  .glitch-number {
+  .nf__capsule {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-  }
-
-  .main-text {
-    color: #000;
-    z-index: 2;
-  }
-
-  .shadow-text {
-    color: rgba(255, 138, 101, 0.65); /* Peach/Apricot shadow */
-    z-index: 1;
-    transform: translate(-53%, -48%);
-    animation: glitch-left 3s infinite linear alternate-reverse;
-  }
-
-  .accent-text {
-    color: rgba(107, 114, 128, 0.35); /* Grey shadow */
-    z-index: 0;
-    transform: translate(-47%, -52%);
-    animation: glitch-right 3s infinite linear alternate-reverse;
-  }
-
-  @keyframes glitch-left {
-    0%, 100% { transform: translate(-53%, -48%); }
-    50% { transform: translate(-55%, -46%) skewX(-5deg); }
-    80% { transform: translate(-52%, -50%); }
-  }
-
-  @keyframes glitch-right {
-    0%, 100% { transform: translate(-47%, -52%); }
-    50% { transform: translate(-45%, -54%) skewX(5deg); }
-    80% { transform: translate(-48%, -48%); }
-  }
-
-  .radar-ping {
-    position: absolute;
-    width: 130px;
-    height: 130px;
-    border-radius: 50%;
-    border: 1px solid rgba(0,0,0,0.02);
-    animation: radar 4s infinite linear;
+    width: clamp(120px, 16vw, 240px);
+    top: 18%;
+    right: 12%;
+    animation: float 6s ease-in-out infinite;
     pointer-events: none;
   }
-
-  @keyframes radar {
-    0% { transform: scale(0.6); opacity: 0; }
-    30% { opacity: 0.8; }
-    100% { transform: scale(1.4); opacity: 0; }
+  .nf__lead {
+    max-width: 26ch;
   }
-
-  /* ========================================
-     ERROR TEXTS
-     ======================================== */
-  .error-subtitle {
-    font-size: clamp(1.4rem, 4vw, 1.8rem);
-    font-weight: 800;
-    color: #000;
-    margin: 0 0 0.8rem;
-    letter-spacing: -0.035em;
-  }
-
-  .error-desc {
-    font-size: 0.95rem;
-    color: rgba(0,0,0,0.55);
-    line-height: 1.6;
-    max-width: 440px;
-    margin: 0 0 2.5rem;
-  }
-
-  .error-actions {
+  .nf__links {
     display: flex;
-    justify-content: center;
-    gap: 1.2rem;
     flex-wrap: wrap;
-  }
-
-  .home-btn {
-    background: rgba(20, 20, 20, 0.82) !important;
-    backdrop-filter: blur(24px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    color: #fff !important;
-    padding: 0.9rem 2.2rem !important;
-    font-size: 0.8rem !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.04em !important;
-    border-radius: 100px !important;
-    box-shadow:
-      0 4px 20px rgba(0, 0, 0, 0.12),
-      0 1px 0 rgba(255, 255, 255, 0.12) inset !important;
-    transition: background 0.25s ease, border-color 0.25s, color 0.25s, transform 0.25s, box-shadow 0.25s !important;
-  }
-
-  .home-btn:hover {
-    background: rgba(0, 0, 0, 0.95) !important;
-    border-color: rgba(255, 255, 255, 0.2) !important;
-    color: #fff !important;
-    transform: translateY(-2px) !important;
-    box-shadow:
-      0 10px 28px rgba(0, 0, 0, 0.2),
-      0 1px 0 rgba(255, 255, 255, 0.18) inset !important;
-  }
-
-  .services-btn {
-    background: rgba(255, 255, 255, 0.4) !important;
-    backdrop-filter: blur(24px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-    border: 1px solid rgba(0, 0, 0, 0.08) !important;
-    color: #000 !important;
-    padding: 0.9rem 2.2rem !important;
-    font-size: 0.8rem !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.04em !important;
-    border-radius: 100px !important;
-    box-shadow:
-      0 4px 20px rgba(0, 0, 0, 0.02),
-      0 1px 0 rgba(255, 255, 255, 0.6) inset !important;
-    transition: background 0.25s ease, border-color 0.25s, color 0.25s, transform 0.25s, box-shadow 0.25s !important;
-  }
-
-  .services-btn:hover {
-    background: rgba(255, 255, 255, 0.75) !important;
-    border-color: rgba(0, 0, 0, 0.15) !important;
-    color: #000 !important;
-    transform: translateY(-2px) !important;
-    box-shadow:
-      0 10px 28px rgba(0, 0, 0, 0.05),
-      0 1px 0 rgba(255, 255, 255, 0.8) inset !important;
-  }
-
-  /* ========================================
-     RESPONSIVE BREAKPOINTS
-     ======================================== */
-  @media (max-width: 600px) {
-    .error-container { padding: 6rem 1.5rem 4rem; }
-    .card-inner { padding: 4rem 2rem; }
-    .glitch-widget { font-size: 4rem; }
+    justify-content: center;
+    gap: 0.5rem;
   }
 </style>

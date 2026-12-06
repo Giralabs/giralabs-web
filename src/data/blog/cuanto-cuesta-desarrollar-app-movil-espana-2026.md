@@ -5,7 +5,7 @@ description: "Qué cuesta realmente desarrollar una aplicación móvil en Españ
 date: "2026-07-29"
 tags: ["Aplicaciones móviles", "Presupuestos", "Desarrollo de software"]
 readingTime: "9 min"
-image: "../../assets/blog/app_cost_2026.webp"
+image: "/img/blog/app_cost_2026.webp"
 ---
 
 Es la primera pregunta de casi cualquier conversación: **¿cuánto me va a costar la app?** Y la respuesta honesta incomoda, porque depende. Pero "depende" no sirve para decidir, así que en este artículo vamos a hacer lo contrario: explicar de dónde sale cada euro de un presupuesto de desarrollo móvil, dar rangos concretos del mercado español en 2026 y darte criterios para juzgar si una oferta que tienes encima de la mesa tiene sentido.
@@ -82,10 +82,10 @@ Cuando tengas varias ofertas delante, estas preguntas separan el grano de la paj
 
 ## Por qué trabajamos con presupuesto cerrado
 
-En [Giralabs](/servicios) hacemos primero una fase corta de descubrimiento y solo después damos precio. No es por burocracia: es la única forma honesta de comprometernos con una cifra. Si damos un número antes de entender el alcance técnico, o nos equivocamos nosotros y lo pagamos, o te lo cobramos a ti en forma de "esto no estaba incluido".
+En [Giralabs](/estudio#servicios) hacemos primero una fase corta de descubrimiento y solo después damos precio. No es por burocracia: es la única forma honesta de comprometernos con una cifra. Si damos un número antes de entender el alcance técnico, o nos equivocamos nosotros y lo pagamos, o te lo cobramos a ti en forma de "esto no estaba incluido".
 
 Preferimos la conversación incómoda del principio a la sorpresa del final.
 
-Si estás valorando desarrollar una aplicación y quieres una estimación con los pies en el suelo, [cuéntanos qué tienes en mente](/contacto). Y si quieres ver cómo aplicamos esto a nuestro propio producto, hemos construido [Bipsy](/proyecto/bipsy) en abierto, ya disponible en el App Store: qué decidimos, por qué y en qué orden.
+Si estás valorando desarrollar una aplicación y quieres una estimación con los pies en el suelo, [cuéntanos qué tienes en mente](/contacto). Y si quieres ver cómo aplicamos esto a nuestro propio producto, hemos construido [Bipsy](/proyectos/bipsy) en abierto, ya disponible en el App Store: qué decidimos, por qué y en qué orden.
 
-Puedes profundizar también en cómo abordamos la [creación de aplicaciones móviles](/servicio/aplicaciones-moviles) y qué incluye cada fase.
+Puedes profundizar también en cómo abordamos la [creación de aplicaciones móviles](/estudio#servicios) y qué incluye cada fase.

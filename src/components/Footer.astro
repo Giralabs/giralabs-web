@@ -1,194 +1,197 @@
 ---
-import { getImage } from "astro:assets";
-import { translations } from "../i18n/translations";
-import combinationMark from "../assets/combination_marks/combinationmark_apricot_vertical_nobackground.avif";
-import { getLocalizedPath } from "../lib/paths";
-
-// Painted at 110px wide; the master is 1849px. 2x is plenty here.
-const footerMark = await getImage({ src: combinationMark, format: 'webp', width: 220 });
-
-interface Props {
-  lang?: string;
-}
-
-const { lang = "es" } = Astro.props;
-const T = translations[lang];
-
-// Helper to localize paths based on the current lang
-const localizedPath = (path: string) => getLocalizedPath(path, lang);
+import Arrow from './Arrow.astro';
+import { SITE, NAV } from '../data/site';
+interface Props { cta?: boolean }
+const { cta = true } = Astro.props;
 ---
 
-<footer class="site-footer" id="footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <!-- height matches the real 1849x1384 aspect ratio: the old 38 reserved the
-           wrong box and shifted the footer once the image decoded -->
-      <img
-        src={footerMark.src}
-        alt="Giralabs"
-        class="footer-logo"
-        width="110"
-        height="82"
-        loading="lazy"
-        decoding="async"
-      />
-    </div>
-    <nav aria-label={lang === 'en' ? 'Footer' : 'Pie de página'}>
-      <ul class="footer-links" role="list">
-        <li>
-          <a
-            href={localizedPath("/servicios")}
-            class="footer-link"
-            data-i18n="nav_services">{T.nav_services}</a>
-        </li>
-        <li>
-          <a
-            href={localizedPath("/#projects")}
-            class="footer-link"
-            data-i18n="nav_projects">{T.nav_projects}</a>
-        </li>
-        <li>
-          <a href={localizedPath("/nosotros")} class="footer-link" data-i18n="nav_about"
-            >{T.nav_about}</a>
-        </li>
-        <li>
-          <a href={localizedPath("/blog")} class="footer-link" data-i18n="nav_blog"
-            >{T.nav_blog}</a>
-        </li>
-        <li>
-          <a href={localizedPath("/empleo")} class="footer-link" data-i18n="nav_careers"
-            >{T.nav_careers}</a>
-        </li>
-        <li>
-          <a
-            href={localizedPath("/contacto")}
-            class="footer-link"
-            data-i18n="footer_contact">{T.footer_contact}</a>
-        </li>
-        <li>
-          <a href="tel:+34601802122" class="footer-link">+34 601 80 21 22</a>
-        </li>
-      </ul>
-    </nav>
-    <div class="footer-bottom">
-      <span class="footer-tagline" data-i18n="footer_tagline"
-        >{T.footer_tagline}</span
-      >
-      <div class="footer-bottom-links">
-        <a href={localizedPath("/legal")} class="footer-sublink" data-i18n="footer_legal">{T.footer_legal}</a>
-        <span class="footer-sublink-sep" aria-hidden="true">•</span>
-        <a href={localizedPath("/privacidad")} class="footer-sublink" data-i18n="footer_privacy">{T.footer_privacy}</a>
-        <span class="footer-sublink-sep" aria-hidden="true">•</span>
-        <a href={localizedPath("/accesibilidad")} class="footer-sublink" data-i18n="footer_accessibility">{T.footer_accessibility}</a>
+<footer class="footer">
+  {cta && (
+    <section class="footer__cta" aria-label="Contacto">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          {[0, 1].map(() => (
+            <span class="marquee__item">
+              ¿Hablamos? <img src="/img/brand/capsule.webp" alt="" width="90" height="94" loading="lazy" /> <span class="serif">Cuéntanos tu idea</span> <img src="/img/brand/capsule.webp" alt="" width="90" height="94" loading="lazy" />
+            </span>
+          ))}
+        </div>
       </div>
-      <span class="footer-rights" data-i18n="footer_rights"
-        >{T.footer_rights}</span
-      >
+      <div class="footer__cta-row wrap">
+        <p class="body-l" data-fade>Te respondemos en menos de 24 horas.<br />Sin compromiso y sin tecnicismos.</p>
+        <a class="pill pill--dark pill--lg" href="/contacto" data-magnetic="0.25">
+          <span class="roll"><span>Empezar un proyecto</span><span>Empezar un proyecto</span></span>
+          <Arrow />
+        </a>
+      </div>
+    </section>
+  )}
+
+  <div class="footer__main wrap">
+    <div class="footer__cols">
+      <div class="footer__col">
+        <p class="eyebrow muted">Navegación</p>
+        {NAV.map((n) => <a class="u-link" href={n.href}>{n.label}</a>)}
+      </div>
+      <div class="footer__col">
+        <p class="eyebrow muted">Contacto</p>
+        <a class="u-link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <a class="u-link" href={SITE.phoneHref}>{SITE.phone}</a>
+        <span>Sevilla, España</span>
+      </div>
+      <div class="footer__col">
+        <p class="eyebrow muted">Social</p>
+        {SITE.socials.map((s) => <a class="u-link" href={s.href} target="_blank" rel="noopener">{s.label}</a>)}
+      </div>
+      <div class="footer__col">
+        <p class="eyebrow muted">Legal</p>
+        <a class="u-link" href={`${SITE.origin}/legal`}>Aviso legal</a>
+        <a class="u-link" href={`${SITE.origin}/privacidad`}>Privacidad</a>
+        <a class="u-link" href={`${SITE.origin}/accesibilidad`}>Accesibilidad</a>
+      </div>
+    </div>
+
+    <div class="footer__brand" aria-hidden="true">
+      <span>gira</span><span class="serif">labs</span><sup>®</sup>
+    </div>
+
+    <div class="footer__bottom">
+      <span>©2026 Giralabs Estudio de Software S.L.</span>
+      <span>Hecho en Sevilla · <span data-clock>--:--</span></span>
+      <button class="u-link" type="button" data-top>Volver arriba ↑</button>
     </div>
   </div>
 </footer>
 
+<script>
+  document.querySelectorAll('[data-top]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const l = (window as any).__lenis;
+      l ? l.scrollTo(0, { duration: 2 }) : window.scrollTo({ top: 0, behavior: 'smooth' });
+    }),
+  );
+</script>
+
 <style>
-  .site-footer {
+  .footer {
     position: relative;
-    z-index: 1;
-    padding: 3rem 2rem;
-    border-top: 1px solid rgba(0, 0, 0, 0.06);
-    background-color: #F0EFEA;
+    z-index: 2;
+    background: var(--ink);
+    color: var(--white);
+    border-radius: 28px 28px 0 0;
+    overflow: hidden;
+    margin-top: -28px;
   }
-
-  .footer-inner {
-    max-width: 1100px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
+  .footer__cta {
+    padding-top: clamp(4rem, 9vw, 8rem);
   }
-
-  .footer-brand {
-    display: flex;
-    align-items: center;
-  }
-
-  .footer-logo {
-    width: 110px;
-    height: auto;
-    opacity: 0.6;
-    filter: grayscale(30%);
-  }
-
-  .footer-links {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    gap: 1.8rem;
-    flex-wrap: wrap;
-  }
-
-  /* Footer greys were #888 / #bbb on the paper background (3.1:1 and 1.7:1);
-     these clear WCAG AA while staying visibly quieter than body text */
-  .footer-link {
-    font-size: 0.82rem;
-    font-weight: 400;
-    color: var(--ink-muted);
-    text-decoration: none;
-    transition: color 0.2s ease;
-    display: inline-block;
-    padding: 0.3rem 0;
-  }
-
-  .footer-link:hover {
-    color: #000;
-  }
-
-  .footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid rgba(0, 0, 0, 0.05);
-  }
-
-  .footer-tagline,
-  .footer-rights {
-    font-size: 0.78rem;
-    color: var(--ink-subtle);
-    font-weight: 400;
-  }
-
-  .footer-bottom-links {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .footer-sublink {
-    font-size: 0.76rem;
-    color: var(--ink-subtle);
-    text-decoration: none;
-    transition: color 0.2s ease;
-  }
-
-  .footer-sublink:hover {
-    color: #000;
-  }
-
-  .footer-sublink-sep {
-    font-size: 0.7rem;
-    color: #b5b5b5;
+  .marquee {
+    overflow: hidden;
+    white-space: nowrap;
     user-select: none;
   }
-
-  @media (max-width: 600px) {
-    .footer-bottom {
-      flex-direction: column;
-      text-align: center;
-      gap: 1rem;
+  .marquee__track {
+    display: inline-flex;
+    animation: marquee 26s linear infinite;
+  }
+  .marquee__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    padding-right: 0.3em;
+    font-size: clamp(4.5rem, 14vw, 15rem);
+    line-height: 1;
+    letter-spacing: -0.06em;
+    font-weight: 450;
+  }
+  .marquee__item .serif {
+    letter-spacing: -0.03em;
+    color: var(--apricot-2);
+  }
+  .marquee__item img {
+    width: 0.62em;
+    height: auto;
+    animation: wobble 5s ease-in-out infinite;
+  }
+  @keyframes wobble {
+    50% { transform: rotate(35deg) translateY(-0.05em); }
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  .footer__cta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+    padding-bottom: clamp(4rem, 8vw, 7rem);
+    border-bottom: 1px solid rgba(255, 250, 246, 0.14);
+  }
+  .footer__cta-row .body-l {
+    color: rgba(255, 250, 246, 0.7);
+  }
+  .footer .pill--dark {
+    --pill-bg: var(--white);
+    --pill-fg: var(--ink);
+  }
+  .footer__main {
+    padding-top: clamp(3rem, 6vw, 5rem);
+  }
+  .footer__cols {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+  }
+  .footer__col {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 0.35rem;
+    font-size: 0.95rem;
+  }
+  .footer__col .eyebrow {
+    margin: 0 0 0.6rem;
+    color: rgba(255, 250, 246, 0.45);
+  }
+  .footer__brand {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    margin: clamp(3rem, 8vw, 6rem) 0 0;
+    font-size: clamp(5rem, 24.5vw, 26rem);
+    line-height: 0.78;
+    letter-spacing: -0.075em;
+    font-weight: 500;
+    color: var(--white);
+  }
+  .footer__brand .serif {
+    font-size: 1.1em;
+    margin-left: 0.02em;
+    color: var(--apricot-2);
+  }
+  .footer__brand sup {
+    font-size: 0.12em;
+    font-weight: 400;
+    letter-spacing: 0;
+    transform: translateY(-4.6em);
+  }
+  .footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 2rem 0 5.5rem;
+    font-size: 0.78rem;
+    color: rgba(255, 250, 246, 0.55);
+  }
+  .footer__bottom button {
+    color: inherit;
+  }
+  @media (max-width: 760px) {
+    .footer__cols {
+      grid-template-columns: 1fr 1fr;
     }
   }
 </style>
