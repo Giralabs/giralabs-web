@@ -1,170 +1,552 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.astro';
-import Hero from '../components/home/Hero.astro';
-import PhoneMockup from '../components/home/PhoneMockup.astro';
-import Services from '../components/home/Services.astro';
-import Edge from '../components/home/Edge.astro';
-import NativeSpeed from '../components/home/NativeSpeed.astro';
-import Faq from '../components/home/Faq.astro';
-import Contact from '../components/Contact.astro';
+import Base from '../layouts/Base.astro';
 import Footer from '../components/Footer.astro';
-import BipsyLaunch from '../components/home/BipsyLaunch.astro';
-import BipsyAnnounce from '../components/bipsy/BipsyAnnounce.astro';
-import { translations } from '../i18n/translations';
+import Arrow from '../components/Arrow.astro';
+import Services from '../components/Services.astro';
+import BipsyStage from '../components/BipsyStage.astro';
+import { FAQ } from '../data/site';
 
-export const prerender = true;
-const lang = 'es';
-const T = translations[lang];
+const LINE1 = 'Apps que la gente';
+const LINE2 = 'usa de verdad';
 ---
 
-<Layout
-  title={T.meta_title}
-  description={T.meta_description}
-  lang={lang}
+<Base
+  page="home"
+  title="Giralabs® — Estudio de software y apps móviles en Sevilla"
+  description="Giralabs es un estudio de Sevilla que diseña y programa apps para iOS y Android, páginas web y software a medida que la gente usa de verdad."
 >
-  <div class="ambient-top" aria-hidden="true"></div>
-  <div class="ambient-bottom" aria-hidden="true"></div>
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas class="hero__canvas" data-scene data-line1={LINE1} data-line2={LINE2} aria-hidden="true"></canvas>
+    <div class="hero__fallback" aria-hidden="true"></div>
 
-  <!-- ==================== NAVBAR (component) ==================== -->
-  <Navbar lang={lang} />
+    <div class="hero__ui">
+      <p class="eyebrow hero__eyebrow" data-hero-in>Desarrollo de software y apps móviles · Sevilla</p>
+      <h1 id="hero-title" class="hero__title-fallback">
+        <span class="serif">{LINE1}</span> {LINE2}
+      </h1>
+      <a class="pill hero__cta" href="/proyectos" data-hero-in data-magnetic="0.3">
+        <span class="roll"><span>Ver proyectos</span><span>Ver proyectos</span></span>
+        <Arrow />
+      </a>
+    </div>
 
-  <!-- ==================== HOME SECTIONS (components) ==================== -->
-  <main id="main-content" tabindex="-1">
-  <Hero lang={lang} />
-  <PhoneMockup lang={lang} />
-  <Services lang={lang} />
-  <BipsyLaunch lang={lang} />
-  <Edge lang={lang} />
-  <NativeSpeed lang={lang} />
-  <Contact 
-    lang={lang} 
-    actionUrl="https://formspree.io/f/xvznwgob" 
-    bookingActionUrl="https://formspree.io/f/xvznwgob" 
-  />
-  <Faq lang={lang} />
-  </main>
-  <Footer lang={lang} />
+    <p class="hero__hint" data-hero-in aria-hidden="true">Mueve el ratón sobre el agua</p>
+  </section>
 
-  <!-- Bip's notice in the corner: Bipsy is on the App Store -->
-  <BipsyAnnounce lang={lang} />
+  <!-- ================= CONTENT ================= -->
+  <div class="sheet">
+    <!-- Statement -->
+    <section class="section stm wrap" aria-labelledby="stm-title">
+      <h2 id="stm-title" class="stm__title">
+        <span class="stm__l stm__l--muted" data-split>La mayoría de apps</span>
+        <span class="stm__l" data-split data-delay="0.1">no fracasan.</span>
+        <span class="stm__l serif" data-split data-delay="0.2">Nacen sin dirección.</span>
+      </h2>
+      <div class="stm__side">
+        <p class="body-l" data-fade>Sin saber qué construir ni para quién. Sin el equipo adecuado ni una estrategia detrás.</p>
+        <p class="body-l" data-fade data-delay="0.1">En Giralabs unimos estrategia de producto, diseño e ingeniería para convertir <strong>ideas con potencial</strong> en apps que la gente elige usar.</p>
+        <a class="pill pill--dark" href="/contacto" data-fade data-delay="0.2" data-magnetic="0.25">
+          <span class="roll"><span>Hablemos antes de escribir código</span><span>Hablemos antes de escribir código</span></span>
+          <Arrow />
+        </a>
+      </div>
+    </section>
 
-</Layout>
+    <!-- Services -->
+    <section class="section services" aria-labelledby="s-title" id="servicios">
+      <div class="wrap services__head">
+        <p class="eyebrow muted" data-fade>Lo que hacemos</p>
+        <h2 id="s-title" class="h2" data-split>Hacemos apps y webs que funcionan. <span class="muted">Y software que te ahorra trabajo.</span></h2>
+      </div>
+      <Services />
+    </section>
 
-<!-- ==================== INTERACTIONS ==================== -->
+    <!-- Bipsy -->
+    <BipsyStage />
+
+    <!-- Manifesto -->
+    <section class="section mf wrap" aria-label="Nuestra forma de trabajar">
+      <p class="mf__text" data-scrub>
+        Construimos el producto que tus clientes usarán cuando más importa.
+      </p>
+      <img class="mf__capsule" src="/img/brand/capsule.webp" alt="" width="600" height="630" data-parallax="0.25" loading="lazy" />
+    </section>
+
+    <!-- Work -->
+    <section class="section work wrap" aria-labelledby="w-title">
+      <div class="work__head">
+        <h2 id="w-title" class="h1" data-split>Lo que hemos <span class="serif">construido</span></h2>
+        <a class="pill pill--ghost" href="/proyectos" data-fade data-magnetic="0.25">
+          <span class="roll"><span>Todos los proyectos</span><span>Todos los proyectos</span></span>
+          <Arrow />
+        </a>
+      </div>
+      <div class="work__grid">
+        <a class="wcard" href="/proyectos/bipsy" data-cursor="Ver caso" data-fade>
+          <div class="wcard__media wcard__media--bipsy">
+            <img class="wcard__bip" src="/img/bipsy/bip-pockets.webp" alt="" width="515" height="900" loading="lazy" />
+            <img class="wcard__screen" src="/img/bipsy/cliente-mapa.webp" alt="Bipsy: buscar salones en el mapa" width="900" height="1950" loading="lazy" />
+          </div>
+          <div class="wcard__info">
+            <h3 class="wcard__name">Bipsy</h3>
+            <p class="wcard__kind">App iOS · Producto propio</p>
+            <span class="wcard__year">2026</span>
+          </div>
+        </a>
+        <a class="wcard" href="https://www.danirayo3d.es/" target="_blank" rel="noopener" data-cursor="Visitar web" data-fade data-delay="0.12">
+          <div class="wcard__media wcard__media--dr">
+            <video autoplay muted loop playsinline preload="metadata" poster="/img/projects/danirayo-cover.jpg" aria-label="Portada animada de danirayo3d.es">
+              <source src="/img/projects/danirayo-cover.webm" type="video/webm" />
+              <source src="/img/projects/danirayo-cover.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="wcard__info">
+            <h3 class="wcard__name">Daniel Rayo</h3>
+            <p class="wcard__kind">Web · Portfolio 3D interactivo</p>
+            <span class="wcard__year">2026</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faqs wrap" aria-labelledby="fq-title">
+      <div class="faqs__head">
+        <h2 id="fq-title" class="h2" data-split>Preguntas <span class="serif">frecuentes</span></h2>
+        <p class="body-l" data-fade>Lo que suelen preguntarnos antes de empezar. Si te queda alguna duda, <a class="u-link" href="/contacto">escríbenos</a>.</p>
+      </div>
+      <div class="faq">
+        {FAQ.map((f, i) => (
+          <details class="faq__item" data-fade data-delay={String(i * 0.05)}>
+            <summary><span>{f.q}</span><i aria-hidden="true"></i></summary>
+            <div class="faq__a"><p>{f.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <Footer />
+  </div>
+</Base>
+
 <script>
-  // ---- Scroll reveal (general) ----
-  const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
-  // A ratio threshold measures a share of the target's own height, and these
-  // reveal targets are whole sections that are often taller than the viewport,
-  // so the share could never be met and the section stayed invisible. The
-  // negative bottom rootMargin is what delays the reveal until it is properly
-  // in view.
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add('visible');
+  import { createScene } from '../scripts/scene';
+  import { onEnter, reducedMotion } from '../scripts/state';
+  import { gsap } from 'gsap';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-scene]')!;
+  createScene({ canvas, line1: canvas.dataset.line1!, line2: canvas.dataset.line2! });
+
+  const ins = document.querySelectorAll('[data-hero-in]');
+  gsap.set(ins, { opacity: 0, y: 16, filter: 'blur(8px)' });
+  onEnter(() => {
+    gsap.to(ins, {
+      opacity: 1,
+      y: 0,
+      filter: 'blur(0px)',
+      duration: reducedMotion ? 0 : 1.4,
+      ease: 'expo.out',
+      stagger: 0.15,
+      delay: 1.2,
+      clearProps: 'filter',
     });
-  }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
-  revealEls.forEach(el => observer.observe(el));
+  });
+
+  // The hero UI drifts up and fades as the sheet slides over the scene
+  if (!reducedMotion) {
+    import('gsap/ScrollTrigger').then(({ ScrollTrigger }) => {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.fromTo('.hero__ui, .hero__hint', { yPercent: 0, opacity: 1 }, {
+        yPercent: -18,
+        opacity: 0,
+        ease: 'none',
+        immediateRender: false,
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: '60% top', scrub: true },
+      });
+    });
+  }
 </script>
 
 <style>
-  /* ========================================
-     GLOBAL
-  ======================================== */
-
-  .ambient-top {
+  /* ---------------- Hero ---------------- */
+  .hero {
+    position: relative;
+    height: 100svh;
+    min-height: 560px;
+  }
+  .hero__canvas {
     position: fixed;
-    top: -200px;
-    right: -200px;
-    width: 700px;
-    height: 700px;
-    background: radial-gradient(circle, rgba(255, 210, 150, 0.15) 0%, transparent 65%);
-    pointer-events: none;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
     z-index: 0;
-    /* No filter: blur() here. The background is already a soft radial
-       gradient, so the blur was costing a full-size gaussian every frame
-       for a difference measured at 0.5/255 — and WebKit pays that on the
-       CPU, which put mobile Safari at roughly one frame per second. */
   }
-
-  .ambient-bottom {
+  .hero__fallback {
+    display: none;
+  }
+  :global(.no-webgl) .hero__fallback {
+    display: block;
     position: fixed;
-    bottom: -200px;
-    left: -200px;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(255,255,255,0.35) 0%, transparent 70%);
+    inset: 0;
+    background:
+      radial-gradient(60% 50% at 70% 40%, #fff6 0, transparent 60%),
+      linear-gradient(180deg, #d9c8ef 0%, #fbdcc8 55%, #cdb6d6 100%);
+  }
+  .hero__ui {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
     pointer-events: none;
-    z-index: 0;
-    /* No filter: blur() here. The background is already a soft radial
-       gradient, so the blur was costing a full-size gaussian every frame
-       for a difference measured at 0.5/255 — and WebKit pays that on the
-       CPU, which put mobile Safari at roughly one frame per second. */
+    --text-h: clamp(8.5rem, 25vw, 23rem);
   }
-
-  /* ========================================
-     GLOBAL REVEAL ANIMATION
-  ======================================== */
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.7s cubic-bezier(0.25, 1, 0.5, 1),
-                transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+  .hero__ui > * {
+    grid-area: 1 / 1;
+    pointer-events: auto;
   }
-
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
+  .hero__eyebrow {
+    margin: 0;
+    position: relative;
+    top: calc(var(--text-h) * -0.33);
+    color: var(--ink);
+    text-align: center;
+    padding-inline: var(--pad);
   }
-
-  .reveal-stagger {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.7s cubic-bezier(0.25, 1, 0.5, 1) 0.1s,
-                transform 0.7s cubic-bezier(0.25, 1, 0.5, 1) 0.1s;
+  .hero__title-fallback {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
   }
-
-  .reveal-stagger.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* ========================================
-     GLOBAL CTA PRIMARIO (referenced across components)
-  ======================================== */
-  /* Smoked glass: a black pane with a lit top bevel and a darker lower lip,
-     so it reads as the same material as the clear glass beside it */
-  :global(.cta-primary) {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.7rem 1.7rem;
-    background: linear-gradient(180deg, #2c2c2c 0%, #000 100%);
-    color: #F7F6F2;
-    font-size: 0.85rem;
+  :global(.no-webgl) .hero__title-fallback {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
+    text-align: center;
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 0.9;
     font-weight: 500;
-    text-decoration: none;
-    border-radius: 100px;
-    letter-spacing: -0.01em;
-    box-shadow:
-      inset 0 1px 0.5px rgba(255, 255, 255, 0.3),
-      inset 0 -1px 1px rgba(0, 0, 0, 0.5),
-      inset 0 0 0 0.5px rgba(255, 255, 255, 0.08),
-      0 6px 18px -6px rgba(0, 0, 0, 0.45);
-    transition: transform 0.45s var(--ease-spring), box-shadow 0.3s ease, background 0.3s ease;
-    white-space: nowrap;
+    letter-spacing: -0.06em;
+    margin: 0;
+  }
+  :global(.no-webgl) .hero__title-fallback .serif {
+    display: block;
+    font-weight: 400;
+  }
+  .hero__cta {
+    top: calc(var(--text-h) * 0.31);
+    box-shadow: 0 10px 30px -12px rgba(80, 40, 30, 0.35);
+  }
+  .hero__hint {
+    position: absolute;
+    right: var(--pad);
+    bottom: calc(var(--pad) + 3.6rem);
+    z-index: 2;
+    margin: 0;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  @media (max-width: 760px) {
+    .hero__ui {
+      --text-h: 62vw;
+    }
+    .hero__hint {
+      display: none;
+    }
+  }
+  @media (hover: none) {
+    .hero__hint {
+      display: none;
+    }
   }
 
-  :global(.cta-primary:hover) {
-    background: linear-gradient(180deg, #3a3a3a 0%, #0a0a0a 100%);
-    transform: translateY(-2px) scale(1.02);
-    box-shadow:
-      inset 0 1px 0.5px rgba(255, 255, 255, 0.35),
-      inset 0 -1px 1px rgba(0, 0, 0, 0.5),
-      0 12px 28px -8px rgba(0, 0, 0, 0.5);
+  /* ---------------- Sheet ---------------- */
+  .sheet {
+    position: relative;
+    z-index: 3;
+    background: var(--bg);
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 -30px 80px -40px rgba(60, 30, 20, 0.35);
   }
 
-  :global(.cta-primary:active) {
-    transform: scale(0.965);
+  /* ---------------- Statement ---------------- */
+  .stm {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: end;
+  }
+  .stm__title {
+    margin: 0;
+    font-size: clamp(2.6rem, 6.4vw, 6.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+    font-weight: 450;
+  }
+  .stm__l {
+    display: block;
+  }
+  .stm__l--muted {
+    color: var(--ink-3);
+  }
+  .stm__l.serif {
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+  .stm__side {
+    display: grid;
+    gap: 1.2rem;
+    justify-items: start;
+    max-width: 30rem;
+    padding-bottom: 0.6rem;
+  }
+  .stm__side .body-l {
+    color: var(--ink-2);
+  }
+  .stm__side strong {
+    color: var(--ink);
+    font-weight: 550;
+  }
+  @media (max-width: 900px) {
+    .stm {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------------- Services ---------------- */
+  .services {
+    padding-top: 0;
+  }
+  .services__head {
+    display: grid;
+    gap: 1.4rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .services__head .h2 {
+    max-width: 22ch;
+  }
+
+  /* ---------------- Manifesto ---------------- */
+  .mf {
+    position: relative;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    min-height: 80svh;
+  }
+  .mf__text {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    max-width: 16ch;
+    font-size: clamp(2.6rem, 6.6vw, 7rem);
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+    font-weight: 450;
+  }
+  .mf__capsule {
+    position: absolute;
+    right: 8%;
+    top: 10%;
+    width: clamp(90px, 11vw, 170px);
+    height: auto;
+    rotate: 24deg;
+    filter: drop-shadow(0 30px 30px rgba(120, 70, 50, 0.25));
+  }
+
+  /* ---------------- Work ---------------- */
+  .work {
+    padding-top: 0;
+  }
+  .work__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .work__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--pad);
+  }
+  .wcard {
+    display: block;
+  }
+  .wcard__media {
+    position: relative;
+    aspect-ratio: 16 / 11;
+    border-radius: 22px;
+    overflow: hidden;
+  }
+  .wcard__media--bipsy {
+    background:
+      radial-gradient(50% 60% at 25% 75%, #bfe3cf 0%, transparent 70%),
+      radial-gradient(45% 55% at 85% 20%, #ffe0cc 0%, transparent 70%),
+      linear-gradient(140deg, #e1f0e8, #f4ede4);
+  }
+  .wcard__bip {
+    position: absolute;
+    left: 10%;
+    bottom: -6%;
+    height: 78%;
+    width: auto;
+    transition: transform 1.2s var(--ease);
+  }
+  .wcard__screen {
+    position: absolute;
+    left: 48%;
+    top: 12%;
+    width: 30%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 0 0 5px #1f2321, 0 40px 60px -30px rgba(20, 50, 35, 0.5);
+    transform: rotate(5deg);
+    transition: transform 1.2s var(--ease);
+  }
+  .wcard:hover .wcard__bip {
+    transform: translateY(-5%) rotate(-4deg);
+  }
+  .wcard:hover .wcard__screen {
+    transform: rotate(0deg) translateY(-4%);
+  }
+  .wcard__media--dr {
+    background: #050505;
+  }
+  .wcard__media--dr video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.4s var(--ease);
+  }
+  .wcard:hover video {
+    transform: scale(1.06);
+  }
+  .wcard__info {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    margin-top: 1rem;
+  }
+  .wcard__name {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+    font-weight: 450;
+    letter-spacing: -0.045em;
+    transition: transform 0.8s var(--ease);
+  }
+  .wcard:hover .wcard__name {
+    transform: translateX(0.4rem);
+  }
+  .wcard__kind {
+    grid-column: 1;
+    margin: 0.2rem 0 0;
+    font-size: 0.9rem;
+    color: var(--ink-2);
+  }
+  .wcard__year {
+    grid-row: 1;
+    grid-column: 2;
+    font-size: 0.85rem;
+  }
+  @media (max-width: 760px) {
+    .work__grid {
+      grid-template-columns: 1fr;
+    }
+    .wcard__media {
+      aspect-ratio: 4 / 3.4;
+    }
+  }
+
+  /* ---------------- FAQ ---------------- */
+  .faqs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-top: 0;
+  }
+  .faqs__head {
+    display: grid;
+    align-content: start;
+    gap: 1.2rem;
+  }
+  .faqs__head .body-l {
+    max-width: 26rem;
+  }
+  .faq__item {
+    border-top: 1px solid var(--line);
+  }
+  .faq__item:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.4rem 0;
+    cursor: pointer;
+    list-style: none;
+    font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+    letter-spacing: -0.03em;
+    transition: padding 0.5s var(--ease);
+  }
+  .faq summary:hover {
+    padding-left: 0.5rem;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary i {
+    position: relative;
+    flex: none;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: background 0.4s, transform 0.6s var(--ease);
+  }
+  .faq summary i::before,
+  .faq summary i::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 10px;
+    height: 1.5px;
+    margin: -0.75px 0 0 -5px;
+    background: currentColor;
+    transition: transform 0.5s var(--ease);
+  }
+  .faq summary i::after {
+    transform: rotate(90deg);
+  }
+  .faq__item[open] summary i {
+    background: var(--ink);
+    color: var(--white);
+    transform: rotate(180deg);
+  }
+  .faq__item[open] summary i::after {
+    transform: rotate(0deg);
+  }
+  .faq__a p {
+    margin: 0 0 1.6rem;
+    max-width: 62ch;
+    color: var(--ink-2);
+  }
+  @media (max-width: 900px) {
+    .faqs {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

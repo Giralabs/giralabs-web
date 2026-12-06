@@ -1,42 +1,34 @@
-# giralabs-web
+# Giralabs — web
 
-Official source code for the main GiraLabs website, built with [Astro](https://astro.build/).
+Website of Giralabs, a software studio in Seville: apps, websites and custom software.
+Live at [giralabs.es](https://www.giralabs.es).
 
-## 🚀 Project Structure
+Built with [Astro](https://astro.build) as a fully static site, with Three.js for the
+home scene (the water room and the glass capsule), GSAP + ScrollTrigger and Lenis
+for scroll and reveal animations.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Getting started
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```sh
+npm install
+npm run dev      # http://localhost:4322
+npm run build    # static output in dist/
+npm run preview
 ```
 
-To learn more about the folder structure of an Astro project, refer to [Astro's guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Structure
 
-## 🧞 Commands
+- `src/pages` — routes: home, projects (Bipsy, Daniel Rayo 3D), studio, blog, contact and the legal pages.
+- `src/components` — shared pieces such as the services list, the Bipsy stage and the footer.
+- `src/scripts` — the WebGL scene (`scene.ts`), page interactions (`main.ts`) and ambient sound.
+- `src/data` — site copy, navigation, FAQ, legal texts and the blog posts (`src/data/blog/*.md`).
+- `public/img` — images and the project cover video.
 
-All commands are run from the root of the project, from a terminal:
+Old URLs from the previous site (`/servicios`, `/servicio/*`, `/nosotros`, `/proyecto/bipsy`, …)
+are redirected in `astro.config.mjs`.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+The contact form posts to Formspree (`SITE.formAction` in `src/data/site.ts`).
 
-## 👀 Want to learn more?
+The previous version of the site is kept in the `old` branch.
 
-Feel free to check [Astro documentation](https://docs.astro.build) or jump into the [Discord server](https://astro.build/chat).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for branching and commit conventions.

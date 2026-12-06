@@ -1,82 +1,372 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
-import { translations } from '../i18n/translations';
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import { SITE } from '../data/site';
 
-export const prerender = true;
-const lang = 'es';
-const T = translations[lang];
+const TYPES = ['App móvil', 'Página web', 'Software a medida', 'Tienda online', 'Inteligencia artificial', 'Otra cosa'];
 ---
 
-<Layout
-  title={`${T.contact_meta_title} | Giralabs`}
-  description={T.contact_meta_description}
-  lang={lang}
+<Base
+  page="contact"
+  title="Contacto"
+  description="Contacta con Giralabs para tu próximo proyecto de software a medida, app móvil o web. Te respondemos en menos de 24 horas."
 >
+  <section class="ct wrap" aria-labelledby="ct-title">
+    <div class="ct__left">
+      <h1 id="ct-title" class="ct__title" data-split data-stagger="0.06">Hablemos<span class="serif">.</span></h1>
+      <p class="lead ct__lead" data-fade data-delay="0.3">Cuéntanos qué tienes en mente. <span class="serif">Te respondemos en menos de 24 horas.</span></p>
 
+      <div class="ct__info" data-fade data-delay="0.45">
+        <div>
+          <p class="eyebrow muted">Escríbenos</p>
+          <a class="u-link ct__big" href={`mailto:${SITE.email}`}>⮡ {SITE.email}</a>
+        </div>
+        <div>
+          <p class="eyebrow muted">Llámanos</p>
+          <a class="u-link ct__big" href={SITE.phoneHref}>⮡ {SITE.phone}</a>
+        </div>
+        <div>
+          <p class="eyebrow muted">Estudio</p>
+          <p class="ct__p">Sevilla, España · <span data-clock>--:--</span></p>
+        </div>
+        <div>
+          <p class="eyebrow muted">Social</p>
+          <p class="ct__p">{SITE.socials.map((s, i) => <>{i > 0 && ' · '}<a class="u-link" href={s.href} target="_blank" rel="noopener">{s.label}</a></>)}</p>
+        </div>
+      </div>
+    </div>
 
-  <!-- Navbar -->
-  <Navbar lang={lang} />
+    <div class="ct__right" data-fade data-delay="0.2">
+      <div class="ct__card">
+        <div class="tabs" role="tablist" aria-label="Tipo de consulta">
+          <button class="tab is-active" role="tab" aria-selected="true" data-tab="project">Nuevo proyecto</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="general">General</button>
+          <span class="tabs__ind" aria-hidden="true"></span>
+        </div>
 
-  <!-- Contact Form section -->
-  <main class="contact-page-container">
-    <Contact 
-      lang={lang} 
-      actionUrl="https://formspree.io/f/xvznwgob" 
-      bookingActionUrl="https://formspree.io/f/xvznwgob" 
-      isPage={true}
-    />
-  </main>
+        <form class="form" action={SITE.formAction} method="POST" data-form novalidate>
+          <input type="hidden" name="_subject" value="Nuevo mensaje desde la web" data-subject />
+          <input type="hidden" name="tipo_consulta" value="Nuevo proyecto" data-kind />
 
-  <!-- Footer -->
-  <Footer lang={lang} />
+          <div class="field">
+            <input id="f-name" name="nombre" type="text" autocomplete="name" placeholder=" " required />
+            <label for="f-name">Nombre</label>
+          </div>
+          <div class="field">
+            <input id="f-email" name="email" type="email" autocomplete="email" placeholder=" " required />
+            <label for="f-email">Email</label>
+          </div>
+          <div class="field" data-only="project">
+            <input id="f-company" name="empresa" type="text" autocomplete="organization" placeholder=" " />
+            <label for="f-company">Empresa (opcional)</label>
+          </div>
 
-</Layout>
+          <fieldset class="chips" data-only="project">
+            <legend>¿Qué necesitas?</legend>
+            {TYPES.map((t) => (
+              <label class="chip"><input type="checkbox" name="servicios" value={t} /><span>{t}</span></label>
+            ))}
+          </fieldset>
 
-<!-- ==================== INTERACTIONS ==================== -->
+          <div class="field field--area">
+            <textarea id="f-msg" name="mensaje" rows="4" placeholder=" " required></textarea>
+            <label for="f-msg" data-msg-label>Cuéntanos tu idea</label>
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" name="acepta_privacidad" required />
+            <span>He leído y acepto la <a class="u-link" href={`${SITE.origin}/privacidad`} target="_blank" rel="noopener">política de privacidad</a>.</span>
+          </label>
+
+          <div class="form__foot">
+            <p class="form__msg" role="status" data-status></p>
+            <button class="pill pill--dark pill--lg" type="submit" data-magnetic="0.2">
+              <span class="roll"><span>Enviar</span><span>Enviar</span></span>
+              <Arrow dir="e" />
+            </button>
+          </div>
+        </form>
+
+        <div class="sent" data-sent hidden>
+          <img src="/img/brand/capsule.webp" alt="" width="120" height="126" />
+          <p class="h3">¡Recibido! <span class="serif">Te escribimos muy pronto.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
 <script>
-  // ---- Scroll reveal (general) ----
-  const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
-  // A ratio threshold measures a share of the target's own height, and these
-  // reveal targets are whole sections that are often taller than the viewport,
-  // so the share could never be met and the section stayed invisible. The
-  // negative bottom rootMargin is what delays the reveal until it is properly
-  // in view.
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add('visible');
-    });
-  }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
-  revealEls.forEach(el => observer.observe(el));
+  const form = document.querySelector<HTMLFormElement>('[data-form]')!;
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tab]');
+  const ind = document.querySelector<HTMLElement>('.tabs__ind')!;
+  const kind = document.querySelector<HTMLInputElement>('[data-kind]')!;
+  const msgLabel = document.querySelector<HTMLElement>('[data-msg-label]')!;
+  const status = document.querySelector<HTMLElement>('[data-status]')!;
+
+  const moveInd = (btn: HTMLElement) => {
+    ind.style.width = `${btn.offsetWidth}px`;
+    ind.style.transform = `translateX(${btn.offsetLeft - 4}px)`;
+  };
+  tabs.forEach((t) =>
+    t.addEventListener('click', () => {
+      tabs.forEach((b) => {
+        b.classList.toggle('is-active', b === t);
+        b.setAttribute('aria-selected', String(b === t));
+      });
+      moveInd(t);
+      const general = t.dataset.tab === 'general';
+      form.classList.toggle('is-general', general);
+      kind.value = general ? 'General' : 'Nuevo proyecto';
+      msgLabel.textContent = general ? 'Tu mensaje' : 'Cuéntanos tu idea';
+    }),
+  );
+  requestAnimationFrame(() => moveInd(tabs[0]));
+  window.addEventListener('resize', () => moveInd(document.querySelector('.tab.is-active')!));
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.classList.add('was-validated');
+      status.textContent = 'Revisa los campos marcados, por favor.';
+      (form.querySelector(':invalid') as HTMLElement | null)?.focus();
+      return;
+    }
+    status.textContent = 'Enviando…';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error();
+      form.hidden = true;
+      document.querySelector<HTMLElement>('[data-sent]')!.hidden = false;
+    } catch {
+      status.textContent = 'No se ha podido enviar. Escríbenos a soporte@giralabs.es.';
+    }
+  });
 </script>
 
 <style>
-  /* ========================================
-     GLOBAL & LAYOUT SPECIFICS FOR CONTACT PAGE
-  ======================================== */
+  .ct {
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-top: calc(var(--header-h) + 2.5rem);
+    padding-bottom: 7rem;
+  }
+  .ct__title {
+    margin: 0;
+    font-size: clamp(4rem, 10.5vw, 11.5rem);
+    white-space: nowrap;
+    line-height: 0.82;
+    letter-spacing: -0.07em;
+    font-weight: 450;
+  }
+  .ct__title .serif {
+    color: var(--apricot);
+  }
+  .ct__lead {
+    margin-top: 2rem;
+    max-width: 24ch;
+  }
+  .ct__info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.8rem var(--pad);
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+  .ct__info .eyebrow {
+    margin: 0 0 0.5rem;
+  }
+  .ct__big {
+    font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+    letter-spacing: -0.02em;
+  }
+  .ct__p {
+    margin: 0;
+  }
 
-  /* Ambient flows in light space */
+  .ct__card {
+    position: sticky;
+    top: calc(var(--header-h) + 1rem);
+    padding: clamp(1.2rem, 2.5vw, 2rem);
+    border-radius: 26px;
+    background: var(--white);
+    box-shadow: 0 40px 90px -50px rgba(80, 40, 20, 0.45);
+  }
 
-  .contact-page-container {
+  .tabs {
+    position: relative;
+    display: inline-flex;
+    padding: 4px;
+    border-radius: 99px;
+    background: var(--bg);
+    margin-bottom: 1.6rem;
+  }
+  .tab {
     position: relative;
     z-index: 1;
-    padding-top: 4rem; /* Safe spacing from Navbar */
+    height: 2.3rem;
+    padding: 0 1.1rem;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.4s;
+  }
+  .tab.is-active {
+    color: var(--white);
+  }
+  .tabs__ind {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    height: 2.3rem;
+    border-radius: 99px;
+    background: var(--ink);
+    transition: transform 0.6s var(--ease), width 0.6s var(--ease);
   }
 
-  /* ========================================
-     GLOBAL REVEAL ANIMATION
-  ======================================== */
-  .reveal {
+  .form {
+    display: grid;
+    gap: 0.9rem;
+  }
+  .form.is-general [data-only='project'] {
+    display: none;
+  }
+  .field {
+    position: relative;
+  }
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 1.45rem 1rem 0.55rem;
+    border: 0;
+    border-radius: 14px;
+    background: var(--bg-3);
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    outline: none;
+    box-shadow: inset 0 0 0 1px transparent;
+    transition: box-shadow 0.3s, background 0.3s;
+    resize: vertical;
+  }
+  .field input:focus,
+  .field textarea:focus {
+    background: var(--white);
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+  }
+  .field label {
+    position: absolute;
+    left: 1rem;
+    top: 1.05rem;
+    font-size: 1rem;
+    color: var(--ink-3);
+    pointer-events: none;
+    transform-origin: left top;
+    transition: transform 0.4s var(--ease), color 0.3s;
+  }
+  .field input:focus + label,
+  .field input:not(:placeholder-shown) + label,
+  .field textarea:focus + label,
+  .field textarea:not(:placeholder-shown) + label {
+    transform: translateY(-0.6rem) scale(0.72);
+    color: var(--ink-2);
+  }
+  .was-validated .field :invalid {
+    box-shadow: inset 0 0 0 1.5px #d4553b;
+  }
+
+  .chips {
+    border: 0;
+    margin: 0.4rem 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .chips legend {
+    width: 100%;
+    margin-bottom: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--ink-2);
+  }
+  .chip input {
+    position: absolute;
     opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.7s cubic-bezier(0.25, 1, 0.5, 1),
-                transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+    pointer-events: none;
+  }
+  .chip span {
+    display: inline-block;
+    padding: 0.55rem 0.95rem;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    box-shadow: inset 0 0 0 1px var(--line);
+    cursor: pointer;
+    transition: background 0.35s, color 0.35s, box-shadow 0.35s, transform 0.5s var(--ease);
+  }
+  .chip span:hover {
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+  .chip input:checked + span {
+    background: var(--ink);
+    color: var(--white);
+    transform: scale(1.04);
+  }
+  .chip input:focus-visible + span {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
   }
 
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
+  .consent {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    font-size: 0.82rem;
+    color: var(--ink-2);
+  }
+  .consent input {
+    margin-top: 0.2rem;
+    accent-color: var(--ink);
+  }
+  .form__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.6rem;
+  }
+  .form__msg {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--ink-2);
+  }
+
+  .sent {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding: 4rem 1rem;
+    text-align: center;
+  }
+  .sent[hidden] {
+    display: none;
+  }
+  .sent img {
+    width: 80px;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @media (max-width: 960px) {
+    .ct {
+      grid-template-columns: 1fr;
+    }
+    .ct__card {
+      position: static;
+    }
+  }
+  @media (max-width: 560px) {
+    .ct__info {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

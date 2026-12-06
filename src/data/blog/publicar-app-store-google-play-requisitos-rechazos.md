@@ -5,7 +5,7 @@ description: "Qué necesitas para publicar una aplicación en App Store y Google
 date: "2026-09-29"
 tags: ["Aplicaciones móviles", "App Store", "Google Play"]
 readingTime: "8 min"
-image: "../../assets/blog/store_publishing.webp"
+image: "/img/blog/store_publishing.webp"
 ---
 
 Terminar de programar una app no es terminar el proyecto. Queda el trámite de publicarla, y ese trámite tiene la mala costumbre de sorprender a quien no lo ha vivido: cuentas que tardan semanas en verificarse, revisiones que se rechazan por motivos que parecen absurdos y requisitos legales que hay que tener resueltos antes, no después.
@@ -94,6 +94,6 @@ Conclusión práctica: no anuncies fecha de lanzamiento hasta que la app esté a
 
 Publicar no es el final. Toca vigilar los informes de fallos, responder reseñas —que influyen en la posición dentro de la tienda— y, sobre todo, mantener el ritmo de actualizaciones: una app que no se actualiza pierde posiciones y termina incumpliendo requisitos nuevos.
 
-Nosotros pasamos por esto con cada proyecto, y también con [Bipsy](/proyecto/bipsy), nuestro producto propio: sus dos apps ya están publicadas en el App Store y la versión de Android llega a Google Play en unas semanas.
+Nosotros pasamos por esto con cada proyecto, y también con [Bipsy](/proyectos/bipsy), nuestro producto propio: sus dos apps ya están publicadas en el App Store y la versión de Android llega a Google Play en unas semanas.
 
-Si estás cerca de publicar y quieres que alguien revise que no te falta nada, [escríbenos](/contacto). Y si quieres ver cómo estructuramos un proyecto de principio a fin, está en [creación de aplicaciones móviles](/servicio/aplicaciones-moviles).
+Si estás cerca de publicar y quieres que alguien revise que no te falta nada, [escríbenos](/contacto). Y si quieres ver cómo estructuramos un proyecto de principio a fin, está en [creación de aplicaciones móviles](/estudio#servicios).

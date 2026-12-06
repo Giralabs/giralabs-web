@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from './Footer.astro';
+import type { LegalDoc } from '../data/legal';
+
+interface Props {
+  doc: LegalDoc;
+}
+const { doc } = Astro.props;
+---
+
+<Base page="legal" title={doc.title} description={doc.description}>
+  <article class="lg wrap">
+    <header class="lg__head">
+      <p class="eyebrow muted" data-fade>Legal</p>
+      <h1 class="lg__title" data-split>{doc.title}</h1>
+      <p class="lead lg__lead" data-fade data-delay="0.2">{doc.lead}</p>
+    </header>
+    <div class="lg__body">
+      {doc.sections.map((s, i) => (
+        <section class="lg__sec" data-fade>
+          <span class="lg__n">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h2 class="lg__h">{s.title}</h2>
+            <p class="lg__p">{s.body}</p>
+          </div>
+        </section>
+      ))}
+    </div>
+  </article>
+  <Footer />
+</Base>
+
+<style>
+  .lg {
+    padding-top: clamp(8rem, 16vh, 11rem);
+    padding-bottom: clamp(5rem, 10vw, 8rem);
+  }
+  .lg__head {
+    max-width: 60rem;
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .lg__title {
+    margin: 0.8rem 0 1.2rem;
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+    font-weight: 450;
+  }
+  .lg__lead {
+    max-width: 36ch;
+    color: var(--ink-2);
+  }
+  .lg__body {
+    border-top: 1px solid var(--line);
+  }
+  .lg__sec {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 46rem);
+    gap: clamp(1rem, 2.5vw, 2.5rem);
+    padding-block: clamp(1.6rem, 3vw, 2.4rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .lg__n {
+    padding-top: 0.35em;
+    font-size: 0.78rem;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .lg__h {
+    margin: 0 0 0.7rem;
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    font-weight: 500;
+  }
+  .lg__p {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+  @media (max-width: 600px) {
+    .lg__sec {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+  }
+</style>

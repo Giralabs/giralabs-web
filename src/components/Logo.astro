@@ -1,0 +1,30 @@
+---
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<span class={`logo ${cls}`} aria-label="Giralabs">
+  <span class="logo__a" aria-hidden="true">gira</span><span class="logo__b serif" aria-hidden="true">labs</span><sup class="logo__r" aria-hidden="true">®</sup>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: baseline;
+    font-size: 1.55rem;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    font-weight: 500;
+  }
+  .logo__b {
+    font-size: 1.12em;
+    margin-left: 0.04em;
+    letter-spacing: -0.03em;
+  }
+  .logo__r {
+    font-size: 0.38em;
+    font-weight: 400;
+    margin-left: 0.15em;
+    transform: translateY(-0.9em);
+    letter-spacing: 0;
+  }
+</style>

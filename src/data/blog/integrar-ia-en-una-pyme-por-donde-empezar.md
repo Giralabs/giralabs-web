@@ -5,7 +5,7 @@ description: "Cómo aplicar inteligencia artificial en una pyme de forma útil: 
 date: "2026-10-21"
 tags: ["Inteligencia artificial", "Digitalización", "Automatización"]
 readingTime: "9 min"
-image: "../../assets/blog/ai_for_smes.webp"
+image: "/img/blog/ai_for_smes.webp"
 ---
 
 La conversación sobre IA en las pymes suele ir de un extremo al otro. O "esto no es para nosotros", o "necesitamos IA" sin saber para qué. Ambas posturas llevan al mismo sitio: no hacer nada útil.
@@ -89,4 +89,4 @@ Frente a eso, el ahorro es fácil de calcular: horas de trabajo repetitivo por c
 
 Este enfoque —una tarea, medida, ampliar si funciona— es aburrido comparado con "vamos a transformar la empresa con IA", pero es el que deja resultados.
 
-Si quieres que miremos qué caso concreto tendría sentido en tu empresa, [cuéntanos cómo trabajáis](/contacto) y lo valoramos sin compromiso. El detalle de cómo abordamos estos proyectos está en [integración de IA](/servicio/integracion-ia).
+Si quieres que miremos qué caso concreto tendría sentido en tu empresa, [cuéntanos cómo trabajáis](/contacto) y lo valoramos sin compromiso. El detalle de cómo abordamos estos proyectos está en [integración de IA](/estudio#servicios).

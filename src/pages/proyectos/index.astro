@@ -1,0 +1,641 @@
+---
+import Base from '../../layouts/Base.astro';
+import Footer from '../../components/Footer.astro';
+import Arrow from '../../components/Arrow.astro';
+
+const FILTERS = [
+  { id: 'all', label: 'Todos', count: 2 },
+  { id: 'app', label: 'Apps', count: 1 },
+  { id: 'web', label: 'Web', count: 2 },
+  { id: '3d', label: '3D', count: 1 },
+];
+---
+
+<Base
+  page="projects"
+  title="Proyectos"
+  description="Proyectos de Giralabs, como Bipsy: la app de citas para peluquerías, barberías y estética, con Bipsy Business para los negocios. Ya en el App Store."
+>
+  <section class="pj" aria-labelledby="pj-title">
+    <header class="pj__head">
+      <h1 id="pj-title" class="pj__title" data-split data-stagger="0.06">Proyectos <span class="serif">seleccionados</span></h1>
+      <div class="pj__filters" role="tablist" aria-label="Filtrar proyectos" data-fade data-delay="0.3">
+        {FILTERS.map((f, i) => (
+          <button class:list={['pj__filter', { 'is-active': i === 0 }]} role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-filter={f.id}>
+            {f.label}<sup class="count">{f.count}</sup>
+          </button>
+        ))}
+      </div>
+    </header>
+
+    <div class="gal" data-gallery data-lenis-prevent-wheel>
+      <div class="gal__track" data-track>
+        <!-- Bipsy -->
+        <a class="card card--bipsy" href="/proyectos/bipsy" data-card data-tags="all app web" data-cursor="Ver caso" draggable="false">
+          <div class="card__media">
+            <div class="card__bg"></div>
+            <img src="/img/bipsy/bip-hello.webp" alt="" class="card__bip" width="518" height="900" draggable="false" />
+            <img src="/img/bipsy/pagina-principal-cliente.webp" alt="Pantalla principal de la app Bipsy" class="card__phone card__phone--1" draggable="false" />
+            <img src="/img/bipsy/business-agenda-hoy.webp" alt="Agenda del día en Bipsy Business" class="card__phone card__phone--2" draggable="false" />
+          </div>
+          <div class="card__info">
+            <span class="card__n">01</span>
+            <span class="card__name">Bipsy</span>
+            <span class="card__kind">App iOS · Marca · Producto propio</span>
+            <span class="card__year">2026</span>
+          </div>
+        </a>
+
+        <!-- Dani Rayo 3D -->
+        <a class="card card--dr" href="https://www.danirayo3d.es/" target="_blank" rel="noopener" data-card data-tags="all web 3d" data-cursor="Visitar web" draggable="false">
+          <div class="card__media">
+            <video class="card__video" autoplay muted loop playsinline preload="metadata" poster="/img/projects/danirayo-cover.jpg" aria-label="Portada animada de danirayo3d.es: planetas en órbita alrededor del nombre Daniel Rayo">
+              <source src="/img/projects/danirayo-cover.webm" type="video/webm" />
+              <source src="/img/projects/danirayo-cover.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="card__info">
+            <span class="card__n">02</span>
+            <span class="card__name">Daniel Rayo</span>
+            <span class="card__kind">Web · Portfolio 3D interactivo · Artista 3D en Sevilla</span>
+            <span class="card__year">2026</span>
+          </div>
+        </a>
+
+        <!-- Next one -->
+        <a class="card card--next" href="/contacto" data-card data-tags="all app web 3d" data-cursor="Hablemos" draggable="false">
+          <div class="card__media">
+            <span class="card__next-fill" aria-hidden="true"></span>
+            <p class="card__next-text">Aquí cabe<br /><span class="serif">tu proyecto.</span></p>
+            <span class="card__next-go" aria-hidden="true"><Arrow dir="ne" /></span>
+          </div>
+          <div class="card__info">
+            <span class="card__n">03</span>
+            <span class="card__name">Tu proyecto</span>
+            <span class="card__kind">App · Web · Software a medida</span>
+            <span class="card__year">Hablemos</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="gal__empty" data-empty hidden>
+        <p class="h3">Aquí todavía no hay nada.<br /><span class="serif">¿Lo estrenamos juntos?</span></p>
+        <a class="pill pill--dark" href="/contacto"><span class="roll"><span>Cuéntanos tu idea</span><span>Cuéntanos tu idea</span></span><Arrow /></a>
+      </div>
+    </div>
+
+    <div class="pj__foot">
+      <span class="eyebrow" data-counter>01 / 03</span>
+      <span class="eyebrow pj__hint">Arrastra o usa la rueda</span>
+      <div class="pj__arrows">
+        <button class="round-btn" data-prev aria-label="Anterior"><Arrow dir="w" /></button>
+        <button class="round-btn" data-next aria-label="Siguiente"><Arrow dir="e" /></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="index wrap" aria-labelledby="ix-title">
+    <div class="index__head">
+      <h2 id="ix-title" class="eyebrow muted">Índice</h2>
+    </div>
+    <div class="index__table" role="table" aria-label="Índice de proyectos">
+      <div class="index__row index__row--head" role="row">
+        <span role="columnheader">Proyecto</span><span role="columnheader">Disciplinas</span><span role="columnheader">Estado</span><span role="columnheader">Año</span>
+      </div>
+      <a class="index__row" href="/proyectos/bipsy" role="row" data-cursor="Ver caso">
+        <span role="cell" class="index__name">Bipsy <span class="serif">& Bipsy Business</span></span>
+        <span role="cell">Producto, marca, UX/UI, Flutter, backend</span>
+        <span role="cell"><i class="dot dot--on"></i> En el App Store</span>
+        <span role="cell">2026</span>
+      </a>
+      <a class="index__row" href="https://www.danirayo3d.es/" target="_blank" rel="noopener" role="row" data-cursor="Visitar web">
+        <span role="cell" class="index__name">Daniel Rayo <span class="muted">· Portfolio 3D</span></span>
+        <span role="cell">Diseño web, 3D interactivo, desarrollo</span>
+        <span role="cell"><i class="dot dot--on"></i> Online</span>
+        <span role="cell">2026</span>
+      </a>
+      <a class="index__row index__row--ghost" href="/contacto" role="row" data-cursor="Hablemos">
+        <span role="cell" class="index__name">Tu proyecto</span>
+        <span role="cell">Lo que necesites</span>
+        <span role="cell"><i class="dot"></i> Agenda abierta</span>
+        <span role="cell">2027</span>
+      </a>
+    </div>
+  </section>
+
+  <Footer />
+</Base>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="liquid" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="3" result="n">
+      <animate attributeName="baseFrequency" dur="14s" values="0.008 0.012;0.012 0.008;0.008 0.012" repeatCount="indefinite" />
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" data-disp />
+  </filter>
+</svg>
+
+<script>
+  import { gsap } from 'gsap';
+  import { onEnter, reducedMotion } from '../../scripts/state';
+
+  const gallery = document.querySelector<HTMLElement>('[data-gallery]')!;
+  const track = document.querySelector<HTMLElement>('[data-track]')!;
+  const allCards = Array.from(document.querySelectorAll<HTMLElement>('[data-card]'));
+  const counter = document.querySelector('[data-counter]')!;
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  const disp = document.querySelector('[data-disp]');
+
+  let cards = allCards.slice();
+  let pos = 0; // current scroll offset in px
+  let target = 0;
+  let vel = 0;
+  let step = 0;
+
+  const measure = () => {
+    const c = cards[0];
+    if (!c) return;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    step = c.offsetWidth + gap;
+  };
+
+  const clampT = (v: number) => Math.max(0, Math.min((cards.length - 1) * step, v));
+  const snap = () => (target = clampT(Math.round(target / step) * step));
+
+  // Drag
+  let dragging = false;
+  let moved = 0;
+  let startX = 0;
+  let startT = 0;
+  gallery.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    moved = 0;
+    startX = e.clientX;
+    startT = target;
+    gallery.classList.add('is-dragging');
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    moved = Math.max(moved, Math.abs(dx));
+    target = startT - dx * 1.3;
+  });
+  window.addEventListener('pointerup', () => {
+    if (!dragging) return;
+    dragging = false;
+    gallery.classList.remove('is-dragging');
+    snap();
+  });
+  gallery.addEventListener('click', (e) => {
+    if (moved > 6) e.preventDefault();
+  }, true);
+
+  // Wheel (horizontal or vertical while hovering the gallery)
+  let wheelTimer = 0;
+  gallery.addEventListener('wheel', (e) => {
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    const atStart = target <= 0 && d < 0;
+    const atEnd = target >= (cards.length - 1) * step && d > 0;
+    if (atStart || atEnd) return; // let the page scroll
+    e.preventDefault();
+    target = clampT(target + d * 1.2);
+    clearTimeout(wheelTimer);
+    wheelTimer = window.setTimeout(snap, 140);
+  }, { passive: false });
+
+  const go = (dir: number) => {
+    target = clampT((Math.round(target / step) + dir) * step);
+  };
+  document.querySelector('[data-prev]')?.addEventListener('click', () => go(-1));
+  document.querySelector('[data-next]')?.addEventListener('click', () => go(1));
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+
+  // Render: curve the cards on a cylinder, skew with velocity
+  const render = () => {
+    const prev = pos;
+    pos += (target - pos) * (reducedMotion ? 1 : 0.09);
+    vel += ((pos - prev) - vel) * 0.25;
+    if (!dragging && Math.abs(target - pos) < 0.5) {
+      pos = target;
+      if (Math.abs(vel) < 0.05) vel = 0;
+    }
+    track.style.transform = `translate3d(${-pos}px,0,0)`;
+    const vw = innerWidth;
+    cards.forEach((c, i) => {
+      const center = i * step - pos; // px from centre
+      const n = center / vw;
+      const rot = n * -28;
+      const z = -Math.abs(n) * 220;
+      const skew = Math.max(-6, Math.min(6, vel * 0.08));
+      c.style.transform = `perspective(1400px) translateZ(${z}px) rotateY(${rot}deg) skewX(${skew}deg)`;
+      c.style.opacity = String(1 - Math.min(0.55, Math.abs(n) * 0.6));
+    });
+    if (disp) disp.setAttribute('scale', String(Math.min(60, Math.abs(vel) * 1.6)));
+    const idx = step ? Math.round(pos / step) : 0;
+    counter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
+    requestAnimationFrame(render);
+  };
+
+  measure();
+  window.addEventListener('resize', () => {
+    measure();
+    snap();
+  });
+  render();
+
+  // Filters
+  document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter]').forEach((b) => {
+        b.classList.toggle('is-active', b === btn);
+        b.setAttribute('aria-selected', String(b === btn));
+      });
+      const f = btn.dataset.filter!;
+      const real = allCards.filter((c) => !c.classList.contains('card--next') && c.dataset.tags!.split(' ').includes(f));
+      const show = real.length ? allCards.filter((c) => c.dataset.tags!.split(' ').includes(f)) : [];
+      gsap.to(track, {
+        opacity: 0,
+        y: 20,
+        duration: 0.3,
+        onComplete: () => {
+          allCards.forEach((c) => (c.hidden = !show.includes(c)));
+          cards = show;
+          empty.hidden = show.length > 0;
+          target = pos = 0;
+          measure();
+          gsap.to(track, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' });
+        },
+      });
+    }),
+  );
+
+  // Entrance
+  gsap.set(allCards, { yPercent: 30, opacity: 0 });
+  onEnter(() => {
+    gsap.to(allCards, { yPercent: 0, opacity: 1, duration: 1.6, ease: 'expo.out', stagger: 0.12, delay: 0.3, clearProps: 'opacity' });
+  });
+</script>
+
+<style>
+  .pj {
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: calc(var(--header-h) + 0.5rem);
+    overflow: hidden;
+  }
+  .pj__head {
+    display: grid;
+    justify-items: center;
+    gap: 1.2rem;
+    text-align: center;
+    padding-inline: var(--pad);
+  }
+  .pj__title {
+    margin: 0;
+    font-size: clamp(2.6rem, 5.6vw, 5.4rem);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    font-weight: 450;
+  }
+  .pj__filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 99px;
+    background: var(--white);
+  }
+  .pj__filter {
+    height: 2rem;
+    padding: 0 0.9rem;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: background 0.4s var(--ease), color 0.4s;
+  }
+  .pj__filter:hover {
+    background: var(--bg);
+  }
+  .pj__filter.is-active {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  /* ---------------- Gallery ---------------- */
+  .gal {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: grab;
+    user-select: none;
+    touch-action: pan-y;
+    padding-block: 2rem;
+  }
+  .gal.is-dragging {
+    cursor: grabbing;
+  }
+  .gal__track {
+    --card-w: min(52vw, 860px, (100svh - 22rem) * 1.6);
+    display: flex;
+    column-gap: 4vw;
+    padding-left: calc(50vw - var(--card-w) / 2);
+    will-change: transform;
+  }
+  .card {
+    flex: 0 0 var(--card-w);
+    display: block;
+    transform-origin: center;
+    will-change: transform;
+  }
+  .card[hidden] {
+    display: none;
+  }
+  .card__media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: 22px;
+    overflow: hidden;
+    filter: url(#liquid);
+  }
+  .card__info {
+    display: grid;
+    grid-template-columns: 3rem 1fr auto;
+    grid-template-areas: 'n name year' '. kind kind';
+    align-items: baseline;
+    gap: 0.1rem 0.6rem;
+    margin-top: 1rem;
+  }
+  .card__n {
+    grid-area: n;
+    font-size: 0.75rem;
+    color: var(--ink-3);
+  }
+  .card__name {
+    grid-area: name;
+    font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+  .card__name {
+    transition: transform 0.8s var(--ease);
+  }
+  .card:hover .card__name {
+    transform: translateX(0.4rem);
+  }
+
+  /* Dani Rayo card */
+  .card--dr .card__media {
+    background: #050505;
+  }
+  .card__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.02);
+    transition: transform 1.6s var(--ease);
+  }
+  .card--dr:hover .card__video {
+    transform: scale(1.08);
+  }
+  .card__kind {
+    grid-area: kind;
+    font-size: 0.85rem;
+    color: var(--ink-2);
+  }
+  .card__year {
+    grid-area: year;
+    font-size: 0.85rem;
+  }
+
+  /* Bipsy card */
+  .card__bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(45% 60% at 22% 70%, #bfe3cf 0%, transparent 70%),
+      radial-gradient(50% 60% at 85% 20%, #ffe0cc 0%, transparent 70%),
+      linear-gradient(140deg, #e1f0e8, #f4ede4);
+    transition: transform 1.4s var(--ease);
+  }
+  .card__bip {
+    position: absolute;
+    left: 6%;
+    bottom: -4%;
+    height: 82%;
+    width: auto;
+    transition: transform 1.2s var(--ease);
+  }
+  .card__phone {
+    position: absolute;
+    width: 26%;
+    border-radius: 18px;
+    box-shadow: 0 30px 60px -25px rgba(30, 60, 45, 0.45), 0 0 0 6px #1f2321;
+    transition: transform 1.2s var(--ease);
+  }
+  .card__phone--1 {
+    left: 40%;
+    top: 12%;
+    transform: rotate(-4deg);
+  }
+  .card__phone--2 {
+    left: 68%;
+    top: 24%;
+    transform: rotate(5deg);
+  }
+  .card--bipsy:hover .card__bg {
+    transform: scale(1.06);
+  }
+  .card--bipsy:hover .card__bip {
+    transform: translateY(-4%) rotate(-3deg);
+  }
+  .card--bipsy:hover .card__phone--1 {
+    transform: rotate(-7deg) translateY(-5%);
+  }
+  .card--bipsy:hover .card__phone--2 {
+    transform: rotate(8deg) translateY(-3%);
+  }
+  .dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink-3);
+  }
+  .dot--on {
+    background: #46b37a;
+    box-shadow: 0 0 0 3px rgba(70, 179, 122, 0.2);
+  }
+
+  /* Next card */
+  /* Next card: an open slot, plain and quiet, that fills in on hover */
+  .card--next .card__media {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: color 0.6s var(--ease);
+  }
+  .card__next-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.9s var(--ease-io);
+  }
+  .card__next-text {
+    position: absolute;
+    left: 7%;
+    bottom: 10%;
+    margin: 0;
+    font-size: clamp(2.4rem, 5.4vw, 5.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+  }
+  .card__next-text .serif {
+    letter-spacing: -0.02em;
+  }
+  .card__next-go {
+    position: absolute;
+    top: 7%;
+    right: 5%;
+    display: grid;
+    place-items: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: transform 0.8s var(--ease), background 0.6s, color 0.6s, box-shadow 0.6s;
+  }
+  .card__next-go :global(.arrow),
+  .card__next-go :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+  .card--next:hover .card__media {
+    color: var(--white);
+  }
+  .card--next:hover .card__next-fill {
+    clip-path: inset(0 0 0 0);
+  }
+  .card--next:hover .card__next-go {
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: none;
+    transform: rotate(45deg);
+  }
+
+  .gal__empty {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1.5rem;
+    text-align: center;
+  }
+  .gal__empty[hidden] {
+    display: none;
+  }
+
+  .pj__foot {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 var(--pad) var(--pad) calc(var(--pad) + 3.6rem);
+    min-height: 3.6rem;
+  }
+  .pj__hint {
+    color: var(--ink-3);
+  }
+  .pj__arrows {
+    justify-self: end;
+    display: flex;
+    gap: 0.4rem;
+  }
+  :global(.flip) {
+    transform: scaleX(-1);
+  }
+
+  /* ---------------- Index table ---------------- */
+  .index {
+    padding-bottom: clamp(6rem, 12vw, 10rem);
+  }
+  .index__head {
+    margin-bottom: 1rem;
+  }
+  .index__row {
+    display: grid;
+    grid-template-columns: 1.3fr 1.4fr 0.8fr 0.3fr;
+    gap: 1rem;
+    align-items: center;
+    padding: 1.4rem 0;
+    border-top: 1px solid var(--line);
+    transition: padding 0.6s var(--ease), background 0.4s;
+  }
+  .index__row:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .index__row--head {
+    padding: 0.6rem 0;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--ink-3);
+  }
+  a.index__row:hover {
+    padding-left: 1rem;
+  }
+  .index__name {
+    font-size: clamp(1.4rem, 2.4vw, 2.2rem);
+    letter-spacing: -0.04em;
+  }
+  .index__row--ghost {
+    color: var(--ink-3);
+  }
+  .index__row--ghost:hover {
+    color: var(--ink);
+  }
+
+  @media (max-width: 760px) {
+    .gal__track {
+      --card-w: 82vw;
+    }
+    .card__media {
+      aspect-ratio: 4 / 5;
+    }
+    .card__bip {
+      height: 55%;
+      left: -4%;
+    }
+    .card__phone {
+      width: 44%;
+    }
+    .card__phone--1 {
+      left: 30%;
+      top: 8%;
+    }
+    .card__phone--2 {
+      left: 55%;
+      top: 34%;
+    }
+    .pj__hint {
+      display: none;
+    }
+    .pj__foot {
+      grid-template-columns: 1fr 1fr;
+    }
+    .index__row {
+      grid-template-columns: 1fr auto;
+    }
+    .index__row > :nth-child(2),
+    .index__row > :nth-child(4) {
+      display: none;
+    }
+  }
+</style>

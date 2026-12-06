@@ -5,7 +5,7 @@ description: "Precios reales de una página web corporativa en España en 2026, 
 date: "2026-10-07"
 tags: ["Páginas web", "Presupuestos", "SEO"]
 readingTime: "8 min"
-image: "../../assets/blog/web_cost_2026.webp"
+image: "/img/blog/web_cost_2026.webp"
 ---
 
 Pides presupuesto para la web de tu empresa y te llegan cifras que van de 300 € a 30.000 €. Es desconcertante, pero tiene una explicación sencilla: **no os estáis refiriendo a la misma cosa**. Uno te está cotizando una plantilla con tu logo encima; otro, un sistema.
@@ -71,7 +71,7 @@ Respóndete a esto:
 
 **¿Vas a actualizarla tú?** Si sí, necesitas un gestor de contenidos y eso encarece. Si la vas a dejar quieta dos años, te ahorras esa parte.
 
-**¿Vendes online?** Entonces no es una web, es una tienda, y esa es otra conversación: la tienes en [tiendas online](/servicio/tiendas-online).
+**¿Vendes online?** Entonces no es una web, es una tienda, y esa es otra conversación: la tienes en [tiendas online](/estudio#servicios).
 
 
 ## Dos errores caros
@@ -80,4 +80,4 @@ Respóndete a esto:
 
 **Pagar por lo que no vas a usar.** Un gestor de contenidos completo para una empresa que nunca va a tocar la web es dinero tirado. Igual que un multiidioma para un negocio que solo vende en España.
 
-Si quieres una estimación ajustada a lo que realmente necesitas —y no a lo que se vende más fácil—, [cuéntanos el caso](/contacto). Y si te interesa el detalle de cómo trabajamos, está en [páginas web](/servicio/paginas-web).
+Si quieres una estimación ajustada a lo que realmente necesitas —y no a lo que se vende más fácil—, [cuéntanos el caso](/contacto). Y si te interesa el detalle de cómo trabajamos, está en [páginas web](/estudio#servicios).

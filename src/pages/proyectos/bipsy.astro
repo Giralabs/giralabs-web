@@ -1,0 +1,885 @@
+---
+import Base from '../../layouts/Base.astro';
+import Footer from '../../components/Footer.astro';
+import Arrow from '../../components/Arrow.astro';
+import { BIPSY } from '../../data/site';
+
+const SCREENS = [
+  { img: 'pagina-principal-cliente', app: 'Bipsy', title: 'Explorar', body: 'Categorías, tus sitios de siempre y negocios destacados.' },
+  { img: 'cliente-mapa', app: 'Bipsy', title: 'Mapa', body: 'Los negocios de tu zona, con su valoración.' },
+  { img: 'cliente-selecciona-profesional', app: 'Bipsy', title: '¿Con quién?', body: 'Eliges profesional o el primero que tenga hueco.' },
+  { img: 'cliente-reserva-hora', app: 'Bipsy', title: '¿A qué hora?', body: 'Solo huecos reales. Si ninguno encaja, te avisamos.' },
+  { img: 'cliente-mis-citas', app: 'Bipsy', title: 'Mis citas', body: 'Próximas y pasadas, cada una con su estado.' },
+  { img: 'business-agenda-hoy', app: 'Business', title: 'Tu agenda', body: 'Las citas de hoy, las pendientes y la lista de espera.' },
+  { img: 'business-servicios', app: 'Business', title: 'Servicios', body: 'Precio, duración y quién lo hace.' },
+  { img: 'business-cliente-detail', app: 'Business', title: 'Ficha de cliente', body: 'Notas, citas, reseñas y pagos de cada cliente.' },
+  { img: 'business-chat', app: 'Business', title: 'Mensajes', body: 'El chat con tus clientes, dentro de la app.' },
+  { img: 'business-equipo', app: 'Business', title: 'Equipo', body: 'Trabajadores, ausencias e invitaciones.' },
+  { img: 'business-resenas', app: 'Business', title: 'Reseñas', body: 'Lo que opinan tus clientes, y tus respuestas.' },
+];
+
+const STEPS = [
+  { title: 'El negocio se da de alta', body: 'Descarga Bipsy Business y crea el salón desde el móvil: datos, equipo y horario.' },
+  { title: 'Publica servicios y horarios', body: 'Cada servicio con su duración, su precio y los profesionales que lo realizan.' },
+  { title: 'El cliente reserva', body: 'Encuentra el salón en Bipsy, ve los huecos reales y confirma su cita al instante.' },
+  { title: 'Ambos ven lo mismo', body: 'La cita aparece en la agenda del negocio y en el móvil del cliente, sincronizada.' },
+];
+
+const PRINCIPLES = [
+  { title: 'Cercano, nunca infantil', body: 'Acompaña sin estorbar: aparece en los momentos en que el usuario duda.' },
+  { title: 'Un sistema, no un sticker', body: 'Poses, expresiones y escenarios definidos para cubrir todo el producto.' },
+  { title: 'Coherente en las dos apps', body: 'El mismo personaje, distinto vestuario: sudadera en Bipsy, traje en Business.' },
+];
+
+const ROADMAP = [
+  { phase: 'Descubrimiento y validación', state: 'done', label: 'Hecho', body: 'Entrevistas con barberías y peluquerías para entender cómo gestionan hoy su agenda.' },
+  { phase: 'Identidad y sistema de diseño', state: 'done', label: 'Hecho', body: 'Marca, Bip, paleta y librería de componentes compartida por las dos apps.' },
+  { phase: 'Desarrollo de las dos apps', state: 'done', label: 'Hecho', body: 'Motor de reservas, agenda en tiempo real y las dos aplicaciones en Flutter.' },
+  { phase: 'Lanzamiento en el App Store', state: 'done', label: 'Noviembre 2026', body: 'Bipsy y Bipsy Business, publicadas para iPhone y iPad.' },
+  { phase: 'Android en Google Play', state: 'active', label: 'En unas semanas', body: 'Las dos apps, también para Android.' },
+];
+---
+
+<Base
+  page="project"
+  title="Bipsy — Caso de estudio"
+  description="Bipsy y Bipsy Business: la app de citas para peluquerías, barberías y estética que hemos diseñado y programado en Giralabs. Ya en el App Store."
+>
+  <!-- ================= HERO ================= -->
+  <section class="cs-hero wrap" aria-labelledby="cs-title">
+    <div class="cs-hero__top">
+      <a class="eyebrow u-link" href="/proyectos">← Proyectos</a>
+      <span class="eyebrow muted">Caso de estudio · 01</span>
+    </div>
+
+    <div class="cs-hero__titlebox">
+      <h1 id="cs-title" class="cs-hero__title" data-split data-stagger="0.08">Bipsy</h1>
+      <img class="cs-hero__icon" src="/img/bipsy/bipsy-icon.webp" alt="" width="96" height="96" data-fade data-delay="0.6" />
+    </div>
+    <p class="cs-hero__lead lead" data-split data-delay="0.2">
+      <span class="serif">Reservas para belleza y bienestar.</span> Dos apps, un mismo ecosistema.
+    </p>
+
+    <dl class="cs-meta">
+      <div data-fade data-delay="0.3"><dt>Año</dt><dd>2026</dd></div>
+      <div data-fade data-delay="0.35"><dt>Tipo</dt><dd>Producto propio</dd></div>
+      <div data-fade data-delay="0.4"><dt>Disciplinas</dt><dd>Estrategia, marca, UX/UI, Flutter, backend</dd></div>
+      <div data-fade data-delay="0.45"><dt>Plataformas</dt><dd>iPhone y iPad · Android, muy pronto</dd></div>
+      <div data-fade data-delay="0.5"><dt>Estado</dt><dd><i class="live"></i> Ya en el App Store</dd></div>
+    </dl>
+  </section>
+
+  <!-- ================= HERO MEDIA ================= -->
+  <section class="cs-media wrap" aria-label="Bipsy, lanzamiento">
+    <div class="cs-media__frame" data-clip>
+      <div class="cs-media__inner" data-parallax="0.06">
+        <img class="cs-media__post" src="/img/bipsy/carrusel-1.webp" alt="Anuncio de lanzamiento: dos apps, ya en iPhone" width="1080" height="1350" />
+        <img class="cs-media__web" src="/img/bipsy/bipsy-es.webp" alt="La web bipsy.es para reservar desde el navegador" width="1600" height="1000" />
+      </div>
+    </div>
+    <div class="cs-media__cta">
+      <a class="pill pill--dark" href={BIPSY.appStore} target="_blank" rel="noopener"><span class="roll"><span>Bipsy en el App Store</span><span>Descargar</span></span><Arrow dir="ne" /></a>
+      <a class="pill" href={BIPSY.appStoreBusiness} target="_blank" rel="noopener"><span class="roll"><span>Bipsy Business</span><span>Descargar</span></span><Arrow dir="ne" /></a>
+      <a class="pill pill--ghost" href={BIPSY.web} target="_blank" rel="noopener"><span class="roll"><span>bipsy.es</span><span>Visitar web</span></span><Arrow dir="ne" /></a>
+    </div>
+  </section>
+
+  <!-- ================= CHALLENGE ================= -->
+  <section class="section cs-intro wrap" aria-labelledby="ch-title">
+    <h2 id="ch-title" class="eyebrow muted">El reto</h2>
+    <p class="cs-intro__text" data-scrub>
+      Pedir cita en una peluquería o una barbería seguía siendo escribir un mensaje y esperar respuesta.
+      Queríamos que fuera tan fácil como elegir una hora: ver los huecos reales, confirmar al instante
+      y que el negocio lo tenga todo en el móvil, sin papel ni agendas sueltas.
+    </p>
+  </section>
+
+  <!-- ================= TWO APPS ================= -->
+  <section class="section cs-apps wrap" aria-labelledby="apps-title">
+    <h2 id="apps-title" class="h1" data-split>Dos apps, <span class="serif">un ecosistema.</span></h2>
+    <div class="cs-apps__grid">
+      <article class="app app--client" data-fade>
+        <div class="app__media"><img src="/img/bipsy/bipsy-app-2026-11.webp" alt="Bip saludando junto a la pantalla de inicio de Bipsy" width="1414" height="1090" loading="lazy" /></div>
+        <div class="app__body">
+          <h3 class="h3">Bipsy</h3>
+          <p class="body-l">La app de cliente. Encuentra el sitio, elige servicio y profesional, y confirma la hora sin escribir a nadie.</p>
+          <a class="u-link app__link" href={BIPSY.appStore} target="_blank" rel="noopener">Descargar en el App Store ↗</a>
+        </div>
+      </article>
+      <article class="app app--business" data-fade data-delay="0.15">
+        <div class="app__media"><img src="/img/bipsy/bipsy-business-app-2026-11.webp" alt="Bip con traje junto a la agenda de Bipsy Business" width="1414" height="962" loading="lazy" /></div>
+        <div class="app__body">
+          <h3 class="h3">Bipsy Business</h3>
+          <p class="body-l">La app del salón. La agenda del día entera en una pantalla, con todo lo necesario para confirmar, mover o cerrar un hueco.</p>
+          <a class="u-link app__link" href={BIPSY.appStoreBusiness} target="_blank" rel="noopener">Descargar en el App Store ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= SCREENS (pinned horizontal) ================= -->
+  <section class="screens" aria-labelledby="sc-title" data-screens>
+    <div class="screens__pin">
+      <div class="screens__head wrap">
+        <h2 id="sc-title" class="eyebrow">Pantallas</h2>
+        <span class="eyebrow screens__count"><span data-screen-i>01</span> / {String(SCREENS.length).padStart(2, '0')}</span>
+      </div>
+      <div class="screens__track" data-screens-track>
+        <div class="screens__intro">
+          <p class="h2">Once pantallas,<br /><span class="serif">cero dudas.</span></p>
+          <p class="body-l">Cada pantalla responde a una sola pregunta. Desliza para recorrer las dos apps.</p>
+        </div>
+        {SCREENS.map((s, i) => (
+          <figure class="screen">
+            <div class="screen__phone">
+              <img src={`/img/bipsy/${s.img}.webp`} alt={`${s.app}: ${s.title}`} loading="lazy" />
+            </div>
+            <figcaption>
+              <span class="screen__n">{String(i + 1).padStart(2, '0')} · {s.app}</span>
+              <span class="screen__t">{s.title}</span>
+              <span class="screen__b">{s.body}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="screens__bar"><i data-screens-bar></i></div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="section cs-steps wrap" aria-labelledby="st-title">
+    <div class="cs-steps__head">
+      <h2 id="st-title" class="eyebrow muted">Cómo funciona</h2>
+      <p class="h2" data-split>De la agenda del salón <span class="serif">al móvil del cliente.</span></p>
+    </div>
+    <ol class="cs-steps__list">
+      {STEPS.map((s, i) => (
+        <li class="step" data-fade data-delay={String(i * 0.1)}>
+          <span class="step__n">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="h3">{s.title}</h3>
+          <p>{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- ================= BIP ================= -->
+  <section class="bip" aria-labelledby="bip-title">
+    <div class="bip__inner wrap">
+      <div class="bip__text">
+        <p class="eyebrow">Personaje</p>
+        <h2 id="bip-title" class="display bip__title" data-split>Hola, <span class="serif">soy Bip.</span></h2>
+        <ul class="bip__principles" role="list">
+          {PRINCIPLES.map((p, i) => (
+            <li data-fade data-delay={String(i * 0.1)}>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="bip__poses" data-bip-poses>
+        <img class="pose pose--1" src="/img/bipsy/bip_hello_animated.webp" alt="Bip saludando" loading="lazy" />
+        <img class="pose pose--2" src="/img/bipsy/bip-laughing.webp" alt="Bip riendo" loading="lazy" />
+        <img class="pose pose--3" src="/img/bipsy/bip-pockets.webp" alt="Bip con las manos en los bolsillos" loading="lazy" />
+        <img class="pose pose--4" src="/img/bipsy/bip-recool.webp" alt="Bip relajado" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WEBS ================= -->
+  <section class="section cs-webs wrap" aria-labelledby="wb-title">
+    <h2 id="wb-title" class="eyebrow muted">También en la web</h2>
+    <div class="cs-webs__grid">
+      <a class="web" href={BIPSY.web} target="_blank" rel="noopener" data-cursor="Visitar">
+        <div class="web__frame" data-clip>
+          <div class="web__bar"><i></i><i></i><i></i><span>bipsy.es</span></div>
+          <img src="/img/bipsy/bipsy-es.webp" alt="Portada de bipsy.es" loading="lazy" />
+        </div>
+        <h3 class="h3">Reservar desde el navegador</h3>
+        <p class="body-l">Buscar por servicio, zona y día, y pedir cita sin descargar la app.</p>
+      </a>
+      <a class="web" href={BIPSY.webBusiness} target="_blank" rel="noopener" data-cursor="Visitar">
+        <div class="web__frame" data-clip>
+          <div class="web__bar"><i></i><i></i><i></i><span>business.bipsy.es</span></div>
+          <img src="/img/bipsy/business-bipsy-es.webp" alt="Portada de business.bipsy.es" loading="lazy" />
+        </div>
+        <h3 class="h3">La web de Bipsy Business</h3>
+        <p class="body-l">Funcionalidades, precios y alta, para el negocio que quiere conocerla antes de empezar.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= ROADMAP ================= -->
+  <section class="section cs-road wrap" aria-labelledby="rd-title">
+    <h2 id="rd-title" class="h1" data-split>Hoja <span class="serif">de ruta</span></h2>
+    <ol class="road">
+      {ROADMAP.map((r, i) => (
+        <li class:list={['road__item', `is-${r.state}`]}>
+          <hr class="rule" data-line />
+          <div class="road__row">
+            <span class="road__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="road__t">{r.phase}</h3>
+            <p class="road__b">{r.body}</p>
+            <span class="road__s"><i></i>{r.label}</span>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- ================= NEXT ================= -->
+  <section class="next" aria-label="Siguiente proyecto">
+    <a class="next__link" href="/contacto" data-cursor="Hablemos">
+      <span class="eyebrow">Siguiente proyecto</span>
+      <span class="next__big">El <span class="serif">tuyo</span> <Arrow dir="e" class="next__arrow" /></span>
+    </a>
+  </section>
+
+  <Footer cta={false} />
+</Base>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { onEnter, reducedMotion } from '../../scripts/state';
+  gsap.registerPlugin(ScrollTrigger);
+
+  onEnter(() => {
+    // Pinned horizontal screens
+    const section = document.querySelector<HTMLElement>('[data-screens]')!;
+    const track = document.querySelector<HTMLElement>('[data-screens-track]')!;
+    const bar = document.querySelector<HTMLElement>('[data-screens-bar]')!;
+    const idx = document.querySelector<HTMLElement>('[data-screen-i]')!;
+    const total = track.querySelectorAll('.screen').length;
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 761px)', () => {
+      const dist = () => track.scrollWidth - innerWidth;
+      const tween = gsap.to(track, {
+        x: () => -dist(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: () => `+=${dist()}`,
+          pin: true,
+          scrub: 0.8,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            bar.style.transform = `scaleX(${self.progress})`;
+            idx.textContent = String(Math.min(total, Math.max(1, Math.round(self.progress * (total - 1)) + 1))).padStart(2, '0');
+          },
+        },
+      });
+      // Phones tilt with scroll velocity
+      track.querySelectorAll<HTMLElement>('.screen__phone').forEach((p) => {
+        gsap.fromTo(p, { rotate: 6, y: 40 }, {
+          rotate: -6, y: -40, ease: 'none',
+          scrollTrigger: { trigger: p, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true },
+        });
+      });
+    });
+
+    // Bip poses fan out on scroll
+    if (!reducedMotion) {
+      gsap.from('.pose', {
+        y: 120,
+        rotate: (i: number) => [-14, 8, -6, 12][i],
+        opacity: 0,
+        stagger: 0.12,
+        duration: 1.4,
+        ease: 'expo.out',
+        scrollTrigger: { trigger: '[data-bip-poses]', start: 'top 75%', once: true },
+      });
+    }
+  });
+</script>
+
+<style>
+  /* ---------------- Hero ---------------- */
+  .cs-hero {
+    padding-top: calc(var(--header-h) + 2rem);
+  }
+  .cs-hero__top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+  .cs-hero__titlebox {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+  }
+  .cs-hero__title {
+    margin: 0;
+    font-size: clamp(6rem, 27vw, 30rem);
+    line-height: 0.78;
+    letter-spacing: -0.075em;
+    font-weight: 500;
+    margin-left: -0.05em;
+  }
+  .cs-hero__icon {
+    width: clamp(56px, 7vw, 110px);
+    height: auto;
+    border-radius: 24%;
+    margin: 1.5vw 0 0 1.5vw;
+    box-shadow: 0 20px 40px -18px rgba(40, 80, 60, 0.5);
+    animation: bob 5s ease-in-out infinite;
+  }
+  @keyframes bob {
+    50% { transform: translateY(-8px) rotate(6deg); }
+  }
+  .cs-hero__lead {
+    margin-top: 1.6rem;
+    max-width: 30ch;
+  }
+  .cs-meta {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+  }
+  .cs-meta dt {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--ink-3);
+    margin-bottom: 0.35rem;
+  }
+  .cs-meta dd {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .live {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 0.3rem;
+    border-radius: 50%;
+    background: #46b37a;
+    box-shadow: 0 0 0 3px rgba(70, 179, 122, 0.2);
+    vertical-align: middle;
+  }
+  @media (max-width: 860px) {
+    .cs-meta {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* ---------------- Media ---------------- */
+  .cs-media {
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  .cs-media__frame {
+    position: relative;
+    height: min(88vh, 62vw);
+    border-radius: 22px;
+    overflow: hidden;
+    background: #2c3236;
+  }
+  .cs-media__inner {
+    position: absolute;
+    inset: -6% 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4%;
+    padding: 0 6%;
+    background:
+      radial-gradient(40% 60% at 25% 50%, rgba(170, 230, 200, 0.18), transparent 70%),
+      #2c3236;
+  }
+  .cs-media__post {
+    height: 74%;
+    width: auto;
+    border-radius: 14px;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6);
+    transform: rotate(-3deg);
+  }
+  .cs-media__web {
+    width: 54%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6);
+    transform: rotate(2deg);
+  }
+  .cs-media__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.2rem;
+  }
+  @media (max-width: 760px) {
+    .cs-media__frame {
+      height: 120vw;
+    }
+    .cs-media__inner {
+      flex-direction: column;
+      padding: 8% 6%;
+    }
+    .cs-media__post {
+      height: 55%;
+    }
+    .cs-media__web {
+      width: 92%;
+    }
+  }
+
+  /* ---------------- Intro ---------------- */
+  .cs-intro {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: var(--pad);
+  }
+  .cs-intro h2 {
+    margin: 0.6rem 0 0;
+  }
+  .cs-intro__text {
+    margin: 0;
+    font-size: clamp(1.8rem, 3.6vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+  @media (max-width: 760px) {
+    .cs-intro {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------------- Apps ---------------- */
+  .cs-apps {
+    padding-top: 0;
+  }
+  .cs-apps__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--pad);
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+  .app {
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--bg-3);
+  }
+  /* Both renders sit on white, so a multiply blend lets them melt into the
+     tinted panel. They are shown whole (contain) and stand on the bottom edge,
+     the same way in both cards. */
+  .app__media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    padding: 7% 6% 0;
+    overflow: hidden;
+  }
+  .app--client .app__media {
+    background: #e5f2ea;
+  }
+  .app--business .app__media {
+    background: #e7ebf1;
+  }
+  .app__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: 50% 100%;
+    mix-blend-mode: multiply;
+    transform-origin: 50% 100%;
+    transition: transform 1.4s var(--ease);
+  }
+  .app:hover .app__media img {
+    transform: scale(1.03);
+  }
+  .app__body {
+    display: grid;
+    gap: 0.7rem;
+    padding: 1.6rem;
+  }
+  .app__link {
+    justify-self: start;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  @media (max-width: 760px) {
+    .cs-apps__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------------- Screens ---------------- */
+  .screens {
+    background: var(--ink);
+    color: var(--white);
+    border-radius: 28px;
+    overflow: hidden;
+  }
+  .screens__pin {
+    height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding-block: calc(var(--header-h) + 0.5rem) 2rem;
+  }
+  .screens__head {
+    display: flex;
+    justify-content: space-between;
+  }
+  .screens__count {
+    font-variant-numeric: tabular-nums;
+  }
+  .screens__track {
+    display: flex;
+    align-items: center;
+    gap: clamp(2rem, 4vw, 4rem);
+    padding-inline: var(--pad) 20vw;
+    width: max-content;
+    will-change: transform;
+  }
+  .screens__intro {
+    width: min(30rem, 80vw);
+    display: grid;
+    gap: 1.5rem;
+  }
+  .screens__intro .serif {
+    color: #a8e3c4;
+  }
+  .screens__intro .body-l {
+    color: rgba(255, 250, 246, 0.65);
+  }
+  .screen {
+    margin: 0;
+    width: clamp(200px, 19vw, 280px);
+    display: grid;
+    gap: 1.2rem;
+  }
+  .screen__phone {
+    border-radius: 30px;
+    padding: 7px;
+    background: #2a2a2a;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15), 0 40px 60px -30px rgba(0, 0, 0, 0.8);
+  }
+  .screen__phone img {
+    width: 100%;
+    border-radius: 24px;
+    max-height: 56vh;
+    object-fit: cover;
+    object-position: top;
+  }
+  .screen figcaption {
+    display: grid;
+    gap: 0.3rem;
+  }
+  .screen__n {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: rgba(255, 250, 246, 0.45);
+  }
+  .screen__t {
+    font-size: 1.4rem;
+    letter-spacing: -0.03em;
+  }
+  .screen__b {
+    font-size: 0.88rem;
+    color: rgba(255, 250, 246, 0.65);
+  }
+  .screens__bar {
+    margin: 0 var(--pad);
+    height: 1px;
+    background: rgba(255, 250, 246, 0.15);
+  }
+  .screens__bar i {
+    display: block;
+    height: 100%;
+    background: var(--white);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  @media (max-width: 760px) {
+    .screens__pin {
+      height: auto;
+      padding-block: 4rem 2rem;
+    }
+    .screens__track {
+      width: auto;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-block: 2rem;
+    }
+    .screen,
+    .screens__intro {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+    }
+    .screen {
+      width: 62vw;
+    }
+  }
+
+  /* ---------------- Steps ---------------- */
+  .cs-steps__head {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .cs-steps__head .h2 {
+    max-width: 18ch;
+  }
+  .cs-steps__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--pad);
+  }
+  .step {
+    display: grid;
+    align-content: start;
+    gap: 0.8rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--ink);
+  }
+  .step__n {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    line-height: 0.9;
+  }
+  .step p {
+    margin: 0;
+    color: var(--ink-2);
+  }
+  @media (max-width: 860px) {
+    .cs-steps__list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* ---------------- Bip ---------------- */
+  .bip {
+    background: linear-gradient(180deg, #dff1e7, #c9e7d6);
+    border-radius: 28px;
+    overflow: hidden;
+    color: #182621;
+  }
+  .bip__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--pad);
+    align-items: center;
+    padding-block: clamp(5rem, 10vw, 9rem);
+  }
+  .bip__title {
+    margin: 1rem 0 2.5rem;
+  }
+  .bip__principles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.2rem;
+    max-width: 30rem;
+  }
+  .bip__principles li {
+    padding-top: 1rem;
+    border-top: 1px solid rgba(24, 38, 33, 0.2);
+  }
+  .bip__principles h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .bip__principles p {
+    margin: 0;
+    color: rgba(24, 38, 33, 0.72);
+  }
+  .bip__poses {
+    position: relative;
+    height: min(70vh, 640px);
+  }
+  .pose {
+    position: absolute;
+    bottom: 0;
+    width: auto;
+    height: 72%;
+    filter: drop-shadow(0 30px 30px rgba(24, 60, 45, 0.25));
+    transition: transform 0.9s var(--ease);
+  }
+  .pose--1 { left: 0; height: 80%; z-index: 2; }
+  .pose--2 { left: 24%; bottom: 12%; height: 60%; z-index: 1; }
+  .pose--3 { left: 48%; height: 76%; z-index: 3; }
+  .pose--4 { right: 0; bottom: 8%; height: 62%; z-index: 1; }
+  .pose:hover {
+    transform: translateY(-6%) rotate(-4deg) scale(1.04);
+  }
+  @media (max-width: 860px) {
+    .bip__inner {
+      grid-template-columns: 1fr;
+    }
+    .bip__poses {
+      height: 90vw;
+    }
+  }
+
+  /* ---------------- Webs ---------------- */
+  .cs-webs__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--pad);
+    margin-top: 1.5rem;
+  }
+  .web {
+    display: grid;
+    gap: 0.8rem;
+  }
+  .web__frame {
+    border-radius: 16px;
+    overflow: hidden;
+    background: #1f2427;
+    box-shadow: 0 30px 60px -35px rgba(40, 20, 10, 0.5);
+  }
+  .web__bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.55);
+  }
+  .web__bar i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .web__bar span {
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0.2rem 1.5rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .web__frame img {
+    width: 100%;
+    transition: transform 1.4s var(--ease);
+  }
+  .web:hover .web__frame img {
+    transform: scale(1.03);
+  }
+  .web .h3 {
+    margin-top: 0.6rem;
+  }
+  @media (max-width: 760px) {
+    .cs-webs__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------------- Roadmap ---------------- */
+  .road {
+    list-style: none;
+    margin: clamp(2rem, 4vw, 3.5rem) 0 0;
+    padding: 0;
+  }
+  .road__row {
+    display: grid;
+    grid-template-columns: 4rem 1.2fr 1.6fr auto;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 1.4rem 0;
+  }
+  .road__n {
+    font-size: 0.8rem;
+    color: var(--ink-3);
+  }
+  .road__t {
+    margin: 0;
+    font-size: clamp(1.3rem, 2.2vw, 2rem);
+    font-weight: 450;
+    letter-spacing: -0.035em;
+  }
+  .road__b {
+    margin: 0;
+    color: var(--ink-2);
+  }
+  .road__s {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    box-shadow: inset 0 0 0 1px var(--line);
+    white-space: nowrap;
+  }
+  .road__s i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .is-active .road__s {
+    background: var(--ink);
+    color: var(--white);
+  }
+  .is-active .road__s i {
+    background: var(--apricot);
+    animation: pulse 1.6s infinite;
+  }
+  @keyframes pulse {
+    50% { opacity: 0.3; }
+  }
+  @media (max-width: 760px) {
+    .road__row {
+      grid-template-columns: 2.4rem 1fr;
+    }
+    .road__b,
+    .road__s {
+      grid-column: 2;
+    }
+    .road__s {
+      justify-self: start;
+    }
+  }
+
+  /* ---------------- Next ---------------- */
+  .next {
+    padding: clamp(4rem, 10vw, 9rem) var(--pad) clamp(6rem, 12vw, 10rem);
+    border-top: 1px solid var(--line);
+  }
+  .next__link {
+    display: grid;
+    gap: 1rem;
+  }
+  .next__big {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15em;
+    font-size: clamp(5rem, 19vw, 20rem);
+    line-height: 0.82;
+    letter-spacing: -0.07em;
+    font-weight: 450;
+    transition: transform 1s var(--ease);
+  }
+  .next__big .serif {
+    margin-left: 0.15em;
+    letter-spacing: -0.03em;
+    transition: color 0.5s;
+  }
+  .next__link:hover .next__big {
+    transform: translateX(2vw);
+  }
+  .next__link:hover .serif {
+    color: var(--apricot);
+  }
+  :global(.next__arrow) {
+    width: 0.5em !important;
+    height: 0.5em !important;
+    transition: transform 1s var(--ease);
+  }
+  .next__link:hover :global(.next__arrow) {
+    transform: translateX(0.15em);
+  }
+</style>

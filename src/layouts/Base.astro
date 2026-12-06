@@ -1,0 +1,627 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import Arrow from '../components/Arrow.astro';
+import { SITE, NAV } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  page: 'home' | 'projects' | 'project' | 'studio' | 'blog' | 'contact' | '404' | 'legal';
+  image?: string;
+}
+
+const { title, description, page, image = '/og-image.png' } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const fullTitle = page === 'home' ? title : `${title} — Giralabs®`;
+const canonical = new URL(path, SITE.origin).href;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<!doctype html>
+<html lang="es" data-page={page}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#efe5df" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, SITE.origin).href} />
+    <meta property="og:locale" content="es_ES" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // Decide before first paint whether to show the intro (first visit of the
+      // session) or the page-transition curtain (arriving from another page).
+      (function () {
+        var d = document.documentElement;
+        try {
+          if (!sessionStorage.getItem('gl-entered')) d.classList.add('has-intro');
+          else if (sessionStorage.getItem('gl-nav')) d.classList.add('is-arriving');
+          sessionStorage.removeItem('gl-nav');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+
+    <!-- ============ Intro ============ -->
+    <div class="intro" data-intro aria-live="polite">
+      <div class="intro__inner">
+        <img class="intro__capsule" src="/img/brand/capsule.webp" alt="" width="120" height="126" />
+        <p class="intro__name">Giralabs<sup>®</sup></p>
+        <p class="intro__text">
+          Un estudio de software de Sevilla que diseña y programa
+          apps, webs y software a medida que la gente usa de verdad.
+        </p>
+        <div class="intro__action">
+          <span class="intro__count" data-intro-count>00</span>
+          <button class="pill intro__enter" data-enter="sound" disabled>
+            <span class="roll"><span>Entrar</span><span>Entrar</span></span>
+            <Arrow />
+          </button>
+        </div>
+      </div>
+      <button class="intro__mute u-link" data-enter="mute" disabled>Entrar sin sonido</button>
+    </div>
+
+    <!-- ============ Page transition ============ -->
+    <div class="curtain" aria-hidden="true">
+      <div class="curtain__panel">
+        <Logo class="curtain__logo" />
+      </div>
+    </div>
+
+    <!-- ============ Header ============ -->
+    <header class="header" data-header>
+      <a href="/" class="header__logo" aria-label="Giralabs, inicio"><Logo /></a>
+      <nav class="header__nav" aria-label="Principal">
+        {NAV.slice(0).map((item) => (
+          <a href={item.href} class:list={['u-link', { 'is-active': isActive(item.href) }]} aria-current={isActive(item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+      <button class="round-btn eyes" data-menu-toggle aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span class="eyes__eye"><i></i></span>
+        <span class="eyes__eye"><i></i></span>
+      </button>
+    </header>
+
+    <!-- ============ Menu ============ -->
+    <div class="menu" id="menu" data-menu aria-hidden="true">
+      <div class="menu__scrim" data-menu-close></div>
+      <div class="menu__card" role="dialog" aria-label="Menú">
+        <ul class="menu__list">
+          {NAV.map((item) => (
+            <li>
+              <a href={item.href} class:list={['menu__link', { 'is-active': isActive(item.href) }]}>
+                <span class="menu__n">{item.n}</span>
+                <span class="menu__l">{item.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="menu__info">
+          <a href={`mailto:${SITE.email}`}>⮡ {SITE.email}</a>
+          <a href={SITE.phoneHref}>⮡ {SITE.phone}</a>
+          {SITE.socials.map((s) => <a href={s.href} target="_blank" rel="noopener">⮡ {s.label}</a>)}
+        </div>
+        <p class="menu__foot"><span>Sevilla, España</span><span data-clock>--:--</span></p>
+      </div>
+    </div>
+
+    <!-- ============ Cursor ============ -->
+    <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__label" data-cursor-label></span></div>
+
+    <div class="grain" aria-hidden="true"></div>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <!-- ============ Bottom bar ============ -->
+    <div class="bbar" data-bbar>
+      <div class="bbar__l">
+        <button class="round-btn round-btn--dark sound" data-sound-toggle aria-pressed="false" aria-label="Activar sonido ambiente">
+          <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </button>
+      </div>
+      <a class="bbar__c" href="/estudio" aria-label="Estudio en Sevilla">
+        <span>Sevilla</span>
+        <span class="bbar__globe" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.3" /><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1.3" /><path d="M3 12h18M5 7.5h14M5 16.5h14" fill="none" stroke="currentColor" stroke-width="1.1" /></svg>
+        </span>
+        <span data-clock>--:--</span>
+      </a>
+      <div class="bbar__r">©2026</div>
+    </div>
+
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  /* ---------------- Intro ---------------- */
+  .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: none;
+    place-items: center;
+    background: var(--bg);
+    text-align: center;
+  }
+  .has-intro .intro {
+    display: grid;
+  }
+  .intro__inner {
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+    max-width: 22rem;
+    padding: 1rem;
+  }
+  .intro__capsule {
+    width: 64px;
+    height: auto;
+    margin-bottom: 0.6rem;
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 12px 18px rgba(120, 80, 60, 0.18));
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-8px) rotate(6deg); }
+  }
+  .intro__name {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .intro__name sup {
+    font-size: 0.6em;
+  }
+  .intro__text {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.3;
+    color: var(--ink-2);
+  }
+  .intro__action {
+    display: grid;
+    place-items: center;
+    margin-top: 1.2rem;
+    height: 2.6rem;
+  }
+  .intro__action > * {
+    grid-area: 1 / 1;
+  }
+  .intro__count {
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-3);
+    transition: opacity 0.4s;
+  }
+  .intro__enter {
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 0.6s var(--ease), transform 0.8s var(--ease), color 0.45s var(--ease);
+  }
+  .intro.is-ready .intro__count {
+    opacity: 0;
+  }
+  .intro.is-ready .intro__enter {
+    opacity: 1;
+    transform: none;
+  }
+  .intro__mute {
+    position: absolute;
+    bottom: 2.2rem;
+    left: 50%;
+    translate: -50% 0;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+  .intro__mute::after {
+    transform: scaleX(1);
+  }
+  .intro.is-ready .intro__mute {
+    opacity: 1;
+  }
+
+  /* ---------------- Curtain ---------------- */
+  .curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .curtain__panel {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--bg-2);
+    transform: translateY(100%);
+    border-radius: 0;
+  }
+  .is-arriving .curtain__panel {
+    transform: none;
+  }
+  .curtain__logo {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+  }
+
+  /* ---------------- Header ---------------- */
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: var(--header-h);
+    padding-inline: var(--pad);
+    pointer-events: none;
+    transition: transform 0.7s var(--ease), color 0.4s;
+  }
+  .header > * {
+    pointer-events: auto;
+  }
+  .header.is-hidden {
+    transform: translateY(-110%);
+  }
+  .header__nav {
+    display: flex;
+    gap: 1.5rem;
+    margin-left: auto;
+    font-size: 0.95rem;
+    font-weight: 450;
+  }
+  .eyes {
+    gap: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .eyes__eye {
+    position: relative;
+    width: 9px;
+    height: 9px;
+  }
+  .eyes__eye i {
+    position: absolute;
+    inset: 1.5px;
+    border-radius: 50%;
+    background: var(--ink);
+    transform: translate(var(--ex, 0px), var(--ey, 0px));
+    transition: transform 0.15s linear, height 0.12s;
+  }
+  .eyes.is-blink .eyes__eye i {
+    transform: translate(var(--ex, 0px), var(--ey, 0px)) scaleY(0.1);
+  }
+  .menu-open .eyes__eye i {
+    transform: none;
+    border-radius: 2px;
+    inset: 4px -1px;
+  }
+  .menu-open .eyes__eye:first-child i {
+    transform: translateX(3px) rotate(45deg);
+  }
+  .menu-open .eyes__eye:last-child i {
+    transform: translateX(-3px) rotate(-45deg);
+  }
+  @media (max-width: 760px) {
+    .header__nav {
+      display: none;
+    }
+  }
+
+  /* ---------------- Menu ---------------- */
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 790;
+    pointer-events: none;
+  }
+  .menu__scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(28, 24, 21, 0.18);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    transition: opacity 0.6s var(--ease);
+  }
+  .menu__card {
+    position: absolute;
+    top: calc(var(--header-h) - 0.5rem);
+    right: var(--pad);
+    width: min(25rem, calc(100vw - 2 * var(--pad)));
+    padding: 1.4rem 1.4rem 1.1rem;
+    border-radius: 22px;
+    background: var(--white);
+    box-shadow: 0 30px 80px -30px rgba(60, 30, 20, 0.35);
+    transform-origin: top right;
+    transform: scale(0.6) translateY(-10px);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.7s var(--ease), opacity 0.4s var(--ease), visibility 0s 0.7s;
+  }
+  .menu-open .menu {
+    pointer-events: auto;
+  }
+  .menu-open .menu__scrim {
+    opacity: 1;
+  }
+  .menu-open .menu__card {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    transition: transform 0.7s var(--ease), opacity 0.4s var(--ease), visibility 0s;
+  }
+  .menu__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .menu__link {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.1rem 0;
+    font-size: clamp(2.6rem, 5vw, 3.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.05em;
+    font-weight: 450;
+    transition: color 0.3s, transform 0.6s var(--ease);
+  }
+  .menu__n {
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    margin-top: 0.7em;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .menu__link:hover,
+  .menu__link.is-active {
+    transform: translateX(0.4rem);
+  }
+  .menu__l {
+    position: relative;
+  }
+  .menu__l::after {
+    content: '';
+    position: absolute;
+    right: -0.45em;
+    top: 0.42em;
+    width: 0.16em;
+    height: 0.16em;
+    border-radius: 50%;
+    background: var(--apricot);
+    transform: scale(0);
+    transition: transform 0.5s var(--ease);
+  }
+  .menu__link:hover .menu__l::after,
+  .menu__link.is-active .menu__l::after {
+    transform: scale(1);
+  }
+  .menu-open .menu__list li {
+    animation: menuIn 0.8s var(--ease) both;
+  }
+  .menu-open .menu__list li:nth-child(2) { animation-delay: 0.05s; }
+  .menu-open .menu__list li:nth-child(3) { animation-delay: 0.1s; }
+  .menu-open .menu__list li:nth-child(4) { animation-delay: 0.15s; }
+  .menu-open .menu__list li:nth-child(5) { animation-delay: 0.2s; }
+  @keyframes menuIn {
+    from { opacity: 0; transform: translateY(30px); }
+  }
+  .menu__info {
+    display: grid;
+    gap: 0.2rem;
+    margin-top: 1.4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.88rem;
+    color: var(--ink-2);
+  }
+  .menu__info a:hover {
+    color: var(--ink);
+  }
+  .menu__foot {
+    display: flex;
+    justify-content: space-between;
+    margin: 1rem 0 0;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--ink-3);
+  }
+
+  /* ---------------- Bottom bar ---------------- */
+  .bbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 780;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 var(--pad) var(--pad);
+    pointer-events: none;
+    font-size: 0.78rem;
+  }
+  .bbar > * {
+    pointer-events: auto;
+  }
+  .bbar__l {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  @keyframes ping {
+    70% { box-shadow: 0 0 0 7px rgba(255, 159, 107, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 159, 107, 0); }
+  }
+  .bbar__c {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-transform: uppercase;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .bbar__globe {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--white);
+    transition: transform 0.6s var(--ease);
+  }
+  .bbar__globe svg {
+    width: 18px;
+    height: 18px;
+    animation: spin 12s linear infinite;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  .bbar__c:hover .bbar__globe {
+    transform: scale(1.12);
+  }
+  .bbar__r {
+    justify-self: end;
+    font-size: 0.75rem;
+  }
+  .sound {
+    width: 2.6rem;
+    height: 2.6rem;
+    box-shadow: 0 0 0 1px rgba(255, 250, 246, 0.28);
+  }
+  .sound__bars {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 12px;
+  }
+  .sound__bars i {
+    width: 2px;
+    height: 3px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: height 0.3s;
+  }
+  .sound.is-on .sound__bars i {
+    animation: eq 0.9s ease-in-out infinite;
+  }
+  .sound.is-on .sound__bars i:nth-child(2) { animation-delay: -0.3s; }
+  .sound.is-on .sound__bars i:nth-child(3) { animation-delay: -0.6s; }
+  .sound.is-on .sound__bars i:nth-child(4) { animation-delay: -0.15s; }
+  @keyframes eq {
+    0%, 100% { height: 3px; }
+    50% { height: 12px; }
+  }
+
+  /* Outside the home hero only the sound button stays */
+  html:not([data-page='home']) .bbar__news,
+  html:not([data-page='home']) .bbar__c,
+  html:not([data-page='home']) .bbar__r,
+  .bbar.is-compact .bbar__news,
+  .bbar.is-compact .bbar__c,
+  .bbar.is-compact .bbar__r {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+  }
+  .bbar__news,
+  .bbar__c,
+  .bbar__r {
+    transition: opacity 0.5s var(--ease), transform 0.6s var(--ease), visibility 0s, color 0.45s var(--ease);
+  }
+  @media (max-width: 760px) {
+    .bbar__c,
+    .bbar__r {
+      display: none;
+    }
+    .bbar {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------------- Cursor ---------------- */
+  .cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1300;
+    pointer-events: none;
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .cursor {
+      display: block;
+    }
+  }
+  .cursor__dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    background: var(--ink);
+    transition: transform 0.5s var(--ease), background 0.3s, opacity 0.3s;
+  }
+  .cursor.is-link .cursor__dot {
+    transform: scale(0.4);
+  }
+  .cursor.is-hidden .cursor__dot {
+    opacity: 0;
+  }
+  .cursor__label {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 92px;
+    height: 92px;
+    margin: -46px 0 0 -46px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--white);
+    font-size: 0.8rem;
+    font-weight: 500;
+    transform: scale(0);
+    transition: transform 0.6s var(--ease);
+  }
+  .cursor.has-label .cursor__label {
+    transform: scale(1);
+  }
+  .cursor.has-label .cursor__dot {
+    transform: scale(0);
+  }
+</style>

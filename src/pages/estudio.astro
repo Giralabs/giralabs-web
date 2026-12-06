@@ -1,0 +1,407 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import Services from '../components/Services.astro';
+
+const VALUES = [
+  { title: 'Código bien hecho', body: 'Código limpio y fácil de mantener. Cuidamos que todo vaya rápido y nos tomamos la seguridad en serio desde el primer día.' },
+  { title: 'Diseño sencillo', body: 'Pantallas claras que se entienden a la primera. Cada animación tiene un motivo, no está de adorno.' },
+  { title: 'Sin sorpresas', body: 'Ves el avance mientras trabajamos, y los precios y plazos que te damos son realistas.' },
+];
+
+const PROCESS = [
+  { t: 'Descubrimiento', w: '2 semanas', b: 'Validamos la idea, definimos el alcance y cerramos un precio. Cero código hasta estar seguros.' },
+  { t: 'Diseño UX/UI', w: '3–4 semanas', b: 'Prototipos interactivos y un sistema de diseño que se entiende a la primera.' },
+  { t: 'Desarrollo', w: '8–10 semanas', b: 'Apps en Flutter, webs rápidas y backend sólido. Ves el avance cada semana.' },
+  { t: 'Lanzamiento y evolución', w: 'Siempre', b: 'Publicamos en App Store y Google Play, y seguimos mejorando con datos reales.' },
+];
+
+const TECH = ['Flutter', 'Swift', 'Kotlin', 'Angular', 'Astro', 'Spring', 'Java', 'Supabase', 'MongoDB', 'Xcode', 'Android Studio'];
+
+const REEL = [
+  { type: 'img', src: '/img/bipsy/pagina-principal-cliente.webp', cls: 'is-phone', alt: 'Bipsy, pantalla principal' },
+  { type: 'video', src: '/img/projects/danirayo-cover', cls: 'is-wide', alt: 'danirayo3d.es' },
+  { type: 'img', src: '/img/bipsy/bip-laughing.webp', cls: 'is-bip', alt: 'Bip riéndose' },
+  { type: 'img', src: '/img/bipsy/bipsy-es.webp', cls: 'is-wide', alt: 'La web bipsy.es' },
+  { type: 'img', src: '/img/bipsy/business-agenda-hoy.webp', cls: 'is-phone', alt: 'Bipsy Business, agenda del día' },
+  { type: 'img', src: '/img/projects/danirayo-project.jpg', cls: 'is-wide', alt: 'Ficha de proyecto en danirayo3d.es' },
+  { type: 'img', src: '/img/bipsy/cliente-reserva-hora.webp', cls: 'is-phone', alt: 'Bipsy, elegir hora' },
+];
+---
+
+<Base
+  page="studio"
+  title="Estudio"
+  description="Conoce Giralabs, estudio de desarrollo de software y apps móviles en Sevilla: quiénes somos, cómo trabajamos y con qué tecnologías."
+>
+  <!-- ================= HERO ================= -->
+  <section class="st-hero wrap" aria-labelledby="st-title">
+    <p class="eyebrow muted" data-fade>Nosotros · Sevilla, España</p>
+    <h1 id="st-title" class="display st-hero__title" data-split data-stagger="0.06">
+      Un estudio pequeño. <span class="serif">Con oficio.</span>
+    </h1>
+    <div class="st-hero__row">
+      <p class="lead" data-fade data-delay="0.4">Diseñamos y programamos apps, webs y software a medida. Trabajamos directamente con quien nos encarga el proyecto, sin intermediarios.</p>
+      <p class="st-hero__where" data-fade data-delay="0.5"><span>Sevilla, España</span><span data-clock>--:--</span></p>
+    </div>
+  </section>
+
+  <!-- ================= REEL: real work, always moving ================= -->
+  <section class="reel" aria-label="Parte de nuestro trabajo">
+    <div class="reel__track">
+      {[0, 1].map((dup) => (
+        <div class="reel__set" aria-hidden={dup === 1 ? 'true' : undefined}>
+          {REEL.map((r) => (
+            <figure class:list={['reel__tile', r.cls]}>
+              {r.type === 'video' ? (
+                <video autoplay muted loop playsinline preload="metadata" poster={`${r.src}.jpg`} aria-label={r.alt}>
+                  <source src={`${r.src}.webm`} type="video/webm" />
+                  <source src={`${r.src}.mp4`} type="video/mp4" />
+                </video>
+              ) : (
+                <img src={r.src} alt={dup === 1 ? '' : r.alt} loading="lazy" />
+              )}
+            </figure>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="section st-about wrap" aria-labelledby="ab-title">
+    <h2 id="ab-title" class="eyebrow muted">Quiénes somos</h2>
+    <div class="st-about__text">
+      <p class="st-about__big" data-scrub>
+        El buen software no sale por casualidad. Sale de entender bien el negocio, diseñar con cabeza y programar con cuidado.
+      </p>
+      <div class="st-about__cols">
+        <p class="body-l" data-fade>Somos un equipo pequeño, y lo preferimos así. Trabajamos directamente con quien nos encarga el proyecto y te contamos en todo momento cómo va.</p>
+        <p class="body-l" data-fade data-delay="0.1">Trabajamos desde Sevilla con clientes y empresas de toda España, con un servicio cercano y de calidad.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VALUES ================= -->
+  <section class="section st-values wrap" aria-labelledby="va-title">
+    <h2 id="va-title" class="h1" data-split>Lo que <span class="serif">nos importa</span></h2>
+    <div class="st-values__grid">
+      {VALUES.map((v, i) => (
+        <article class="value" data-fade data-delay={String(i * 0.12)}>
+          <span class="value__n serif">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="h3">{v.title}</h3>
+          <p>{v.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section class="section st-svc" aria-labelledby="sv-title" id="servicios">
+    <div class="wrap st-svc__head">
+      <h2 id="sv-title" class="eyebrow muted">Servicios</h2>
+      <p class="h2" data-split>Software a medida, bien hecho y <span class="serif">explicado sin tecnicismos.</span></p>
+    </div>
+    <Services />
+  </section>
+
+  <!-- ================= PROCESS ================= -->
+  <section class="section st-proc" aria-labelledby="pr-title">
+    <div class="wrap">
+      <h2 id="pr-title" class="eyebrow">Cómo trabajamos</h2>
+      <p class="h1 st-proc__title" data-split>De la idea <span class="serif">al App Store.</span></p>
+    </div>
+    <ol class="st-proc__list wrap">
+      {PROCESS.map((p, i) => (
+        <li class="proc" data-fade data-delay={String(i * 0.1)}>
+          <div class="proc__top"><span class="proc__n">{String(i + 1).padStart(2, '0')}</span><span class="proc__w">{p.w}</span></div>
+          <h3 class="h3">{p.t}</h3>
+          <p>{p.b}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- ================= TECH ================= -->
+  <section class="st-tech" aria-labelledby="te-title">
+    <h2 id="te-title" class="eyebrow muted wrap">Tecnologías con las que creamos</h2>
+    <div class="st-tech__rows" aria-hidden="true">
+      {[0, 1].map((r) => (
+        <div class:list={['st-tech__row', { 'is-rev': r === 1 }]}>
+          <div class="st-tech__track">
+            {[...TECH, ...TECH].map((t, i) => (
+              <span class:list={[{ serif: (i + r) % 3 === 1 }]}>{t}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="sr-only">{TECH.join(', ')}</p>
+  </section>
+
+  <Footer />
+</Base>
+
+<style>
+  .st-hero {
+    position: relative;
+    padding-top: calc(var(--header-h) + 3rem);
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .st-hero__where {
+    display: flex;
+    gap: 1.2rem;
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-2);
+  }
+
+  /* ---------------- Reel ---------------- */
+  .reel {
+    overflow: hidden;
+    padding-block: 1rem clamp(3rem, 6vw, 5rem);
+  }
+  .reel__track {
+    display: flex;
+    width: max-content;
+    animation: reel 60s linear infinite;
+  }
+  .reel:hover .reel__track {
+    animation-play-state: paused;
+  }
+  .reel__set {
+    display: flex;
+    gap: 1rem;
+    padding-right: 1rem;
+  }
+  .reel__tile {
+    position: relative;
+    margin: 0;
+    height: clamp(15rem, 30vw, 26rem);
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--bg-2);
+    flex: none;
+  }
+  .reel__tile img,
+  .reel__tile video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease);
+  }
+  .reel__tile:hover img,
+  .reel__tile:hover video {
+    transform: scale(1.05);
+  }
+  .reel__tile.is-wide {
+    aspect-ratio: 16 / 10;
+  }
+  .reel__tile.is-phone {
+    aspect-ratio: 9 / 16;
+    background: linear-gradient(150deg, #e1f0e8, #f4ede4);
+    padding: 1.4rem 1.6rem 0;
+  }
+  .reel__tile.is-phone img {
+    height: auto;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 0 0 5px #1f2321;
+  }
+  .reel__tile.is-bip {
+    aspect-ratio: 4 / 5;
+    background: radial-gradient(60% 60% at 50% 70%, #bfe3cf, #e3f1ea);
+  }
+  .reel__tile.is-bip img {
+    object-fit: contain;
+    padding: 1.5rem 1.5rem 0;
+    object-position: bottom;
+  }
+  @keyframes reel {
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reel__track {
+      animation: none;
+    }
+  }
+  .st-hero__title {
+    margin: 1.2rem 0 0;
+    max-width: 12ch;
+  }
+  .st-hero__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+  .st-hero__row .lead {
+    max-width: 30ch;
+  }
+
+  .st-about {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: var(--pad);
+    border-top: 1px solid var(--line);
+  }
+  .st-about h2 {
+    margin: 0.5rem 0 0;
+  }
+  .st-about__big {
+    margin: 0;
+    font-size: clamp(2rem, 4.2vw, 4.2rem);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+  }
+  .st-about__cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--pad);
+    margin-top: 3rem;
+    max-width: 52rem;
+  }
+
+  .st-values {
+    padding-top: 0;
+  }
+  .st-values__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--pad);
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+  .value {
+    display: grid;
+    align-content: space-between;
+    gap: 1rem;
+    min-height: 24rem;
+    padding: 1.8rem;
+    border-radius: 22px;
+    background: var(--bg-3);
+    transition: background 0.6s var(--ease), color 0.6s, transform 0.8s var(--ease);
+  }
+  .value:hover {
+    background: var(--ink);
+    color: var(--white);
+    transform: translateY(-6px);
+  }
+  .value__n {
+    font-size: clamp(5rem, 8vw, 8rem);
+    line-height: 0.8;
+  }
+  .value p {
+    margin: 0;
+    color: inherit;
+    opacity: 0.75;
+  }
+
+  .st-svc {
+    padding-top: 0;
+  }
+  .st-svc__head {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  }
+  .st-svc__head .h2 {
+    max-width: 22ch;
+  }
+  .st-proc {
+    background: var(--ink);
+    color: var(--white);
+    border-radius: 28px;
+  }
+  .st-proc__title {
+    margin-top: 1.2rem;
+    max-width: 12ch;
+  }
+  .st-proc__title .serif,
+  .st-proc .proc__n {
+    color: var(--apricot-2);
+  }
+  .st-proc__list {
+    list-style: none;
+    margin: clamp(3rem, 6vw, 5rem) 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--pad);
+  }
+  .proc {
+    display: grid;
+    align-content: start;
+    gap: 0.8rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(255, 250, 246, 0.25);
+  }
+  .proc__top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+  }
+  .proc__w {
+    padding: 0.25rem 0.7rem;
+    border-radius: 99px;
+    box-shadow: inset 0 0 0 1px rgba(255, 250, 246, 0.3);
+  }
+  .proc p {
+    margin: 0;
+    color: rgba(255, 250, 246, 0.65);
+  }
+
+  .st-tech {
+    padding-block: clamp(5rem, 10vw, 9rem);
+    overflow: hidden;
+  }
+  .st-tech__rows {
+    margin-top: 2rem;
+  }
+  .st-tech__row {
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .st-tech__track {
+    display: inline-flex;
+    gap: 0.5em;
+    font-size: clamp(3rem, 8vw, 8rem);
+    letter-spacing: -0.05em;
+    line-height: 1.1;
+    animation: marquee2 40s linear infinite;
+  }
+  .st-tech__track span::after {
+    content: '·';
+    margin-left: 0.5em;
+    color: var(--apricot);
+  }
+  .is-rev .st-tech__track {
+    animation-direction: reverse;
+    color: var(--ink-3);
+  }
+  @keyframes marquee2 {
+    to { transform: translateX(-50%); }
+  }
+
+  @media (max-width: 860px) {
+    .st-hero__row,
+    .st-about,
+    .st-faq {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .st-about__cols,
+    .st-values__grid,
+    .st-team__grid {
+      grid-template-columns: 1fr;
+    }
+    .st-proc__list {
+      grid-template-columns: 1fr 1fr;
+    }
+    .member {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
