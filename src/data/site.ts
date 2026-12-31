@@ -32,9 +32,7 @@ export const BIPSY = {
 export const PERA_ARCADE = 'https://peraarcade.com';
 export const GRUPO_PERA = 'https://grupopera.es';
 
-/** danirayo3d.es does not resolve since at least 2027-01-01. Put its address
-    back here and the case study shows the link to the site again. */
-export const DANIEL_RAYO = '';
+export const DANIEL_RAYO = 'https://danirayo3d.com';
 
 export const FAQ = [
   {
