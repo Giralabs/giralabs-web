@@ -17,13 +17,14 @@ export default defineConfig({
   server: { port: 4322, host: '127.0.0.1' },
   devToolbar: { enabled: false },
   build: { inlineStylesheets: 'auto' },
+  // Fetch the next page while the pointer is still on its way to the click
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   redirects: {
     '/servicios': '/estudio',
     ...Object.fromEntries(SERVICE_SLUGS.map((s) => [`/servicio/${s}`, '/estudio'])),
     '/nosotros': '/estudio',
     '/proyecto/bipsy': '/proyectos/bipsy',
     '/proyecto/gipsi': '/proyectos/bipsy',
-    '/empleo': '/contacto',
     '/cancel': '/contacto',
     // older English and pre-migration paths
     '/services': '/estudio',
@@ -33,9 +34,9 @@ export default defineConfig({
     '/privacy': '/privacidad',
     '/accessibility': '/accesibilidad',
     '/project/bipsy': '/proyectos/bipsy',
-    '/careers': '/contacto',
-    '/jobs': '/contacto',
-    '/trabaja-con-nosotros': '/contacto',
+    '/careers': '/empleo',
+    '/jobs': '/empleo',
+    '/trabaja-con-nosotros': '/empleo',
     '/en': '/',
   },
 });

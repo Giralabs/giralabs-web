@@ -1,0 +1,230 @@
+---
+import Base from '../../layouts/Base.astro';
+import Footer from '../../components/Footer.astro';
+import Arrow from '../../components/Arrow.astro';
+import { SITE } from '../../data/site';
+import { JOBS, WHY } from '../../data/careers';
+
+const jobs = [...JOBS].sort((a, b) => Number(b.open) - Number(a.open));
+const hiring = jobs.some((j) => j.open);
+const spontaneous = `mailto:${SITE.email}?subject=${encodeURIComponent('Candidatura espontánea')}`;
+---
+
+<Base
+  page="careers"
+  title="Trabaja con nosotros"
+  description="Trabaja en Giralabs. Únete al equipo que construye Bipsy, nuestra plataforma de reservas, y trabaja con Flutter, Angular y Spring Boot."
+>
+  <section class="em-hero wrap" aria-labelledby="em-title">
+    <p class="eyebrow muted" data-fade>Trabaja con nosotros</p>
+    <h1 id="em-title" class="display em-hero__title" data-split data-stagger="0.06">Construye Bipsy <span class="serif">con nosotros.</span></h1>
+    <div class="em-hero__row">
+      <p class="lead" data-fade data-delay="0.2">Somos un equipo pequeño de ingeniería y diseño en Sevilla. Si te gusta llevar producto real a producción y cuidar cada detalle, {hiring ? 'aquí hay sitio para ti.' : 'queremos conocerte.'}</p>
+      <img class="em-hero__bip" src="/img/bipsy/bip-laughing.webp" alt="" data-fade data-delay="0.3" />
+    </div>
+  </section>
+
+  <section class="section em-jobs wrap" id="ofertas" aria-labelledby="of-title">
+    <h2 id="of-title" class="h2" data-split>{hiring ? <>Posiciones <span class="serif">disponibles</span></> : <>Ahora mismo no hay <span class="serif">posiciones abiertas</span></>}</h2>
+    <ul class="jobs" role="list">
+      {jobs.map((j) => (
+        <li data-fade>
+          <a class="job" href={`/empleo/${j.slug}`} data-cursor="Ver oferta">
+            <span class="job__state"><i class:list={['job__dot', { 'is-open': j.open }]}></i>{j.open ? 'Abierta' : 'Cerrada'}</span>
+            <span class="job__main">
+              <span class="job__title">{j.shortTitle}</span>
+              <span class="job__stack">{j.stack.slice(0, 7).filter((t) => ['Flutter', 'Angular', 'Spring Boot'].includes(t)).join(', ')}</span>
+            </span>
+            <span class="job__facts">
+              {j.facts.filter((f) => ['Modalidad', 'Contrato', 'Experiencia'].includes(f.label)).map((f) => <span>{f.value}</span>)}
+            </span>
+            <span class="job__go" aria-hidden="true"><Arrow dir="e" /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section em-why" aria-labelledby="why-title">
+    <div class="wrap">
+      <h2 id="why-title" class="h1" data-split>Lo que <span class="serif">vas a encontrar</span></h2>
+      <div class="em-why__grid">
+        {WHY.map((w, i) => (
+          <article class="why" data-fade data-delay={String(i * 0.08)}>
+            <h3 class="h3">{w.title}</h3>
+            <p>{w.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section em-spon wrap" aria-labelledby="sp-title">
+    <h2 id="sp-title" class="h2" data-split>{hiring ? <>¿No encuentras <span class="serif">tu puesto?</span></> : <>Preséntate <span class="serif">igualmente</span></>}</h2>
+    <div class="em-spon__side" data-fade>
+      <p class="body-l">Envíanos tu CV y cuéntanos qué te gustaría construir. Guardamos las candidaturas espontáneas para futuras posiciones.</p>
+      <a class="pill pill--dark pill--lg" href={spontaneous} data-magnetic="0.2">
+        <span class="roll"><span>Enviar mi CV</span><span>Enviar mi CV</span></span>
+        <Arrow dir="e" />
+      </a>
+    </div>
+  </section>
+
+  <Footer cta={false} />
+</Base>
+
+<style>
+  .em-hero {
+    padding-top: calc(var(--header-h) + 3rem);
+  }
+  .em-hero__title {
+    margin-top: 1.2rem;
+    max-width: 11ch;
+  }
+  .em-hero__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+  .em-hero__row .lead {
+    max-width: 32ch;
+  }
+  .em-hero__bip {
+    width: clamp(8rem, 17vw, 16rem);
+    height: auto;
+    margin-top: -12rem;
+  }
+
+  .jobs {
+    list-style: none;
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding: 0;
+  }
+  .job {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1.3fr) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding: clamp(1.4rem, 3vw, 2.4rem);
+    border-radius: 24px;
+    background: var(--white);
+    transition: background 0.5s var(--ease), color 0.4s;
+  }
+  .jobs li + li {
+    margin-top: 0.8rem;
+  }
+  .job__state {
+    align-self: start;
+    padding-top: 0.6rem;
+    font-size: 0.85rem;
+  }
+  .job__dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    background: var(--ink-3);
+  }
+  .job__dot.is-open {
+    background: #46b37a;
+    box-shadow: 0 0 0 3px rgba(70, 179, 122, 0.2);
+  }
+  .job__title,
+  .job__stack {
+    display: block;
+  }
+  .job__title {
+    font-size: clamp(1.8rem, 3.6vw, 3.4rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .job__stack {
+    margin-top: 0.6rem;
+    opacity: 0.7;
+  }
+  .job__facts {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.92rem;
+  }
+  .job__go {
+    display: grid;
+    place-items: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--ink);
+    transition: transform 0.6s var(--ease), background 0.4s;
+  }
+  .job__go :global(.arrow) {
+    width: 14px;
+    height: 14px;
+  }
+  @media (hover: hover) {
+    .job:hover {
+      background: var(--ink);
+      color: var(--white);
+    }
+    .job:hover .job__go {
+      background: var(--apricot);
+      transform: translateX(6px);
+    }
+  }
+
+  .em-why {
+    background: var(--bg-2);
+    border-radius: 28px;
+  }
+  .em-why__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 4vw, 4rem);
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .why {
+    padding-top: 1.4rem;
+    border-top: 1px solid rgba(28, 24, 21, 0.25);
+  }
+  .why p {
+    margin: 0.8rem 0 0;
+    max-width: 38ch;
+    color: var(--ink-2);
+  }
+
+  .em-spon {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 2rem;
+    align-items: end;
+  }
+  .em-spon__side {
+    display: grid;
+    justify-items: start;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 860px) {
+    .em-hero__bip {
+      display: none;
+    }
+    .job {
+      grid-template-columns: 1fr auto;
+    }
+    .job__state,
+    .job__facts {
+      grid-column: 1 / -1;
+      padding: 0;
+    }
+    .job__go {
+      grid-area: 2 / 2;
+    }
+    .em-why__grid,
+    .em-spon {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

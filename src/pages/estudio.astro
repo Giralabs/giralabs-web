@@ -2,6 +2,10 @@
 import Base from '../layouts/Base.astro';
 import Footer from '../components/Footer.astro';
 import Services from '../components/Services.astro';
+import Arrow from '../components/Arrow.astro';
+import { JOBS } from '../data/careers';
+
+const openJobs = JOBS.filter((j) => j.open);
 
 const VALUES = [
   { title: 'Código bien hecho', body: 'Código limpio y fácil de mantener. Cuidamos que todo vaya rápido y nos tomamos la seguridad en serio desde el primer día.' },
@@ -109,7 +113,7 @@ const REEL = [
   <section class="section st-proc" aria-labelledby="pr-title">
     <div class="wrap">
       <h2 id="pr-title" class="eyebrow">Cómo trabajamos</h2>
-      <p class="h1 st-proc__title" data-split>De la idea <span class="serif">al App Store.</span></p>
+      <p class="h1 st-proc__title" data-split>De la idea <span class="serif">a las tiendas.</span></p>
     </div>
     <ol class="st-proc__list wrap">
       {PROCESS.map((p, i) => (
@@ -138,6 +142,19 @@ const REEL = [
     </div>
     <p class="sr-only">{TECH.join(', ')}</p>
   </section>
+
+  <!-- ================= HIRING ================= -->
+  {openJobs.length > 0 && (
+    <section class="st-hire wrap" aria-labelledby="hi-title">
+      <a class="hire" href="/empleo" data-cursor="Ver ofertas" data-fade>
+        <span>
+          <h2 id="hi-title" class="h2">Únete al equipo <span class="serif">que construye Bipsy</span></h2>
+          <span class="hire__roles">{openJobs.map((j) => j.title).join(', ')}</span>
+        </span>
+        <span class="pill"><span class="roll"><span>Trabaja con nosotros</span><span>Trabaja con nosotros</span></span><Arrow /></span>
+      </a>
+    </section>
+  )}
 
   <Footer />
 </Base>
@@ -351,6 +368,24 @@ const REEL = [
   .proc p {
     margin: 0;
     color: rgba(255, 250, 246, 0.65);
+  }
+
+  .st-hire {
+    padding-bottom: clamp(6rem, 11vw, 10rem);
+  }
+  .hire {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    padding: clamp(1.6rem, 4vw, 3.4rem);
+    border-radius: 28px;
+    background: var(--apricot-2);
+  }
+  .hire__roles {
+    display: block;
+    margin-top: 1rem;
   }
 
   .st-tech {
