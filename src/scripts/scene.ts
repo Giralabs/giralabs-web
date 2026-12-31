@@ -137,7 +137,6 @@ export interface SceneOptions {
 }
 
 export function createScene({ canvas, line1, line2 }: SceneOptions) {
-  let progress = 0;
   const isMobile = matchMedia('(max-width: 760px)').matches;
 
   let renderer: THREE.WebGLRenderer;
@@ -983,19 +982,15 @@ export function createScene({ canvas, line1, line2 }: SceneOptions) {
         document.fonts.load(`500 100px "Inter Tight Variable"`),
       ]);
     } catch {}
-    progress = 0.4;
     drawText();
-    progress = 0.55;
     try {
       await renderer.compileAsync(scene, camera);
     } catch {}
-    progress = 0.9;
     composer.render(0);
-    progress = 1;
     loop();
   })();
 
-  registerLoader(ready, () => progress);
+  registerLoader(ready);
   onEnter(() => ready.then(() => setTimeout(reveal, 150)));
 
   return {

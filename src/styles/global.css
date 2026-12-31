@@ -63,10 +63,6 @@ body {
   overflow-x: hidden;
 }
 
-body.is-locked {
-  overflow: hidden;
-}
-
 img,
 video,
 canvas {
@@ -431,4 +427,10 @@ sup.count {
     transform: none;
     clip-path: none;
   }
+}
+
+/* Idle sway of the loose capsules (contact, 404) */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-8px) rotate(6deg); }
 }

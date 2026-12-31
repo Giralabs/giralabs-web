@@ -1,7 +1,7 @@
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { getLoaders, loadProgress, markEntered, onEnter, reducedMotion, finePointer } from './state';
+import { getLoaders, markEntered, onEnter, reducedMotion, finePointer } from './state';
 import { prefetch } from 'astro:prefetch';
 import { setSound, isSoundOn, onSoundChange, tick, wantsSound } from './sound';
 
@@ -25,15 +25,9 @@ if (lenis) {
 }
 (window as any).__lenis = lenis;
 
-function lockScroll(lock: boolean) {
-  if (lenis) lock ? lenis.stop() : lenis.start();
-  document.body.classList.toggle('is-locked', lock);
-}
-
 /* ==========================================================================
-   Intro / curtain / enter
+   Curtain / enter
    ========================================================================== */
-const intro = $('[data-intro]');
 const curtain = $('.curtain__panel');
 
 function enter() {
@@ -49,57 +43,6 @@ function revealHeaderChrome() {
   );
 }
 
-async function runIntro() {
-  if (!intro) return;
-  lockScroll(true);
-  const count = $('[data-intro-count]', intro)!;
-  // Let page scripts register their loaders (they run in the same task queue)
-  await new Promise((r) => setTimeout(r, 0));
-  const fonts = document.fonts?.ready ?? Promise.resolve();
-  let done = false;
-  Promise.all([fonts, ...getLoaders()]).then(() => (done = true));
-  const minTime = performance.now() + 1400;
-  let shown = 0;
-  let last = performance.now();
-  await new Promise<void>((resolve) => {
-    const step = () => {
-      const now = performance.now();
-      const dt = (now - last) / 1000;
-      last = now;
-      const target = done && now > minTime ? 100 : Math.min(96, loadProgress() * 100 * 0.6 + Math.min(40, (now - (minTime - 1400)) / 35));
-      shown += (target - shown) * Math.min(1, dt * 7);
-      if (done && now > minTime + 900) shown = 100;
-      count.textContent = String(Math.round(shown)).padStart(2, '0');
-      if (shown > 99.4 && done) return resolve();
-      requestAnimationFrame(step);
-    };
-    step();
-  });
-  intro.classList.add('is-ready');
-  $$<HTMLButtonElement>('[data-enter]', intro).forEach((b) => (b.disabled = false));
-  $<HTMLButtonElement>('[data-enter="sound"]', intro)?.focus({ preventScroll: true });
-
-  await new Promise<void>((resolve) => {
-    $$<HTMLButtonElement>('[data-enter]', intro).forEach((b) =>
-      b.addEventListener('click', () => {
-        if (b.dataset.enter === 'sound') setSound(true);
-        resolve();
-      }),
-    );
-  });
-  try {
-    sessionStorage.setItem('gl-entered', '1');
-  } catch {}
-
-  gsap.to(intro.querySelector('.intro__inner'), { y: -30, opacity: 0, duration: 0.8, ease: 'power3.in' });
-  gsap.to(intro.querySelector('.intro__mute'), { opacity: 0, duration: 0.4 });
-  await gsap.to(intro, { opacity: 0, duration: 1.2, ease: 'power2.inOut', delay: 0.35 });
-  intro.remove();
-  html.classList.remove('has-intro');
-  lockScroll(false);
-  enter();
-}
-
 async function runArrival() {
   if (!curtain) return enter();
   // Wait for page loaders briefly so the scene does not pop in under the curtain
@@ -111,8 +54,7 @@ async function runArrival() {
   gsap.set(curtain, { clearProps: 'transform' });
 }
 
-if (html.classList.contains('has-intro')) runIntro();
-else if (html.classList.contains('is-arriving')) runArrival();
+if (html.classList.contains('is-arriving')) runArrival();
 else enter();
 
 // Leave: cover the page, then navigate
@@ -244,7 +186,7 @@ onSoundChange((on) => {
   soundBtn?.setAttribute('aria-label', on ? 'Silenciar sonido ambiente' : 'Activar sonido ambiente');
 });
 // Sound stays on across pages, but browsers need a gesture to start audio
-if (wantsSound() && !html.classList.contains('has-intro')) {
+if (wantsSound()) {
   soundBtn?.classList.add('is-on');
   const resume = () => {
     setSound(true);
