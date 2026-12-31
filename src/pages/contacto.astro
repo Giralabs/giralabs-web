@@ -19,11 +19,11 @@ const TYPES = ['App móvil', 'Página web', 'Software a medida', 'Tienda online'
       <div class="ct__info" data-fade data-delay="0.45">
         <div>
           <p class="eyebrow muted">Escríbenos</p>
-          <a class="u-link ct__big" href={`mailto:${SITE.email}`}>⮡ {SITE.email}</a>
+          <a class="u-link ct__big" href={`mailto:${SITE.email}`}><Arrow dir="e" /> {SITE.email}</a>
         </div>
         <div>
           <p class="eyebrow muted">Llámanos</p>
-          <a class="u-link ct__big" href={SITE.phoneHref}>⮡ {SITE.phone}</a>
+          <a class="u-link ct__big" href={SITE.phoneHref}><Arrow dir="e" /> {SITE.phone}</a>
         </div>
         <div>
           <p class="eyebrow muted">Estudio</p>
@@ -32,6 +32,10 @@ const TYPES = ['App móvil', 'Página web', 'Software a medida', 'Tienda online'
         <div>
           <p class="eyebrow muted">Social</p>
           <p class="ct__p">{SITE.socials.map((s, i) => <>{i > 0 && ' · '}<a class="u-link" href={s.href} target="_blank" rel="noopener">{s.label}</a></>)}</p>
+        </div>
+        <div>
+          <p class="eyebrow muted">Empleo</p>
+          <p class="ct__p"><a class="u-link" href="/empleo">Trabaja con nosotros</a></p>
         </div>
       </div>
     </div>
@@ -180,6 +184,18 @@ const TYPES = ['App móvil', 'Página web', 'Software a medida', 'Tienda online'
   .ct__big {
     font-size: clamp(1.05rem, 1.5vw, 1.35rem);
     letter-spacing: -0.02em;
+  }
+  .ct__big :global(.arrow) {
+    display: inline-block;
+    width: 0.62em;
+    height: 0.62em;
+    margin-right: 0.25em;
+    color: var(--ink-3);
+    transition: transform 0.6s var(--ease), color 0.4s;
+  }
+  .ct__big:hover :global(.arrow) {
+    color: var(--apricot);
+    transform: translate(2px, 2px);
   }
   .ct__p {
     margin: 0;
