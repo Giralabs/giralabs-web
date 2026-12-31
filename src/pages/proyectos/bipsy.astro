@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Footer from '../../components/Footer.astro';
 import Arrow from '../../components/Arrow.astro';
+import StoreIcon from '../../components/StoreIcon.astro';
 import { BIPSY } from '../../data/site';
 
 const SCREENS = [
@@ -36,14 +37,15 @@ const ROADMAP = [
   { phase: 'Identidad y sistema de diseño', state: 'done', label: 'Hecho', body: 'Marca, Bip, paleta y librería de componentes compartida por las dos apps.' },
   { phase: 'Desarrollo de las dos apps', state: 'done', label: 'Hecho', body: 'Motor de reservas, agenda en tiempo real y las dos aplicaciones en Flutter.' },
   { phase: 'Lanzamiento en el App Store', state: 'done', label: 'Noviembre 2026', body: 'Bipsy y Bipsy Business, publicadas para iPhone y iPad.' },
-  { phase: 'Android en Google Play', state: 'active', label: 'En unas semanas', body: 'Las dos apps, también para Android.' },
+  { phase: 'Lanzamiento en Google Play', state: 'done', label: 'Diciembre 2026', body: 'Bipsy y Bipsy Business, publicadas también para Android.' },
+  { phase: 'Mejora continua', state: 'active', label: 'En marcha', body: 'Nuevas versiones con lo que nos piden los salones y sus clientes.' },
 ];
 ---
 
 <Base
   page="project"
   title="Bipsy — Caso de estudio"
-  description="Bipsy y Bipsy Business: la app de citas para peluquerías, barberías y estética que hemos diseñado y programado en Giralabs. Ya en el App Store."
+  description="Bipsy y Bipsy Business: la app de citas para peluquerías, barberías y estética que hemos diseñado y programado en Giralabs. Ya en el App Store y en Google Play."
 >
   <!-- ================= HERO ================= -->
   <section class="cs-hero wrap" aria-labelledby="cs-title">
@@ -54,18 +56,18 @@ const ROADMAP = [
 
     <div class="cs-hero__titlebox">
       <h1 id="cs-title" class="cs-hero__title" data-split data-stagger="0.08">Bipsy</h1>
-      <img class="cs-hero__icon" src="/img/bipsy/bipsy-icon.webp" alt="" width="96" height="96" data-fade data-delay="0.6" />
+      <img class="cs-hero__icon" src="/img/bipsy/bipsy-icon.webp" alt="" width="96" height="96" data-fade data-delay="0.3" />
     </div>
-    <p class="cs-hero__lead lead" data-split data-delay="0.2">
+    <p class="cs-hero__lead lead" data-split data-delay="0.1">
       <span class="serif">Reservas para belleza y bienestar.</span> Dos apps, un mismo ecosistema.
     </p>
 
     <dl class="cs-meta">
-      <div data-fade data-delay="0.3"><dt>Año</dt><dd>2026</dd></div>
-      <div data-fade data-delay="0.35"><dt>Tipo</dt><dd>Producto propio</dd></div>
-      <div data-fade data-delay="0.4"><dt>Disciplinas</dt><dd>Estrategia, marca, UX/UI, Flutter, backend</dd></div>
-      <div data-fade data-delay="0.45"><dt>Plataformas</dt><dd>iPhone y iPad · Android, muy pronto</dd></div>
-      <div data-fade data-delay="0.5"><dt>Estado</dt><dd><i class="live"></i> Ya en el App Store</dd></div>
+      <div data-fade data-delay="0.15"><dt>Año</dt><dd>2026</dd></div>
+      <div data-fade data-delay="0.17"><dt>Tipo</dt><dd>Producto propio</dd></div>
+      <div data-fade data-delay="0.2"><dt>Disciplinas</dt><dd>Estrategia, marca, UX/UI, Flutter, backend</dd></div>
+      <div data-fade data-delay="0.23"><dt>Plataformas</dt><dd>iPhone, iPad y Android</dd></div>
+      <div data-fade data-delay="0.25"><dt>Estado</dt><dd><i class="live"></i> En App Store y Google Play</dd></div>
     </dl>
   </section>
 
@@ -73,13 +75,13 @@ const ROADMAP = [
   <section class="cs-media wrap" aria-label="Bipsy, lanzamiento">
     <div class="cs-media__frame" data-clip>
       <div class="cs-media__inner" data-parallax="0.06">
-        <img class="cs-media__post" src="/img/bipsy/carrusel-1.webp" alt="Anuncio de lanzamiento: dos apps, ya en iPhone" width="1080" height="1350" />
+        <img class="cs-media__post" src="/img/bipsy/carrusel-2.webp" alt="Bipsy, la app para quien reserva" width="1080" height="1350" />
         <img class="cs-media__web" src="/img/bipsy/bipsy-es.webp" alt="La web bipsy.es para reservar desde el navegador" width="1600" height="1000" />
       </div>
     </div>
     <div class="cs-media__cta">
-      <a class="pill pill--dark" href={BIPSY.appStore} target="_blank" rel="noopener"><span class="roll"><span>Bipsy en el App Store</span><span>Descargar</span></span><Arrow dir="ne" /></a>
-      <a class="pill" href={BIPSY.appStoreBusiness} target="_blank" rel="noopener"><span class="roll"><span>Bipsy Business</span><span>Descargar</span></span><Arrow dir="ne" /></a>
+      <a class="pill pill--dark" href={BIPSY.appStore} target="_blank" rel="noopener"><StoreIcon store="apple" /><span class="roll"><span>App Store</span><span>Descargar</span></span></a>
+      <a class="pill pill--dark" href={BIPSY.playStore} target="_blank" rel="noopener"><StoreIcon store="play" /><span class="roll"><span>Google Play</span><span>Descargar</span></span></a>
       <a class="pill pill--ghost" href={BIPSY.web} target="_blank" rel="noopener"><span class="roll"><span>bipsy.es</span><span>Visitar web</span></span><Arrow dir="ne" /></a>
     </div>
   </section>
@@ -103,7 +105,10 @@ const ROADMAP = [
         <div class="app__body">
           <h3 class="h3">Bipsy</h3>
           <p class="body-l">La app de cliente. Encuentra el sitio, elige servicio y profesional, y confirma la hora sin escribir a nadie.</p>
-          <a class="u-link app__link" href={BIPSY.appStore} target="_blank" rel="noopener">Descargar en el App Store ↗</a>
+          <div class="app__stores">
+            <a class="pill" href={BIPSY.appStore} target="_blank" rel="noopener" aria-label="Bipsy en el App Store"><StoreIcon store="apple" /> App Store</a>
+            <a class="pill" href={BIPSY.playStore} target="_blank" rel="noopener" aria-label="Bipsy en Google Play"><StoreIcon store="play" /> Google Play</a>
+          </div>
         </div>
       </article>
       <article class="app app--business" data-fade data-delay="0.15">
@@ -111,7 +116,10 @@ const ROADMAP = [
         <div class="app__body">
           <h3 class="h3">Bipsy Business</h3>
           <p class="body-l">La app del salón. La agenda del día entera en una pantalla, con todo lo necesario para confirmar, mover o cerrar un hueco.</p>
-          <a class="u-link app__link" href={BIPSY.appStoreBusiness} target="_blank" rel="noopener">Descargar en el App Store ↗</a>
+          <div class="app__stores">
+            <a class="pill" href={BIPSY.appStoreBusiness} target="_blank" rel="noopener" aria-label="Bipsy Business en el App Store"><StoreIcon store="apple" /> App Store</a>
+            <a class="pill" href={BIPSY.playStoreBusiness} target="_blank" rel="noopener" aria-label="Bipsy Business en Google Play"><StoreIcon store="play" /> Google Play</a>
+          </div>
         </div>
       </article>
     </div>
@@ -312,6 +320,7 @@ const ROADMAP = [
   }
   .cs-hero__title {
     margin: 0;
+    padding-bottom: 0.13em; /* room for the descenders of "p" and "y" */
     font-size: clamp(6rem, 27vw, 30rem);
     line-height: 0.78;
     letter-spacing: -0.075em;
@@ -496,10 +505,11 @@ const ROADMAP = [
     gap: 0.7rem;
     padding: 1.6rem;
   }
-  .app__link {
-    justify-self: start;
-    font-size: 0.9rem;
-    font-weight: 500;
+  .app__stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
   }
   @media (max-width: 760px) {
     .cs-apps__grid {

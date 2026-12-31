@@ -1,0 +1,104 @@
+---
+// Artwork for the projects that are not a photo or a video. Shared by the home
+// grid and the projects gallery, so it fills whatever box it is dropped in.
+interface Props { project: 'pera' | 'fitmingo' }
+const { project } = Astro.props;
+---
+
+{project === 'pera' ? (
+  <div class="pc pc--pera">
+    <img class="pc__poster pc__poster--l" src="/img/projects/pera-2.webp" alt="" width="620" height="1348" loading="lazy" decoding="async" draggable="false" />
+    <img class="pc__poster pc__poster--r" src="/img/projects/pera-5.webp" alt="" width="620" height="1348" loading="lazy" decoding="async" draggable="false" />
+    <img class="pc__poster pc__poster--c" src="/img/projects/pera-1.webp" alt="Pera Arcade: líala con tus amigos" width="620" height="1348" loading="lazy" decoding="async" draggable="false" />
+    <span class="pc__badge">Próximamente en iOS y Android</span>
+  </div>
+) : (
+  <div class="pc pc--fit">
+    <img class="pc__bird" src="/img/projects/fitmingo.svg" alt="Fitmingo" width="700" height="910" draggable="false" />
+    {[1, 2, 3, 4, 5, 6].map((n) => (
+      <img class={`pc__face pc__face--${n}`} src={`/img/projects/fitmingo-${n}.webp`} alt="" width="320" height="320" loading="lazy" decoding="async" draggable="false" />
+    ))}
+    <span class="pc__badge">En desarrollo</span>
+  </div>
+)}
+
+<style>
+  .pc {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .pc--pera {
+    background: repeating-conic-gradient(from 4deg at 50% 65%, #7a1546 0 7.5deg, #8a2253 7.5deg 15deg);
+  }
+  .pc--fit {
+    background: repeating-conic-gradient(from 4deg at 50% 60%, #ff2e93 0 7.5deg, #ff4aa3 7.5deg 15deg);
+  }
+  .pc__badge {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 99px;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 550;
+  }
+  .pc__poster {
+    position: absolute;
+    width: 27%;
+    height: auto;
+    border-radius: 5% / 2.4%;
+    box-shadow: 0 24px 40px -20px rgba(20, 0, 10, 0.7);
+    transition: transform 0.9s var(--ease);
+  }
+  .pc__poster--c { left: 36.5%; top: 11%; }
+  .pc__poster--l { left: 14%; top: 24%; transform: rotate(-8deg); }
+  .pc__poster--r { left: 59%; top: 24%; transform: rotate(8deg); }
+
+  .pc__bird {
+    position: absolute;
+    left: 50%;
+    top: 13%;
+    height: 78%;
+    width: auto;
+    transform: translateX(-50%);
+    transition: transform 0.9s var(--ease);
+  }
+  .pc__face {
+    position: absolute;
+    width: 17%;
+    height: auto;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px #1c0a14;
+    transition: transform 0.9s var(--ease);
+  }
+  .pc__face--1 { left: 9%; top: 22%; }
+  .pc__face--2 { left: 21%; top: 52%; }
+  .pc__face--3 { left: 4%; top: 68%; }
+  .pc__face--4 { right: 8%; top: 12%; }
+  .pc__face--5 { right: 20%; top: 42%; }
+  .pc__face--6 { right: 5%; top: 65%; }
+
+  @media (hover: hover) {
+    :global(.card:hover) .pc__poster--c, :global(.wcard:hover) .pc__poster--c { transform: translateY(-4%); }
+    :global(.card:hover) .pc__poster--l, :global(.wcard:hover) .pc__poster--l { transform: rotate(-13deg) translate(-7%, -3%); }
+    :global(.card:hover) .pc__poster--r, :global(.wcard:hover) .pc__poster--r { transform: rotate(13deg) translate(7%, -3%); }
+    :global(.card:hover) .pc__bird, :global(.wcard:hover) .pc__bird { transform: translateX(-50%) rotate(-5deg); }
+    :global(.card:hover) .pc__face:nth-child(odd), :global(.wcard:hover) .pc__face:nth-child(odd) { transform: translateY(-14%) rotate(-8deg); }
+    :global(.card:hover) .pc__face:nth-child(even), :global(.wcard:hover) .pc__face:nth-child(even) { transform: translateY(10%) rotate(8deg); }
+  }
+  @media (max-width: 760px) {
+    .pc__poster { width: 46%; }
+    .pc__poster--c { left: 27%; top: 14%; }
+    .pc__poster--l { left: 0; top: 30%; }
+    .pc__poster--r { left: 54%; top: 30%; }
+    .pc__bird { height: 58%; top: 21%; }
+    .pc__face { width: 23%; }
+    .pc__face--2 { left: 6%; top: 46%; }
+    .pc__face--3 { left: 14%; top: 72%; }
+    .pc__face--5 { right: 6%; top: 40%; }
+    .pc__face--6 { right: 12%; top: 70%; }
+  }
+</style>
