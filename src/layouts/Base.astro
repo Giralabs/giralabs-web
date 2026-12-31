@@ -7,7 +7,7 @@ import { SITE, NAV } from '../data/site';
 interface Props {
   title: string;
   description: string;
-  page: 'home' | 'projects' | 'project' | 'studio' | 'blog' | 'contact' | '404' | 'legal';
+  page: 'home' | 'projects' | 'project' | 'studio' | 'blog' | 'contact' | 'careers' | '404' | 'legal';
   image?: string;
 }
 
@@ -47,6 +47,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         } catch (e) {}
       })();
     </script>
+    <link rel="preload" as="image" type="image/webp" href="/img/brand/wordmark_black.webp" crossorigin />
   </head>
   <body>
     <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -55,7 +56,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <div class="intro" data-intro aria-live="polite">
       <div class="intro__inner">
         <img class="intro__capsule" src="/img/brand/capsule.webp" alt="" width="120" height="126" />
-        <p class="intro__name">Giralabs<sup>®</sup></p>
+        <Logo class="intro__name" />
         <p class="intro__text">
           Un estudio de software de Sevilla que diseña y programa
           apps, webs y software a medida que la gente usa de verdad.
@@ -109,9 +110,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
           ))}
         </ul>
         <div class="menu__info">
-          <a href={`mailto:${SITE.email}`}>⮡ {SITE.email}</a>
-          <a href={SITE.phoneHref}>⮡ {SITE.phone}</a>
-          {SITE.socials.map((s) => <a href={s.href} target="_blank" rel="noopener">⮡ {s.label}</a>)}
+          <a href={`mailto:${SITE.email}`}><Arrow dir="e" /> {SITE.email}</a>
+          <a href={SITE.phoneHref}><Arrow dir="e" /> {SITE.phone}</a>
+          {SITE.socials.map((s) => <a href={s.href} target="_blank" rel="noopener"><Arrow dir="e" /> {s.label}</a>)}
         </div>
         <p class="menu__foot"><span>Sevilla, España</span><span data-clock>--:--</span></p>
       </div>
@@ -182,14 +183,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     50% { transform: translateY(-8px) rotate(6deg); }
   }
   .intro__name {
-    margin: 0;
-    font-size: 0.95rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-  }
-  .intro__name sup {
-    font-size: 0.6em;
+    --logo-size: 0.95rem;
   }
   .intro__text {
     margin: 0;
@@ -264,7 +258,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     transform: none;
   }
   .curtain__logo {
-    font-size: clamp(2rem, 5vw, 3.4rem);
+    --logo-size: clamp(1.6rem, 4vw, 3rem);
   }
 
   /* ---------------- Header ---------------- */
@@ -351,7 +345,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     opacity: 0;
-    transition: opacity 0.6s var(--ease);
+    visibility: hidden;
+    transition: opacity 0.4s var(--ease), visibility 0s 0.4s;
   }
   .menu__card {
     position: absolute;
@@ -366,19 +361,21 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     transform: scale(0.6) translateY(-10px);
     opacity: 0;
     visibility: hidden;
-    transition: transform 0.7s var(--ease), opacity 0.4s var(--ease), visibility 0s 0.7s;
+    transition: transform 0.5s var(--ease), opacity 0.3s var(--ease), visibility 0s 0.5s;
   }
   .menu-open .menu {
     pointer-events: auto;
   }
   .menu-open .menu__scrim {
     opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s var(--ease), visibility 0s;
   }
   .menu-open .menu__card {
     transform: none;
     opacity: 1;
     visibility: visible;
-    transition: transform 0.7s var(--ease), opacity 0.4s var(--ease), visibility 0s;
+    transition: transform 0.5s var(--ease), opacity 0.3s var(--ease), visibility 0s;
   }
   .menu__list {
     list-style: none;
@@ -390,7 +387,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     align-items: flex-start;
     gap: 0.6rem;
     padding: 0.1rem 0;
-    font-size: clamp(2.6rem, 5vw, 3.4rem);
+    font-size: clamp(2.4rem, 4.6vw, 3.1rem);
     line-height: 1.02;
     letter-spacing: -0.05em;
     font-weight: 450;
@@ -444,6 +441,12 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     border-top: 1px solid var(--line);
     font-size: 0.88rem;
     color: var(--ink-2);
+  }
+  .menu__info .arrow {
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    margin-right: 0.25em;
   }
   .menu__info a:hover {
     color: var(--ink);
