@@ -1,5 +1,6 @@
 ---
 title: "Ingeniería agéntica: cómo los agentes de IA están cambiando el desarrollo de software a medida en 2026"
+seoTitle: "Ingeniería agéntica: agentes de IA que programan"
 slug: "ingenieria-agentic-desarrollo-software-2026"
 description: "Descubre cómo la ingeniería agéntica y los agentes autónomos de IA en 2026 están transformando el desarrollo de software a medida con supervisión de Giralabs."
 date: "2026-06-02"

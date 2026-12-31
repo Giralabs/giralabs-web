@@ -1,5 +1,6 @@
 ---
 title: "Publicar una app en App Store y Google Play: requisitos, plazos y los rechazos que nadie te avisa"
+seoTitle: "Publicar una app en App Store y Google Play: requisitos"
 slug: "publicar-app-store-google-play-requisitos-rechazos"
 description: "Qué necesitas para publicar una aplicación en App Store y Google Play en 2026: cuentas, requisitos, plazos de revisión y los motivos de rechazo más frecuentes."
 date: "2026-09-29"

@@ -1,5 +1,6 @@
 ---
 title: "Ciberseguridad 'secure by design': por qué en 2026 ya no basta con proteger, hay que diseñar seguro desde el primer día"
+seoTitle: "Ciberseguridad para pymes en 2026: secure by design"
 slug: "ciberseguridad-secure-by-design-pymes-2026"
 description: "Descubre qué es la ciberseguridad secure by design y cómo esta normativa europea en 2026 ayuda a tu pyme a evitar sobrecostes en el desarrollo de software."
 date: "2026-06-16"

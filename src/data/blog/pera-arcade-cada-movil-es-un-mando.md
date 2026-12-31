@@ -1,5 +1,6 @@
 ---
 title: "Pera Arcade: cómo funciona un juego en el que cada móvil es un mando"
+seoTitle: "Pera Arcade: un juego en el que cada móvil es un mando"
 slug: "pera-arcade-cada-movil-es-un-mando"
 description: "Qué hay detrás de Pera Arcade, los juegos de fiesta que hacemos con Grupo Pera: una pantalla compartida, un código QR y todos los móviles conectados en tiempo real."
 date: "2026-12-31"
@@ -8,7 +9,7 @@ readingTime: "5 min"
 image: "/img/blog/pera-arcade.webp"
 ---
 
-[Pera Arcade](https://peraarcade.com) es una colección de juegos de fiesta para mayores de 18 años que hacemos con Grupo Pera. La idea se explica en una frase: **una pantalla para todos y cada móvil es un mando**. Alguien abre un juego en la tele o en el ordenador, los demás escanean un QR y ya están dentro.
+[Pera Arcade](https://peraarcade.com) es una colección de juegos de fiesta para mayores de 18 años que hacemos con [Grupo Pera](https://grupopera.es). La idea se explica en una frase: **una pantalla para todos y cada móvil es un mando**. Alguien abre un juego en la tele o en el ordenador, los demás escanean un QR y ya están dentro.
 
 Ya se puede jugar en la web, y las apps de iPhone y Android llegarán próximamente. Mientras tanto, contamos qué decisiones hay detrás, porque muchas sirven para cualquier producto en tiempo real, sea un juego o una herramienta de trabajo.
 

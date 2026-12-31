@@ -3,18 +3,32 @@ import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import Arrow from '../components/Arrow.astro';
 import { SITE, NAV } from '../data/site';
+import { siteSchema, breadcrumbs } from '../data/seo';
 
 interface Props {
   title: string;
   description: string;
   page: 'home' | 'projects' | 'project' | 'studio' | 'blog' | 'contact' | 'careers' | '404' | 'legal';
   image?: string;
+  imageAlt?: string;
+  /** Title for search results, when the page's own is too long for them. */
+  seoTitle?: string;
+  noindex?: boolean;
+  /** ISO date: marks the page as an article. */
+  published?: string;
+  /** Extra schema.org nodes, on top of the organisation and the breadcrumbs. */
+  schema?: object[];
 }
 
-const { title, description, page, image = '/og-image.png' } = Astro.props;
+const {
+  title, description, page, image = '/og-image.png', imageAlt = title, seoTitle = title,
+  noindex = false, published, schema = [],
+} = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const fullTitle = page === 'home' ? title : `${title} — Giralabs®`;
+// The brand goes last, and only while the whole title still fits in Google
+const fullTitle = page === 'home' || seoTitle.length > 52 ? seoTitle : `${seoTitle} | Giralabs`;
 const canonical = new URL(path, SITE.origin).href;
+const graph = { '@context': 'https://schema.org', '@graph': [...siteSchema, ...breadcrumbs(path, title), ...schema] };
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
@@ -25,16 +39,22 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="max-image-preview:large" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#efe5df" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={fullTitle} />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
+    {published && <meta property="article:published_time" content={published} />}
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(image, SITE.origin).href} />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:locale" content="es_ES" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(graph)} />
     <script is:inline>
       // Decide before first paint whether to show the page-transition curtain
       // (arriving from another page).

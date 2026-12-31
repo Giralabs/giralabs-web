@@ -1,5 +1,6 @@
 ---
 title: "Qué es un MVP y cómo definir el alcance sin quedarte corto ni arruinarte"
+seoTitle: "Qué es un MVP y cómo definir su alcance"
 slug: "que-es-un-mvp-y-como-definir-el-alcance"
 description: "Qué es realmente un MVP, en qué se diferencia de una versión incompleta y cómo decidir qué entra y qué no en la primera versión de tu producto digital."
 date: "2026-09-08"

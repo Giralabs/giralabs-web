@@ -1,5 +1,6 @@
 ---
 title: "Integrar IA en una pyme: por dónde empezar sin quemar el presupuesto"
+seoTitle: "Integrar IA en una pyme: por dónde empezar"
 slug: "integrar-ia-en-una-pyme-por-donde-empezar"
 description: "Cómo aplicar inteligencia artificial en una pyme de forma útil: qué casos compensan de verdad, qué cuesta, qué riesgos hay y cómo evitar proyectos que no aportan nada."
 date: "2026-10-21"

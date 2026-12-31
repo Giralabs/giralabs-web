@@ -1,5 +1,6 @@
 ---
 title: "Cuánto cuesta desarrollar una app móvil en España en 2026: rangos reales y de dónde sale cada euro"
+seoTitle: "Cuánto cuesta desarrollar una app en España en 2026"
 slug: "cuanto-cuesta-desarrollar-app-movil-espana-2026"
 description: "Qué cuesta realmente desarrollar una aplicación móvil en España en 2026, qué determina el precio, cuánto se tarda y por qué los presupuestos varían tanto entre proveedores."
 date: "2026-07-29"

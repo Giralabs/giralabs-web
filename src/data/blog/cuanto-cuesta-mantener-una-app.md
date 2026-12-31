@@ -1,5 +1,6 @@
 ---
 title: "Mantener una app después de publicarla: qué incluye, qué se paga y qué pasa si no lo haces"
+seoTitle: "Cuánto cuesta mantener una app y qué incluye"
 slug: "cuanto-cuesta-mantener-una-app"
 description: "Publicar no es el final. Qué trabajo necesita una app cada año, qué gastos son fijos, cuáles dependen de los usuarios y qué preguntar antes de firmar un contrato de mantenimiento."
 date: "2026-12-31"

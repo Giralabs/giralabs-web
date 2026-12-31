@@ -1,5 +1,6 @@
 ---
 title: "Desarrollo de software en Sevilla: cómo elegir proveedor sin llevarte un disgusto"
+seoTitle: "Desarrollo de software en Sevilla: cómo elegir"
 slug: "desarrollo-software-sevilla-como-elegir-proveedor"
 description: "Guía para elegir empresa de desarrollo de software en Sevilla: qué preguntar, cómo comparar presupuestos, señales de alarma y por qué la proximidad todavía importa."
 date: "2026-10-27"

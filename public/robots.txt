@@ -1,10 +1,6 @@
 User-agent: *
 Allow: /
 
-# Exclude utility and api paths
-Disallow: /cancel
-Disallow: /api/
-
 # AI answer engines. Access is already granted by the wildcard above; these are
 # listed explicitly so the intent is unambiguous. Switch any of them to
 # "Disallow: /" to opt out of that crawler.

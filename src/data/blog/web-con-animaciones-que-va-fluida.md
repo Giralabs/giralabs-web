@@ -1,5 +1,6 @@
 ---
 title: "Una web con animaciones que no va a tirones: lo que hemos corregido en la nuestra"
+seoTitle: "Cómo hacer una web con animaciones que va fluida"
 slug: "web-con-animaciones-que-va-fluida"
 description: "Nuestra propia web se atascaba en la página de proyectos. Contamos qué la frenaba, cómo lo encontramos y qué puedes revisar en la tuya, sin tecnicismos."
 date: "2026-12-31"

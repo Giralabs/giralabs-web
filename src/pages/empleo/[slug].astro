@@ -15,7 +15,7 @@ const BLOCKS = jobBlocks(job);
 const schema = jobPosting(job);
 ---
 
-<Base page="careers" title={`Empleo: ${job.shortTitle}`} description={job.open ? job.metaDescription : `Oferta cerrada: ${job.title} en Giralabs. Puedes enviarnos una candidatura espontánea.`}>
+<Base page="careers" noindex={!job.open} title={`Empleo: ${job.shortTitle}`} description={job.open ? job.metaDescription : `Oferta cerrada: ${job.title} en Giralabs. Puedes enviarnos una candidatura espontánea.`}>
   {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />}
 
   <header class="of-hero wrap">

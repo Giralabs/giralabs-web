@@ -1,5 +1,6 @@
 ---
 title: "App nativa, multiplataforma o web app: cuál elegir según tu negocio (y no según la moda)"
+seoTitle: "App nativa, multiplataforma o web app: cuál elegir"
 slug: "app-nativa-multiplataforma-o-web-cual-elegir"
 description: "Diferencias reales entre app nativa, multiplataforma con Flutter y web app progresiva. Qué elegir según presupuesto, tipo de usuario y necesidades técnicas de tu empresa."
 date: "2026-08-12"

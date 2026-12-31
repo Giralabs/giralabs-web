@@ -1,5 +1,6 @@
 ---
 title: "Cómo digitalizar la gestión de citas de una barbería o peluquería sin complicarte la vida"
+seoTitle: "Cómo digitalizar las citas de tu peluquería o barbería"
 slug: "digitalizar-gestion-citas-barberia-peluqueria"
 description: "Guía práctica para dejar el cuaderno y el WhatsApp en la gestión de citas de tu barbería, peluquería o centro de estética: qué opciones hay, qué cuestan y cómo elegir."
 date: "2026-08-27"
