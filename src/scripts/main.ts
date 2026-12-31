@@ -2,6 +2,7 @@ import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { getLoaders, loadProgress, markEntered, onEnter, reducedMotion, finePointer } from './state';
+import { prefetch } from 'astro:prefetch';
 import { setSound, isSoundOn, onSoundChange, tick, wantsSound } from './sound';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -15,7 +16,7 @@ const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document
    ========================================================================== */
 export const lenis = reducedMotion
   ? null
-  : new Lenis({ duration: 1.25, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), wheelMultiplier: 0.95 });
+  : new Lenis({ lerp: 0.13 });
 
 if (lenis) {
   lenis.on('scroll', ScrollTrigger.update);
@@ -44,7 +45,7 @@ function revealHeaderChrome() {
   gsap.fromTo(
     ['.header__logo', '.header__nav a', '.eyes', '.bbar__l > *', '.bbar__c', '.bbar__r'],
     { y: -14, opacity: 0 },
-    { y: 0, opacity: 1, duration: 1.1, stagger: 0.05, ease: 'expo.out', delay: 0.2, clearProps: 'transform,opacity' },
+    { y: 0, opacity: 1, duration: 0.8, stagger: 0.03, ease: 'expo.out', clearProps: 'transform,opacity' },
   );
 }
 
@@ -103,9 +104,9 @@ async function runArrival() {
   if (!curtain) return enter();
   // Wait for page loaders briefly so the scene does not pop in under the curtain
   await new Promise((r) => setTimeout(r, 0));
-  await Promise.race([Promise.all(getLoaders()), new Promise((r) => setTimeout(r, 1800))]);
+  await Promise.race([Promise.all(getLoaders()), new Promise((r) => setTimeout(r, 700))]);
   enter();
-  await gsap.to(curtain, { yPercent: -100, duration: 1.1, ease: 'expo.inOut', delay: 0.05 });
+  await gsap.to(curtain, { yPercent: -100, duration: 0.65, ease: 'power3.inOut' });
   html.classList.remove('is-arriving');
   gsap.set(curtain, { clearProps: 'transform' });
 }
@@ -123,11 +124,13 @@ function isInternal(a: HTMLAnchorElement) {
   return true;
 }
 
+let leaving = false;
 document.addEventListener('click', (e) => {
   const a = (e.target as HTMLElement).closest('a') as HTMLAnchorElement | null;
   if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
   if (!isInternal(a)) return;
   e.preventDefault();
+  if (leaving) return;
   tick('click');
   const href = a.href;
   closeMenu();
@@ -138,16 +141,22 @@ document.addEventListener('click', (e) => {
     location.href = href;
     return;
   }
+  leaving = true;
+  prefetch(href);
+  // y: 0 clears the pixel offset GSAP reads from the stylesheet; without it the
+  // panel stays parked below the screen and the wait has nothing to show
   gsap.fromTo(
     curtain,
-    { yPercent: 100 },
-    { yPercent: 0, duration: 0.9, ease: 'expo.inOut', onComplete: () => (location.href = href) },
+    { y: 0, yPercent: 100 },
+    { yPercent: 0, duration: 0.45, ease: 'power3.inOut', onComplete: () => (location.href = href) },
   );
 });
 
 // Back/forward cache: make sure the curtain is not left covering the page
 window.addEventListener('pageshow', (e) => {
-  if (e.persisted && curtain) gsap.set(curtain, { yPercent: 100 });
+  if (!e.persisted) return;
+  leaving = false;
+  if (curtain) gsap.set(curtain, { y: 0, yPercent: 100 });
 });
 
 /* ==========================================================================
@@ -178,6 +187,18 @@ document.addEventListener('keydown', (e) => e.key === 'Escape' && closeMenu());
    Eyes follow the pointer, and blink now and then
    ========================================================================== */
 const eyes = $$('.eyes__eye i');
+// The header is fixed, so the eyes only move when the window is resized
+let eyeCentres: { x: number; y: number }[] = [];
+const measureEyes = () =>
+  (eyeCentres = eyes.map((eye) => {
+    // The header is fixed, so viewport coordinates stay valid while scrolling
+    const r = eye.parentElement!.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }));
+if (menuBtn) {
+  measureEyes();
+  window.addEventListener('resize', measureEyes);
+}
 let mx = innerWidth / 2;
 let my = innerHeight / 2;
 window.addEventListener(
@@ -185,9 +206,10 @@ window.addEventListener(
   (e) => {
     mx = e.clientX;
     my = e.clientY;
-    eyes.forEach((eye) => {
-      const r = (eye.parentElement as HTMLElement).getBoundingClientRect();
-      const a = Math.atan2(my - (r.top + r.height / 2), mx - (r.left + r.width / 2));
+    eyes.forEach((eye, i) => {
+      const c = eyeCentres[i];
+      if (!c) return;
+      const a = Math.atan2(my - c.y, mx - c.x);
       eye.style.setProperty('--ex', `${Math.cos(a) * 1.6}px`);
       eye.style.setProperty('--ey', `${Math.sin(a) * 1.6}px`);
     });
@@ -246,8 +268,9 @@ if (cursor && finePointer) {
   let cx = mx;
   let cy = my;
   gsap.ticker.add(() => {
-    cx += (mx - cx) * 0.2;
-    cy += (my - cy) * 0.2;
+    if (Math.abs(mx - cx) + Math.abs(my - cy) < 0.1) return;
+    cx += (mx - cx) * 0.28;
+    cy += (my - cy) * 0.28;
     cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
   });
   document.addEventListener('pointerover', (e) => {
@@ -333,7 +356,7 @@ onEnter(() => {
     splitWords(el);
     const words = $$('.split-line > span', el);
     if (reducedMotion) return;
-    gsap.set(words, { yPercent: 115, rotate: 4 });
+    gsap.set(words, { yPercent: 115 });
     ScrollTrigger.create({
       trigger: el,
       start: 'top 88%',
@@ -341,11 +364,11 @@ onEnter(() => {
       onEnter: () =>
         gsap.to(words, {
           yPercent: 0,
-          rotate: 0,
-          duration: 1.3,
+          duration: 1,
           ease: 'expo.out',
           stagger: Number(el.dataset.stagger || 0.035),
           delay: Number(el.dataset.delay || 0),
+          clearProps: 'transform',
         }),
     });
   });
@@ -413,5 +436,35 @@ onEnter(() => {
 });
 
 window.addEventListener('load', () => ScrollTrigger.refresh());
+
+/* ==========================================================================
+   Nothing moves off screen: loops and videos rest until they are seen
+   ========================================================================== */
+const rest = new IntersectionObserver(
+  (entries) =>
+    entries.forEach(({ target, isIntersecting }) => {
+      if (target instanceof HTMLVideoElement) {
+        if (isIntersecting && !reducedMotion) target.play().catch(() => {});
+        else target.pause();
+      } else target.classList.toggle('is-resting', !isIntersecting);
+    }),
+  { rootMargin: '100px' },
+);
+$$('.marquee, .reel, .st-tech__row, .bp__panel, video[autoplay]').forEach((el) => rest.observe(el));
+
+/* ==========================================================================
+   Marquees pick up speed with the scroll, then settle
+   ========================================================================== */
+if (lenis && !reducedMotion) {
+  const loops = $$('.marquee__track, .st-tech__track').flatMap((el) => el.getAnimations());
+  let rate = 1;
+  if (loops.length)
+    gsap.ticker.add(() => {
+      const want = 1 + Math.min(4, Math.abs(lenis.velocity) * 0.08);
+      if (Math.abs(want - rate) < 0.01) return;
+      rate += (want - rate) * 0.08;
+      loops.forEach((a) => (a.playbackRate = rate));
+    });
+}
 
 export { gsap, ScrollTrigger };
