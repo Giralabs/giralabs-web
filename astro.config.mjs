@@ -2,15 +2,9 @@
 import { defineConfig } from 'astro/config';
 
 // Addresses from the previous site that search engines and old links still
-// point at. Each one lands on the closest page of the new site.
-const SERVICE_SLUGS = [
-  'aplicaciones-moviles',
-  'paginas-web',
-  'digitalizacion-empresas',
-  'tiendas-online',
-  'software-a-medida',
-  'integracion-ia',
-];
+// point at. The list lives in vercel.json, where each one is a real permanent
+// redirect; here they also become HTML redirects for any other host.
+import vercel from './vercel.json' with { type: 'json' };
 
 export default defineConfig({
   site: 'https://www.giralabs.es',
@@ -19,24 +13,5 @@ export default defineConfig({
   build: { inlineStylesheets: 'auto' },
   // Fetch the next page while the pointer is still on its way to the click
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
-  redirects: {
-    '/servicios': '/estudio',
-    ...Object.fromEntries(SERVICE_SLUGS.map((s) => [`/servicio/${s}`, '/estudio'])),
-    '/nosotros': '/estudio',
-    '/proyecto/bipsy': '/proyectos/bipsy',
-    '/proyecto/gipsi': '/proyectos/bipsy',
-    '/cancel': '/contacto',
-    // older English and pre-migration paths
-    '/services': '/estudio',
-    '/projects': '/proyectos',
-    '/about': '/estudio',
-    '/contact': '/contacto',
-    '/privacy': '/privacidad',
-    '/accessibility': '/accesibilidad',
-    '/project/bipsy': '/proyectos/bipsy',
-    '/careers': '/empleo',
-    '/jobs': '/empleo',
-    '/trabaja-con-nosotros': '/empleo',
-    '/en': '/',
-  },
+  redirects: Object.fromEntries(vercel.redirects.map((r) => [r.source, r.destination])),
 });
