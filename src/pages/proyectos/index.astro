@@ -183,7 +183,9 @@ const FILTERS = [
   const empty = document.querySelector<HTMLElement>('[data-empty]')!;
 
   let cards = allCards.slice();
+  let active = 0; // the card we are on, or on the way to
   let pos = 0; // current scroll offset in px
+  let vel = 0; // px per second
   let target = 0;
   let step = 0;
   let vw = innerWidth;
@@ -195,12 +197,11 @@ const FILTERS = [
     if (!c) return;
     step = c.offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0);
   };
-  const clampT = (v: number) => Math.max(0, Math.min((cards.length - 1) * step, v));
-  const setTarget = (v: number) => {
-    target = v;
+  const goTo = (i: number) => {
+    active = Math.max(0, Math.min(cards.length - 1, i));
+    target = active * step;
     wake();
   };
-  const snap = () => setTarget(clampT(Math.round(target / step) * step));
 
   // ----- RENDER --------------------
   // Frames are only drawn while something moves: once the cards settle the loop
@@ -212,12 +213,29 @@ const FILTERS = [
     last = performance.now();
     raf = requestAnimationFrame(frame);
   };
+  const SPRING = 11; // higher is snappier
   const frame = (now: number) => {
     // time based, so it feels the same at 60 and at 120 Hz
-    const dt = Math.min(48, now - last);
+    const dt = Math.max(0, Math.min(48, now - last)) / 1000;
     last = now;
-    pos += (target - pos) * (reducedMotion ? 1 : 1 - Math.exp(-dt / 110));
-    if (Math.abs(target - pos) < 0.3) pos = target;
+    if (reducedMotion) {
+      pos = target;
+      vel = 0;
+    } else if (dragging) {
+      pos += (target - pos) * (1 - Math.exp(-dt / 0.025)); // stay under the finger
+    } else {
+      // critically damped spring: starts and stops softly, and keeps its speed
+      // when the target changes halfway
+      const x = pos - target;
+      const k = (vel + SPRING * x) * dt;
+      const e = Math.exp(-SPRING * dt);
+      pos = target + (x + k) * e;
+      vel = (vel - SPRING * k) * e;
+      if (Math.abs(target - pos) < 0.3 && Math.abs(vel) < 5) {
+        pos = target;
+        vel = 0;
+      }
+    }
     draw();
     raf = pos !== target || dragging ? requestAnimationFrame(frame) : 0;
   };
@@ -242,60 +260,93 @@ const FILTERS = [
   let dragging = false;
   let moved = 0;
   let startX = 0;
-  let startT = 0;
+  let startPos = 0;
   let lastX = 0;
   let lastMove = 0;
   let flick = 0; // px per ms
   gallery.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || !e.isPrimary) return;
     dragging = true;
-    moved = flick = 0;
+    moved = flick = vel = 0;
     startX = lastX = e.clientX;
     lastMove = e.timeStamp;
-    startT = target;
-    gallery.classList.add('is-dragging');
+    startPos = target = pos; // catch it wherever it is
   });
   window.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
+    if (!dragging || !e.isPrimary) return;
     const dx = e.clientX - startX;
     const dt = e.timeStamp - lastMove;
     if (dt > 0) flick = flick * 0.6 + ((e.clientX - lastX) / dt) * 0.4;
     lastX = e.clientX;
     lastMove = e.timeStamp;
     moved = Math.max(moved, Math.abs(dx));
-    setTarget(startT - dx * 1.2);
+    if (moved > 6) gallery.classList.add('is-dragging');
+    const max = (cards.length - 1) * step;
+    const to = startPos - dx;
+    // past the first and last card it pulls back
+    target = to < 0 ? to * 0.3 : to > max ? max + (to - max) * 0.3 : to;
+    wake();
   }, { passive: true });
   const release = (e: PointerEvent) => {
-    if (!dragging) return;
+    if (!dragging || !e.isPrimary) return;
     dragging = false;
     gallery.classList.remove('is-dragging');
-    // a quick flick carries on to the next card
-    const from = Math.round(startT / step);
+    if (moved <= 6 || e.type === 'pointercancel') return goTo(active);
+    if (e.timeStamp - lastMove > 80) flick = 0;
+    vel = Math.max(-2500, Math.min(2500, -flick * 1000));
     let to = Math.round(target / step);
-    if (to === from && moved > 12 && e.timeStamp - lastMove < 80 && Math.abs(flick) > 0.35) to -= Math.sign(flick);
-    setTarget(clampT(to * step));
+    // a short pull or a quick flick is enough to change card
+    const pull = target - active * step;
+    const dir = Math.abs(flick) > 0.3 ? -Math.sign(flick) : Math.abs(pull) > step * 0.15 ? Math.sign(pull) : 0;
+    if (to === active) to += dir;
+    goTo(to);
   };
   window.addEventListener('pointerup', release);
   window.addEventListener('pointercancel', release);
   gallery.addEventListener('click', (e) => {
-    if (moved > 6) {
+    // detail is 0 when the link is opened from the keyboard
+    if (moved > 6 && e.detail) {
       e.preventDefault();
       e.stopPropagation();
     }
   }, true);
 
   // ----- WHEEL, ARROWS, KEYS --------------------
-  let wheelTimer = 0;
+  // One gesture, one card. A trackpad keeps sending events after the fingers are
+  // gone, so a new gesture is a pause, or a delta that grows instead of fading.
+  let wheelAt = -1e4;
+  let steppedAt = -1e4;
+  let trend = 0; // running average of the delta
+  let pulled = 0;
+  let owner: 'gallery' | 'page' | null = null; // who the current gesture belongs to
+  let spent = false; // the gesture has already changed card
   gallery.addEventListener('wheel', (e) => {
-    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    if ((target <= 0 && d < 0) || (target >= (cards.length - 1) * step && d > 0)) return; // let the page scroll
+    if (e.ctrlKey) return; // pinch zoom
+    const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+    const d = (sideways ? e.deltaX : e.deltaY) * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1);
+    const size = Math.abs(d);
+    const now = e.timeStamp;
+    const grows = size > trend * 1.4 + 4;
+    const holds = owner === 'gallery' && size >= 40 && size >= trend * 0.97; // a mouse wheel that keeps turning
+    if (now - wheelAt > 150 || (spent && now - steppedAt > 380 && (grows || holds))) {
+      const atEdge = d < 0 ? active === 0 : active === cards.length - 1;
+      owner = atEdge || (!sideways && scrollY > 40) ? 'page' : 'gallery';
+      spent = false;
+      pulled = 0;
+      trend = size;
+    } else trend += (size - trend) * 0.2;
+    wheelAt = now;
+    if (owner === 'page') return;
     e.preventDefault();
-    setTarget(clampT(target + d * 1.2));
-    clearTimeout(wheelTimer);
-    wheelTimer = window.setTimeout(snap, 140);
+    if (spent) return;
+    pulled += d;
+    if (Math.abs(pulled) < 12) return;
+    spent = true;
+    steppedAt = now;
+    goTo(active + Math.sign(pulled));
   }, { passive: false });
 
-  const go = (dir: number) => setTarget(clampT((Math.round(target / step) + dir) * step));
+  const go = (dir: number) => goTo(active + dir);
   document.querySelector('[data-prev]')?.addEventListener('click', () => go(-1));
   document.querySelector('[data-next]')?.addEventListener('click', () => go(1));
   window.addEventListener('keydown', (e) => {
@@ -307,16 +358,20 @@ const FILTERS = [
     const i = cards.indexOf((e.target as HTMLElement).closest<HTMLElement>('[data-card]')!);
     if (i >= 0 && !dragging) {
       gallery.scrollLeft = 0;
-      if ((e.target as HTMLElement).matches(':focus-visible')) setTarget(i * step);
+      if ((e.target as HTMLElement).matches(':focus-visible')) goTo(i);
     }
   });
 
   measure();
   draw();
   window.addEventListener('resize', () => {
-    const i = step ? Math.round(target / step) : 0;
+    // Phones fire this while their address bar hides: nothing to do then
+    const before = step;
+    const width = vw;
     measure();
-    pos = target = clampT(i * step);
+    if (step === before && vw === width) return;
+    pos = target = active * step;
+    vel = 0;
     draw();
   });
 
@@ -337,7 +392,7 @@ const FILTERS = [
           allCards.forEach((c) => (c.hidden = !show.includes(c)));
           cards = show;
           empty.hidden = show.length > 0;
-          target = pos = 0;
+          active = target = pos = vel = 0;
           shown = -1;
           measure();
           draw();
