@@ -84,6 +84,6 @@ Y avisa a tu clientela habitual con un cartel y un mensaje. La gente no adopta l
 
 Todo esto no lo escribimos desde fuera. Hemos creado **[Bipsy](/proyectos/bipsy)**, un ecosistema de reservas pensado exactamente para este tipo de negocio: una app para que el cliente encuentre el salón y reserve en dos toques, y **Bipsy Business** para que tú veas la agenda del día entera en el móvil y confirmes con un gesto.
 
-Las dos apps **ya están en el App Store**, y la versión de Android llega en unas semanas. Cada decisión que tomamos salió de conversaciones con barberías y peluquerías reales sobre cómo gestionan hoy su día a día.
+Las dos apps **ya están en el App Store y en Google Play**. Cada decisión que tomamos salió de conversaciones con barberías y peluquerías reales sobre cómo gestionan hoy su día a día.
 
 Si tienes un salón, el primer mes de Bipsy Business es gratis. Tienes todos los detalles en la [página de Bipsy](/proyectos/bipsy), y si prefieres hablarlo antes, [escríbenos directamente](/contacto).

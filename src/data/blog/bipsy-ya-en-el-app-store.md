@@ -29,6 +29,8 @@ También puedes reservar desde el navegador en [bipsy.es](https://bipsy.es), y c
 
 ## ¿Y Android?
 
+**Actualización de diciembre de 2026:** Bipsy y Bipsy Business [ya están en Google Play](/blog/bipsy-ya-en-google-play).
+
 Estamos terminando la versión de Android de las dos apps, con las mismas funciones que en iPhone. Llegará a Google Play en unas semanas. Si sigues a [@bipsy_es en Instagram](https://www.instagram.com/bipsy_es/), te avisamos el primer día.
 
 ## Lo que hemos aprendido por el camino
