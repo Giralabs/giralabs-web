@@ -1,24 +1,58 @@
 ---
 // Artwork for the projects that are not a photo or a video. Shared by the home
-// grid and the projects gallery, so it fills whatever box it is dropped in.
-interface Props { project: 'pera' | 'fitmingo' }
-const { project } = Astro.props;
+// grid, the projects gallery and the case studies, so it fills whatever box it
+// is dropped in. Every size is relative to that box (container query units).
+interface Props { project: 'pera' | 'fitmingo'; badge?: boolean }
+const { project, badge = true } = Astro.props;
+
+// x: centre of the figure, h: height, both in % of the box. z: who stands in front.
+const CROWD = [
+  { who: 'lobo', x: 23, h: 37, z: 1 },
+  { who: 'unicornio', x: 77, h: 37, z: 1 },
+  { who: 'conejo', x: 7, h: 38, z: 1 },
+  { who: 'panda', x: 93, h: 38, z: 1 },
+  { who: 'rana', x: 15, h: 41, z: 4 },
+  { who: 'tigre', x: 85, h: 41, z: 4 },
+  { who: 'zorro', x: 32, h: 43, z: 5 },
+  { who: 'diablo', x: 68, h: 43, z: 5 },
+];
+const BITS = [
+  { who: 'dado', x: 13, y: 33, r: -14 },
+  { who: 'corona', x: 85, y: 31, r: 12 },
+  { who: 'moneda', x: 27, y: 45, r: 8 },
+  { who: 'calavera', x: 74, y: 46, r: -8 },
+];
+const TRAINERS = [
+  { who: 'tray', x: 12, h: 46, z: 1 },
+  { who: 'goran', x: 88, h: 46, z: 1 },
+  { who: 'luz', x: 27, h: 50, z: 2 },
+  { who: 'charly', x: 73, h: 50, z: 2 },
+  { who: 'travis', x: 50, h: 60, z: 3 },
+];
 ---
 
 {project === 'pera' ? (
   <div class="pc pc--pera">
-    <img class="pc__poster pc__poster--l" src="/img/projects/pera-2.webp" alt="" width="620" height="1348" loading="lazy" decoding="async" draggable="false" />
-    <img class="pc__poster pc__poster--r" src="/img/projects/pera-5.webp" alt="" width="620" height="1348" loading="lazy" decoding="async" draggable="false" />
-    <img class="pc__poster pc__poster--c" src="/img/projects/pera-1.webp" alt="Pera Arcade: líala con tus amigos" width="620" height="1348" loading="lazy" decoding="async" draggable="false" />
-    <span class="pc__badge">Próximamente en iOS y Android</span>
+    <span class="pc__rays"></span>
+    <img class="pc__title" src="/img/projects/pera/title.svg" alt="Pera Arcade" width="1020" height="201" draggable="false" />
+    {BITS.map((b) => (
+      <img class="pc__bit" style={`--x:${b.x};--y:${b.y};--r:${b.r}deg`} src={`/img/projects/pera/i-${b.who}.svg`} alt="" width="64" height="64" loading="lazy" draggable="false" />
+    ))}
+    <div class="pc__phone"><img src="/img/projects/pera/movil.webp" alt="" width="640" height="1389" loading="lazy" decoding="async" draggable="false" /></div>
+    {CROWD.map((c, i) => (
+      <img class="pc__fig" style={`--x:${c.x};--h:${c.h};--z:${c.z};--i:${i}`} src={`/img/projects/pera/${c.who}.svg`} alt="" width="132" height="162" loading="lazy" draggable="false" />
+    ))}
+    {badge && <span class="pc__badge">Próximamente en iOS y Android</span>}
   </div>
 ) : (
   <div class="pc pc--fit">
-    <img class="pc__bird" src="/img/projects/fitmingo.svg" alt="Fitmingo" width="700" height="910" draggable="false" />
-    {[1, 2, 3, 4, 5, 6].map((n) => (
-      <img class={`pc__face pc__face--${n}`} src={`/img/projects/fitmingo-${n}.webp`} alt="" width="320" height="320" loading="lazy" decoding="async" draggable="false" />
+    <span class="pc__rays"></span>
+    <img class="pc__title" src="/img/projects/fitmingo/title.svg" alt="Fitmingo" width="800" height="253" draggable="false" />
+    {TRAINERS.map((c, i) => (
+      <img class="pc__fig" style={`--x:${c.x};--h:${c.h};--z:${c.z};--i:${i}`} src={`/img/projects/fitmingo/${c.who}.svg`} alt="" width="114" height="114" loading="lazy" draggable="false" />
     ))}
-    <span class="pc__badge">En desarrollo</span>
+    <span class="pc__say">¡Cero series de pierna!</span>
+    {badge && <span class="pc__badge">En desarrollo</span>}
   </div>
 )}
 
@@ -27,15 +61,93 @@ const { project } = Astro.props;
     position: absolute;
     inset: 0;
     overflow: hidden;
+    container-type: size;
+    --t: 0.9s var(--ease);
   }
-  .pc--pera {
-    background: repeating-conic-gradient(from 4deg at 50% 65%, #7a1546 0 7.5deg, #8a2253 7.5deg 15deg);
+  .pc--pera { background: #7a1546; --ray: #932a5d; }
+  .pc--fit { background: #ff2e93; --ray: #ff52a7; }
+  /* Wider than the box, so turning it never shows a corner */
+  .pc__rays {
+    position: absolute;
+    left: 50%;
+    top: 62%;
+    width: 240cqmax;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    background: repeating-conic-gradient(from 4deg, transparent 0 7.5deg, var(--ray) 7.5deg 15deg);
+    transition: transform 1.6s var(--ease);
   }
-  .pc--fit {
-    background: repeating-conic-gradient(from 4deg at 50% 60%, #ff2e93 0 7.5deg, #ff4aa3 7.5deg 15deg);
+  .pc__title {
+    position: absolute;
+    left: 50%;
+    top: 12cqh;
+    width: min(62cqw, 100cqh);
+    height: auto;
+    transform: translateX(-50%) rotate(-2deg);
+    transition: transform var(--t);
+  }
+  .pc--fit .pc__title { width: min(56cqw, 78cqh); top: 9cqh; }
+  .pc__phone {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    top: 37cqh;
+    width: min(36cqw, 36cqh);
+    padding: 0.9cqh;
+    border-radius: 4.6cqh;
+    background: #2a0a1c;
+    box-shadow: 0 3cqh 6cqh -2cqh rgba(20, 0, 10, 0.7);
+    transform: translateX(-50%);
+    transition: transform var(--t);
+  }
+  .pc__phone img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 3.8cqh;
+  }
+  .pc__fig {
+    position: absolute;
+    z-index: var(--z);
+    left: calc(var(--x) * 1%);
+    bottom: -1.5cqh;
+    height: calc(var(--h) * 1cqh);
+    width: auto;
+    max-width: none;
+    transform: translateX(-50%);
+    transition: transform var(--t);
+    transition-delay: calc(var(--i) * 25ms);
+  }
+  .pc__bit {
+    position: absolute;
+    left: calc(var(--x) * 1%);
+    top: calc(var(--y) * 1cqh);
+    width: 10cqh;
+    height: auto;
+    transform: translateX(-50%) rotate(var(--r));
+    transition: transform var(--t);
+  }
+  .pc__say {
+    position: absolute;
+    z-index: 4;
+    left: 61%;
+    top: 37cqh;
+    padding: 1.6cqh 2.6cqh;
+    border: 0.7cqh solid #15101c;
+    border-radius: 3cqh 3cqh 3cqh 0;
+    background: #fff;
+    color: #15101c;
+    font-size: max(12px, 3.6cqh);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    transform: rotate(3deg);
+    transform-origin: 0 100%;
+    transition: transform var(--t);
   }
   .pc__badge {
     position: absolute;
+    z-index: 6;
     left: 1rem;
     top: 1rem;
     padding: 0.45rem 0.8rem;
@@ -45,60 +157,24 @@ const { project } = Astro.props;
     font-size: 0.75rem;
     font-weight: 550;
   }
-  .pc__poster {
-    position: absolute;
-    width: 27%;
-    height: auto;
-    border-radius: 5% / 2.4%;
-    box-shadow: 0 24px 40px -20px rgba(20, 0, 10, 0.7);
-    transition: transform 0.9s var(--ease);
-  }
-  .pc__poster--c { left: 36.5%; top: 11%; }
-  .pc__poster--l { left: 14%; top: 24%; transform: rotate(-8deg); }
-  .pc__poster--r { left: 59%; top: 24%; transform: rotate(8deg); }
 
-  .pc__bird {
-    position: absolute;
-    left: 50%;
-    top: 13%;
-    height: 78%;
-    width: auto;
-    transform: translateX(-50%);
-    transition: transform 0.9s var(--ease);
+  /* Boxes that are nearly square or tall: fewer figures, closer together */
+  @container (max-aspect-ratio: 5 / 4) {
+    .pc__title { width: 82cqw; top: 19cqh; }
+    .pc--fit .pc__title { width: 74cqw; top: 15cqh; }
+    .pc__phone { width: min(46cqw, 36cqh); top: 41cqh; }
+    .pc__fig { height: calc(var(--h) * min(1cqh, 1.05cqw)); }
+    .pc__bit { width: 8cqh; }
+    .pc__say { left: 58%; top: auto; bottom: min(56cqh, 58cqw); }
   }
-  .pc__face {
-    position: absolute;
-    width: 17%;
-    height: auto;
-    border-radius: 50%;
-    box-shadow: 0 0 0 4px #1c0a14;
-    transition: transform 0.9s var(--ease);
-  }
-  .pc__face--1 { left: 9%; top: 22%; }
-  .pc__face--2 { left: 21%; top: 52%; }
-  .pc__face--3 { left: 4%; top: 68%; }
-  .pc__face--4 { right: 8%; top: 12%; }
-  .pc__face--5 { right: 20%; top: 42%; }
-  .pc__face--6 { right: 5%; top: 65%; }
 
   @media (hover: hover) {
-    :global(.card:hover) .pc__poster--c, :global(.wcard:hover) .pc__poster--c { transform: translateY(-4%); }
-    :global(.card:hover) .pc__poster--l, :global(.wcard:hover) .pc__poster--l { transform: rotate(-13deg) translate(-7%, -3%); }
-    :global(.card:hover) .pc__poster--r, :global(.wcard:hover) .pc__poster--r { transform: rotate(13deg) translate(7%, -3%); }
-    :global(.card:hover) .pc__bird, :global(.wcard:hover) .pc__bird { transform: translateX(-50%) rotate(-5deg); }
-    :global(.card:hover) .pc__face:nth-child(odd), :global(.wcard:hover) .pc__face:nth-child(odd) { transform: translateY(-14%) rotate(-8deg); }
-    :global(.card:hover) .pc__face:nth-child(even), :global(.wcard:hover) .pc__face:nth-child(even) { transform: translateY(10%) rotate(8deg); }
-  }
-  @media (max-width: 760px) {
-    .pc__poster { width: 46%; }
-    .pc__poster--c { left: 27%; top: 14%; }
-    .pc__poster--l { left: 0; top: 30%; }
-    .pc__poster--r { left: 54%; top: 30%; }
-    .pc__bird { height: 58%; top: 21%; }
-    .pc__face { width: 23%; }
-    .pc__face--2 { left: 6%; top: 46%; }
-    .pc__face--3 { left: 14%; top: 72%; }
-    .pc__face--5 { right: 6%; top: 40%; }
-    .pc__face--6 { right: 12%; top: 70%; }
+    :global(:is(.card, .wcard):hover) .pc__rays { transform: translate(-50%, -50%) rotate(12deg); }
+    :global(:is(.card, .wcard):hover) .pc__title { transform: translateX(-50%) rotate(1deg) scale(1.04); }
+    :global(:is(.card, .wcard):hover) .pc__phone { transform: translateX(-50%) translateY(-4cqh); }
+    :global(:is(.card, .wcard):hover) .pc__fig { transform: translateX(-50%) translateY(-3cqh) rotate(3deg); }
+    :global(:is(.card, .wcard):hover) .pc__fig:nth-of-type(even) { transform: translateX(-50%) translateY(-5cqh) rotate(-3deg); }
+    :global(:is(.card, .wcard):hover) .pc__bit { transform: translateX(-50%) translateY(-3cqh) rotate(calc(var(--r) * -1)); }
+    :global(:is(.card, .wcard):hover) .pc__say { transform: rotate(-2deg) scale(1.08); }
   }
 </style>

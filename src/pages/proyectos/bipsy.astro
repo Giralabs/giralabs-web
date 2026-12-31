@@ -4,6 +4,8 @@ import Footer from '../../components/Footer.astro';
 import Arrow from '../../components/Arrow.astro';
 import StoreIcon from '../../components/StoreIcon.astro';
 import { BIPSY } from '../../data/site';
+import { projectSchema } from '../../data/seo';
+import '../../styles/case-study.css';
 
 const SCREENS = [
   { img: 'pagina-principal-cliente', app: 'Bipsy', title: 'Explorar', body: 'Categorías, tus sitios de siempre y negocios destacados.' },
@@ -40,12 +42,25 @@ const ROADMAP = [
   { phase: 'Lanzamiento en Google Play', state: 'done', label: 'Diciembre 2026', body: 'Bipsy y Bipsy Business, publicadas también para Android.' },
   { phase: 'Mejora continua', state: 'active', label: 'En marcha', body: 'Nuevas versiones con lo que nos piden los salones y sus clientes.' },
 ];
+
+const schema = projectSchema('MobileApplication', '/proyectos/bipsy', {
+  name: 'Bipsy',
+  description: 'App para pedir cita en peluquerías, barberías y centros de estética.',
+  applicationCategory: 'LifestyleApplication',
+  operatingSystem: 'iOS, Android',
+  url: BIPSY.web,
+  sameAs: [BIPSY.appStore, BIPSY.playStore],
+});
 ---
 
 <Base
   page="project"
-  title="Bipsy — Caso de estudio"
-  description="Bipsy y Bipsy Business: la app de citas para peluquerías, barberías y estética que hemos diseñado y programado en Giralabs. Ya en el App Store y en Google Play."
+  title="Bipsy"
+  seoTitle="Bipsy, la app de citas para peluquerías"
+  image="/img/og/bipsy.jpg"
+  imageAlt="Bipsy, la app para reservar cita"
+  schema={[schema]}
+  description="Bipsy y Bipsy Business, las apps de citas para peluquerías, barberías y estética que hemos diseñado y programado. Ya en el App Store y en Google Play."
 >
   <!-- ================= HERO ================= -->
   <section class="cs-hero wrap" aria-labelledby="cs-title">
@@ -238,9 +253,9 @@ const ROADMAP = [
 
   <!-- ================= NEXT ================= -->
   <section class="next" aria-label="Siguiente proyecto">
-    <a class="next__link" href="/contacto" data-cursor="Hablemos">
+    <a class="next__link" href="/proyectos/pera-arcade" data-cursor="Ver caso" style="--next-size: clamp(3.4rem, 14vw, 15rem)">
       <span class="eyebrow">Siguiente proyecto</span>
-      <span class="next__big">El <span class="serif">tuyo</span> <Arrow dir="e" class="next__arrow" /></span>
+      <span class="next__big">Pera <span class="serif">Arcade</span> <Arrow dir="e" class="next__arrow" /></span>
     </a>
   </section>
 
@@ -251,42 +266,11 @@ const ROADMAP = [
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   import { onEnter, reducedMotion } from '../../scripts/state';
+  import { pinScreens } from '../../scripts/screens';
   gsap.registerPlugin(ScrollTrigger);
 
   onEnter(() => {
-    // Pinned horizontal screens
-    const section = document.querySelector<HTMLElement>('[data-screens]')!;
-    const track = document.querySelector<HTMLElement>('[data-screens-track]')!;
-    const bar = document.querySelector<HTMLElement>('[data-screens-bar]')!;
-    const idx = document.querySelector<HTMLElement>('[data-screen-i]')!;
-    const total = track.querySelectorAll('.screen').length;
-    const mm = gsap.matchMedia();
-    mm.add('(min-width: 761px)', () => {
-      const dist = () => track.scrollWidth - innerWidth;
-      const tween = gsap.to(track, {
-        x: () => -dist(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: () => `+=${dist()}`,
-          pin: true,
-          scrub: 0.8,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            bar.style.transform = `scaleX(${self.progress})`;
-            idx.textContent = String(Math.min(total, Math.max(1, Math.round(self.progress * (total - 1)) + 1))).padStart(2, '0');
-          },
-        },
-      });
-      // Phones tilt with scroll velocity
-      track.querySelectorAll<HTMLElement>('.screen__phone').forEach((p) => {
-        gsap.fromTo(p, { rotate: 6, y: 40 }, {
-          rotate: -6, y: -40, ease: 'none',
-          scrollTrigger: { trigger: p, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true },
-        });
-      });
-    });
+    pinScreens();
 
     // Bip poses fan out on scroll
     if (!reducedMotion) {
@@ -304,79 +288,6 @@ const ROADMAP = [
 </script>
 
 <style>
-  /* ---------------- Hero ---------------- */
-  .cs-hero {
-    padding-top: calc(var(--header-h) + 2rem);
-  }
-  .cs-hero__top {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 2rem;
-  }
-  .cs-hero__titlebox {
-    position: relative;
-    display: flex;
-    align-items: flex-start;
-  }
-  .cs-hero__title {
-    margin: 0;
-    padding-bottom: 0.13em; /* room for the descenders of "p" and "y" */
-    font-size: clamp(6rem, 27vw, 30rem);
-    line-height: 0.78;
-    letter-spacing: -0.075em;
-    font-weight: 500;
-    margin-left: -0.05em;
-  }
-  .cs-hero__icon {
-    width: clamp(56px, 7vw, 110px);
-    height: auto;
-    border-radius: 24%;
-    margin: 1.5vw 0 0 1.5vw;
-    box-shadow: 0 20px 40px -18px rgba(40, 80, 60, 0.5);
-    animation: bob 5s ease-in-out infinite;
-  }
-  @keyframes bob {
-    50% { transform: translateY(-8px) rotate(6deg); }
-  }
-  .cs-hero__lead {
-    margin-top: 1.6rem;
-    max-width: 30ch;
-  }
-  .cs-meta {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 1.5rem;
-    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
-    padding-top: 1.2rem;
-    border-top: 1px solid var(--line);
-  }
-  .cs-meta dt {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-    color: var(--ink-3);
-    margin-bottom: 0.35rem;
-  }
-  .cs-meta dd {
-    margin: 0;
-    font-size: 0.95rem;
-  }
-  .live {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    margin-right: 0.3rem;
-    border-radius: 50%;
-    background: #46b37a;
-    box-shadow: 0 0 0 3px rgba(70, 179, 122, 0.2);
-    vertical-align: middle;
-  }
-  @media (max-width: 860px) {
-    .cs-meta {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
   /* ---------------- Media ---------------- */
   .cs-media {
     padding-top: clamp(2.5rem, 5vw, 4rem);
@@ -433,27 +344,6 @@ const ROADMAP = [
     }
     .cs-media__web {
       width: 92%;
-    }
-  }
-
-  /* ---------------- Intro ---------------- */
-  .cs-intro {
-    display: grid;
-    grid-template-columns: 1fr 3fr;
-    gap: var(--pad);
-  }
-  .cs-intro h2 {
-    margin: 0.6rem 0 0;
-  }
-  .cs-intro__text {
-    margin: 0;
-    font-size: clamp(1.8rem, 3.6vw, 3.6rem);
-    line-height: 1.05;
-    letter-spacing: -0.04em;
-  }
-  @media (max-width: 760px) {
-    .cs-intro {
-      grid-template-columns: 1fr;
     }
   }
 
@@ -514,155 +404,6 @@ const ROADMAP = [
   @media (max-width: 760px) {
     .cs-apps__grid {
       grid-template-columns: 1fr;
-    }
-  }
-
-  /* ---------------- Screens ---------------- */
-  .screens {
-    background: var(--ink);
-    color: var(--white);
-    border-radius: 28px;
-    overflow: hidden;
-  }
-  .screens__pin {
-    height: 100vh;
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    padding-block: calc(var(--header-h) + 0.5rem) 2rem;
-  }
-  .screens__head {
-    display: flex;
-    justify-content: space-between;
-  }
-  .screens__count {
-    font-variant-numeric: tabular-nums;
-  }
-  .screens__track {
-    display: flex;
-    align-items: center;
-    gap: clamp(2rem, 4vw, 4rem);
-    padding-inline: var(--pad) 20vw;
-    width: max-content;
-    will-change: transform;
-  }
-  .screens__intro {
-    width: min(30rem, 80vw);
-    display: grid;
-    gap: 1.5rem;
-  }
-  .screens__intro .serif {
-    color: #a8e3c4;
-  }
-  .screens__intro .body-l {
-    color: rgba(255, 250, 246, 0.65);
-  }
-  .screen {
-    margin: 0;
-    width: clamp(200px, 19vw, 280px);
-    display: grid;
-    gap: 1.2rem;
-  }
-  .screen__phone {
-    border-radius: 30px;
-    padding: 7px;
-    background: #2a2a2a;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15), 0 40px 60px -30px rgba(0, 0, 0, 0.8);
-  }
-  .screen__phone img {
-    width: 100%;
-    border-radius: 24px;
-    max-height: 56vh;
-    object-fit: cover;
-    object-position: top;
-  }
-  .screen figcaption {
-    display: grid;
-    gap: 0.3rem;
-  }
-  .screen__n {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: rgba(255, 250, 246, 0.45);
-  }
-  .screen__t {
-    font-size: 1.4rem;
-    letter-spacing: -0.03em;
-  }
-  .screen__b {
-    font-size: 0.88rem;
-    color: rgba(255, 250, 246, 0.65);
-  }
-  .screens__bar {
-    margin: 0 var(--pad);
-    height: 1px;
-    background: rgba(255, 250, 246, 0.15);
-  }
-  .screens__bar i {
-    display: block;
-    height: 100%;
-    background: var(--white);
-    transform: scaleX(0);
-    transform-origin: left;
-  }
-  @media (max-width: 760px) {
-    .screens__pin {
-      height: auto;
-      padding-block: 4rem 2rem;
-    }
-    .screens__track {
-      width: auto;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding-block: 2rem;
-    }
-    .screen,
-    .screens__intro {
-      flex: 0 0 auto;
-      scroll-snap-align: start;
-    }
-    .screen {
-      width: 62vw;
-    }
-  }
-
-  /* ---------------- Steps ---------------- */
-  .cs-steps__head {
-    display: grid;
-    gap: 1.5rem;
-    margin-bottom: clamp(2.5rem, 5vw, 4rem);
-  }
-  .cs-steps__head .h2 {
-    max-width: 18ch;
-  }
-  .cs-steps__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--pad);
-  }
-  .step {
-    display: grid;
-    align-content: start;
-    gap: 0.8rem;
-    padding-top: 1.2rem;
-    border-top: 1px solid var(--ink);
-  }
-  .step__n {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: clamp(3.5rem, 6vw, 6rem);
-    line-height: 0.9;
-  }
-  .step p {
-    margin: 0;
-    color: var(--ink-2);
-  }
-  @media (max-width: 860px) {
-    .cs-steps__list {
-      grid-template-columns: 1fr 1fr;
     }
   }
 
@@ -731,165 +472,5 @@ const ROADMAP = [
     .bip__poses {
       height: 90vw;
     }
-  }
-
-  /* ---------------- Webs ---------------- */
-  .cs-webs__grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--pad);
-    margin-top: 1.5rem;
-  }
-  .web {
-    display: grid;
-    gap: 0.8rem;
-  }
-  .web__frame {
-    border-radius: 16px;
-    overflow: hidden;
-    background: #1f2427;
-    box-shadow: 0 30px 60px -35px rgba(40, 20, 10, 0.5);
-  }
-  .web__bar {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 0.7rem 0.9rem;
-    font-size: 0.72rem;
-    color: rgba(255, 255, 255, 0.55);
-  }
-  .web__bar i {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.18);
-  }
-  .web__bar span {
-    margin-left: auto;
-    margin-right: auto;
-    padding: 0.2rem 1.5rem;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.07);
-  }
-  .web__frame img {
-    width: 100%;
-    transition: transform 1.4s var(--ease);
-  }
-  .web:hover .web__frame img {
-    transform: scale(1.03);
-  }
-  .web .h3 {
-    margin-top: 0.6rem;
-  }
-  @media (max-width: 760px) {
-    .cs-webs__grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  /* ---------------- Roadmap ---------------- */
-  .road {
-    list-style: none;
-    margin: clamp(2rem, 4vw, 3.5rem) 0 0;
-    padding: 0;
-  }
-  .road__row {
-    display: grid;
-    grid-template-columns: 4rem 1.2fr 1.6fr auto;
-    gap: 1rem;
-    align-items: baseline;
-    padding: 1.4rem 0;
-  }
-  .road__n {
-    font-size: 0.8rem;
-    color: var(--ink-3);
-  }
-  .road__t {
-    margin: 0;
-    font-size: clamp(1.3rem, 2.2vw, 2rem);
-    font-weight: 450;
-    letter-spacing: -0.035em;
-  }
-  .road__b {
-    margin: 0;
-    color: var(--ink-2);
-  }
-  .road__s {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.35rem 0.8rem;
-    border-radius: 99px;
-    font-size: 0.78rem;
-    box-shadow: inset 0 0 0 1px var(--line);
-    white-space: nowrap;
-  }
-  .road__s i {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--ink);
-  }
-  .is-active .road__s {
-    background: var(--ink);
-    color: var(--white);
-  }
-  .is-active .road__s i {
-    background: var(--apricot);
-    animation: pulse 1.6s infinite;
-  }
-  @keyframes pulse {
-    50% { opacity: 0.3; }
-  }
-  @media (max-width: 760px) {
-    .road__row {
-      grid-template-columns: 2.4rem 1fr;
-    }
-    .road__b,
-    .road__s {
-      grid-column: 2;
-    }
-    .road__s {
-      justify-self: start;
-    }
-  }
-
-  /* ---------------- Next ---------------- */
-  .next {
-    padding: clamp(4rem, 10vw, 9rem) var(--pad) clamp(6rem, 12vw, 10rem);
-    border-top: 1px solid var(--line);
-  }
-  .next__link {
-    display: grid;
-    gap: 1rem;
-  }
-  .next__big {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.15em;
-    font-size: clamp(5rem, 19vw, 20rem);
-    line-height: 0.82;
-    letter-spacing: -0.07em;
-    font-weight: 450;
-    transition: transform 1s var(--ease);
-  }
-  .next__big .serif {
-    margin-left: 0.15em;
-    letter-spacing: -0.03em;
-    transition: color 0.5s;
-  }
-  .next__link:hover .next__big {
-    transform: translateX(2vw);
-  }
-  .next__link:hover .serif {
-    color: var(--apricot);
-  }
-  :global(.next__arrow) {
-    width: 0.5em !important;
-    height: 0.5em !important;
-    transition: transform 1s var(--ease);
-  }
-  .next__link:hover :global(.next__arrow) {
-    transform: translateX(0.15em);
   }
 </style>

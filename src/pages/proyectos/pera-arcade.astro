@@ -1,0 +1,379 @@
+---
+import Base from '../../layouts/Base.astro';
+import Footer from '../../components/Footer.astro';
+import Arrow from '../../components/Arrow.astro';
+import { PERA_ARCADE, GRUPO_PERA } from '../../data/site';
+import { projectSchema } from '../../data/seo';
+import '../../styles/case-study.css';
+
+const art = (name: string) => `/img/projects/pera/${name}.svg`;
+
+const GAMES = [
+  { icon: 'cuernos', color: '#b8245f', name: 'La Secta de los Cuernos', body: 'Preguntas sobre el grupo, votaciones secretas, ruleta y retos.', from: 1 },
+  { icon: 'impostor', color: '#2f6fc4', name: 'El Impostor', body: 'Todos tenéis la misma palabra menos una persona. ¿Quién disimula?', from: 3 },
+  { icon: 'lapiz', color: '#2c8a57', name: 'Dibuja y Adivina', body: 'Dibuja en el móvil, inventa respuestas falsas y encuentra la buena.', from: 3 },
+  { icon: 'bocadillo', color: '#d2571a', name: 'Duelo de Chorradas', body: 'La misma pregunta para dos. Gana la respuesta que más risa dé.', from: 3 },
+  { icon: 'cartas', color: '#57456b', name: 'Cartas sin Vergüenza', body: 'Completa la carta negra con la peor de tus cartas. Humor negro.', from: 3 },
+  { icon: 'casa', color: '#a8620f', name: 'Tu Ciudad en Venta', body: 'Elige provincia, compra sus calles y cobra alquiler a tus amigos.', from: 2 },
+  { icon: 'naipes', color: '#c42a3c', name: 'Me Queda Una', body: 'Colores y números. Quédate sin cartas y canta a tiempo.', from: 2 },
+  { icon: 'ficha', color: '#157a5b', name: 'Póker', body: 'Texas Hold’em con fichas de mentira. Farolea sin arruinarte.', from: 2 },
+  { icon: 'as', color: '#2b2b52', name: 'Blackjack', body: 'Acércate a 21 sin pasarte. Todos a la vez contra la banca.', from: 1 },
+  { icon: 'ruedacasino', color: '#0c6b4c', name: 'La Ruleta del Casino', body: 'Rojo, negro o un pleno, apostando desde el móvil. Sin dinero real.', from: 1 },
+  { icon: 'bola', color: '#8a3fb0', name: 'El Bingo de la Abuela', body: 'Noventa bolas, línea y bingo. La abuela canta y opina.', from: 2 },
+];
+
+const SCREENS = [
+  { n: 1, title: 'El menú', body: 'Quien viene a jugar escribe un código. Quien organiza elige juego.' },
+  { n: 2, title: 'El Impostor', body: 'La palabra secreta se ve en tu móvil y en ningún otro.' },
+  { n: 3, title: 'Dibuja y Adivina', body: 'El dibujo es malo a propósito. Las respuestas falsas, también.' },
+  { n: 4, title: 'Tu Ciudad en Venta', body: 'Un tablero con las calles de tu provincia.' },
+  { n: 5, title: 'Me Queda Una', body: 'Tu mano en el móvil, la mesa en la pantalla de todos.' },
+  { n: 6, title: 'El Bingo de la Abuela', body: 'Cartones que se tachan con el dedo, sin imprimir nada.' },
+];
+
+const STEPS = [
+  { title: 'Alguien abre la sala', body: 'Entra en peraarcade.com desde la tele, el ordenador o un móvil y elige un juego.' },
+  { title: 'Los demás escanean el QR', body: 'O escriben el código de la sala. No hay que instalar nada ni crear una cuenta.' },
+  { title: 'Cada móvil es un mando', body: 'La pantalla grande enseña lo que ven todos. La tuya, lo que solo puedes ver tú.' },
+  { title: 'Y a liarla', body: 'Hasta quince personas por sala. Hay juegos para hablar, para dibujar y para arruinar a los demás.' },
+];
+
+const CROWD = ['toro', 'conejo', 'rana', 'unicornio', 'diablo', 'zorro', 'panda', 'gallina', 'tigre', 'lobo', 'tortuga', 'abeja'];
+
+const BUILT = [
+  { title: 'Un solo servidor manda', body: 'Las reglas de cada juego viven en el servidor, hecho en Java con Spring Boot. A cada móvil le llega solo lo que esa persona puede ver.' },
+  { title: 'La web, en Angular', body: 'El menú, la pantalla compartida y el mando de cada juego salen de la misma aplicación.' },
+  { title: 'Apps nativas', body: 'La de iPhone y iPad en SwiftUI, la de Android en Jetpack Compose. Hablan con el mismo servidor que la web.' },
+];
+
+const ROADMAP = [
+  { phase: 'Once juegos', state: 'done', label: 'Hecho', body: 'De votar en secreto a arruinar a tus amigos comprando su calle.' },
+  { phase: 'La web', state: 'done', label: 'Online', body: 'Se juega gratis en peraarcade.com, desde cualquier navegador.' },
+  { phase: 'iPhone, iPad y Android', state: 'active', label: 'Próximamente', body: 'Las apps nativas, camino del App Store y de Google Play.' },
+  { phase: 'La Isla de la Resaca', state: 'next', label: 'Próximamente', body: 'El juego número doce: tablero, dado y minijuegos.' },
+];
+
+const schema = projectSchema('VideoGame', '/proyectos/pera-arcade', {
+  name: 'Pera Arcade',
+  description: 'Once juegos de fiesta para jugar con amigos, con cada móvil como mando.',
+  url: PERA_ARCADE,
+  gamePlatform: 'Navegador web',
+  numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 15 },
+  audience: { '@type': 'PeopleAudience', requiredMinAge: 18 },
+});
+---
+
+<Base
+  page="project"
+  title="Pera Arcade"
+  seoTitle="Pera Arcade: juegos de fiesta con el móvil"
+  image="/img/og/pera-arcade.jpg"
+  imageAlt="Pera Arcade"
+  schema={[schema]}
+  description="Pera Arcade: once juegos de fiesta para jugar con amigos, con una pantalla para todos y cada móvil como mando. Hecho por Giralabs con Grupo Pera."
+>
+  <section class="cs-hero wrap" aria-labelledby="cs-title" style="--title-size: clamp(4rem, 17.6vw, 20rem)">
+    <div class="cs-hero__top">
+      <a class="eyebrow u-link" href="/proyectos">← Proyectos</a>
+      <span class="eyebrow muted">Caso de estudio · 02</span>
+    </div>
+    <h1 id="cs-title" class="cs-hero__title" data-split data-stagger="0.05">Pera Arcade</h1>
+    <p class="cs-hero__lead lead" data-split data-delay="0.1">
+      <span class="serif">Juegos para liarla con tus amigos.</span> Cada móvil es un mando.
+    </p>
+    <dl class="cs-meta">
+      <div data-fade data-delay="0.15"><dt>Año</dt><dd>2026</dd></div>
+      <div data-fade data-delay="0.17"><dt>Con</dt><dd><a class="u-link is-active" href={GRUPO_PERA} target="_blank" rel="noopener">Grupo Pera <Arrow dir="ne" class="meta-arrow" /></a></dd></div>
+      <div data-fade data-delay="0.2"><dt>Disciplinas</dt><dd>Diseño de juego, ilustración, web, backend, apps nativas</dd></div>
+      <div data-fade data-delay="0.23"><dt>Público</dt><dd>Mayores de 18 años</dd></div>
+      <div data-fade data-delay="0.25"><dt>Estado</dt><dd><i class="live"></i> <a class="u-link is-active" href={PERA_ARCADE} target="_blank" rel="noopener">En la web</a>. iOS y Android, próximamente</dd></div>
+    </dl>
+  </section>
+
+  <section class="media wrap" aria-label="Pera Arcade en el ordenador y en el móvil">
+    <div class="media__frame" data-clip>
+      <span class="media__rays" aria-hidden="true"></span>
+      <img class="media__web" src="/img/projects/pera/web.webp" alt="Menú de Pera Arcade en el ordenador" width="1600" height="1001" />
+      <div class="media__phone"><img src="/img/projects/pera/movil.webp" alt="Pera Arcade en el móvil" width="640" height="1389" /></div>
+      <img class="media__pj media__pj--l" src={art('diablo')} alt="" width="132" height="162" />
+      <img class="media__pj media__pj--r" src={art('rana')} alt="" width="132" height="162" />
+    </div>
+    <div class="media__cta">
+      <a class="pill pill--dark" href={PERA_ARCADE} target="_blank" rel="noopener"><span class="roll"><span>Jugar en peraarcade.com</span><span>Jugar en peraarcade.com</span></span><Arrow dir="ne" /></a>
+      <span class="pill pill--ghost is-static">App Store y Google Play, próximamente</span>
+    </div>
+  </section>
+
+  <section class="section cs-intro wrap" aria-labelledby="ch-title">
+    <h2 id="ch-title" class="eyebrow muted">El reto</h2>
+    <p class="cs-intro__text" data-scrub>
+      En una quedada nadie quiere leerse unas instrucciones, descargar una app ni pasarse un móvil de mano en mano.
+      Queríamos que jugar juntos costara lo mismo que escanear un código: una pantalla para todos, un mando
+      en cada bolsillo y la primera partida en marcha antes de que se enfríe la pizza.
+    </p>
+  </section>
+
+  <section class="section games wrap" aria-labelledby="gm-title">
+    <h2 id="gm-title" class="h1" data-split>Once juegos, <span class="serif">una sala.</span></h2>
+    <ul class="games__grid" role="list">
+      {GAMES.map((g, i) => (
+        <li class="game" style={`--c:${g.color}`} data-fade data-delay={String((i % 4) * 0.06)}>
+          <img src={art(`i-${g.icon}`)} alt="" width="64" height="64" loading="lazy" />
+          <h3>{g.name}</h3>
+          <p>{g.body}</p>
+          <span>{g.from === 1 ? 'De 1 a 15 personas' : `De ${g.from} a 15 personas`}</span>
+        </li>
+      ))}
+      <li class="game game--soon" data-fade>
+        <img src={art('i-isla')} alt="" width="64" height="64" loading="lazy" />
+        <h3>La Isla de la Resaca</h3>
+        <p>Tablero, dado y minijuegos para conseguir más ídolos que nadie.</p>
+        <span>Próximamente</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="screens" aria-labelledby="sc-title" data-screens style="--case: #ffc93c">
+    <div class="screens__pin">
+      <div class="screens__head wrap">
+        <h2 id="sc-title" class="eyebrow">Pantallas</h2>
+        <span class="eyebrow screens__count"><span data-screen-i>01</span> / {String(SCREENS.length).padStart(2, '0')}</span>
+      </div>
+      <div class="screens__track" data-screens-track>
+        <div class="screens__intro">
+          <p class="h2">Se entiende<br /><span class="serif">a la primera.</span></p>
+          <p class="body-l">Cada juego tiene su color, sus personajes y una sola cosa que hacer en cada momento.</p>
+        </div>
+        {SCREENS.map((s, i) => (
+          <figure class="screen">
+            <div class="screen__phone poster">
+              <img src={`/img/projects/pera/poster-${s.n}.webp`} alt={`Pera Arcade: ${s.title}`} width="620" height="1348" loading="lazy" />
+            </div>
+            <figcaption>
+              <span class="screen__n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="screen__t">{s.title}</span>
+              <span class="screen__b">{s.body}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="screens__bar"><i data-screens-bar></i></div>
+    </div>
+  </section>
+
+  <section class="section cs-steps wrap" aria-labelledby="st-title">
+    <div class="cs-steps__head">
+      <h2 id="st-title" class="eyebrow muted">Cómo funciona</h2>
+      <p class="h2" data-split>Del sofá a la partida <span class="serif">en un minuto.</span></p>
+    </div>
+    <ol class="cs-steps__list">
+      {STEPS.map((s, i) => (
+        <li class="step" data-fade data-delay={String(i * 0.1)}>
+          <span class="step__n">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="h3">{s.title}</h3>
+          <p>{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="cast" aria-labelledby="ca-title">
+    <div class="wrap cast__text">
+      <p class="eyebrow">Personajes</p>
+      <h2 id="ca-title" class="display" data-split>Elige tu <span class="serif">capucha.</span></h2>
+      <p class="body-l" data-fade>Cada persona juega con su animal. Están dibujados en vectores, igual que los iconos y las cartas, y por eso se ven nítidos en un móvil y en una tele.</p>
+    </div>
+    <div class="cast__row" data-cast>
+      {CROWD.map((c) => <img src={art(c)} alt="" width="132" height="162" loading="lazy" />)}
+    </div>
+  </section>
+
+  <section class="section cs-steps wrap" aria-labelledby="bl-title">
+    <div class="cs-steps__head">
+      <h2 id="bl-title" class="eyebrow muted">Por dentro</h2>
+      <p class="h2" data-split>Todos ven lo mismo, <span class="serif">a la vez.</span></p>
+    </div>
+    <ul class="cs-steps__list built" role="list">
+      {BUILT.map((b, i) => (
+        <li class="step" data-fade data-delay={String(i * 0.1)}>
+          <h3 class="h3">{b.title}</h3>
+          <p>{b.body}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section cs-road wrap" aria-labelledby="rd-title">
+    <h2 id="rd-title" class="h1" data-split>Hoja <span class="serif">de ruta</span></h2>
+    <ol class="road">
+      {ROADMAP.map((r, i) => (
+        <li class:list={['road__item', `is-${r.state}`]}>
+          <hr class="rule" data-line />
+          <div class="road__row">
+            <span class="road__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="road__t">{r.phase}</h3>
+            <p class="road__b">{r.body}</p>
+            <span class="road__s"><i></i>{r.label}</span>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="next" aria-label="Siguiente proyecto">
+    <a class="next__link" href="/proyectos/fitmingo" data-cursor="Ver caso" style="--next-size: clamp(4rem, 17vw, 18rem)">
+      <span class="eyebrow">Siguiente proyecto</span>
+      <span class="next__big">Fitmingo <Arrow dir="e" class="next__arrow" /></span>
+    </a>
+  </section>
+
+  <Footer cta={false} />
+</Base>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { onEnter, reducedMotion } from '../../scripts/state';
+  import { pinScreens } from '../../scripts/screens';
+  gsap.registerPlugin(ScrollTrigger);
+
+  onEnter(() => {
+    pinScreens();
+    if (reducedMotion) return;
+    // The crowd pops up one by one, like people joining the room
+    gsap.from('[data-cast] img', {
+      yPercent: 110,
+      rotate: (i: number) => (i % 2 ? 14 : -14),
+      duration: 0.9,
+      ease: 'back.out(1.6)',
+      stagger: 0.07,
+      scrollTrigger: { trigger: '[data-cast]', start: 'top 85%', once: true },
+    });
+    gsap.to('.media__rays', {
+      rotate: 40,
+      ease: 'none',
+      scrollTrigger: { trigger: '.media__frame', start: 'top bottom', end: 'bottom top', scrub: true },
+    });
+  });
+</script>
+
+<style>
+  :global(.meta-arrow) { width: 0.7em; height: 0.7em; }
+
+  /* ---------------- Media ---------------- */
+  .media { padding-top: clamp(2.5rem, 5vw, 4rem); }
+  .media__frame {
+    position: relative;
+    aspect-ratio: 16 / 9.4;
+    max-height: 90vh;
+    width: 100%;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #7a1546;
+  }
+  .media__rays {
+    position: absolute;
+    left: 50%;
+    top: 55%;
+    width: 150%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: repeating-conic-gradient(transparent 0 7.5deg, #932a5d 7.5deg 15deg);
+  }
+  .media__web {
+    position: absolute;
+    left: 9%;
+    top: 11%;
+    width: 66%;
+    height: auto;
+    border: 6px solid #2a0a1c;
+    border-radius: 16px;
+    box-shadow: 0 40px 70px -30px rgba(20, 0, 10, 0.8);
+    transform: rotate(-2deg);
+  }
+  .media__phone {
+    position: absolute;
+    right: 10%;
+    top: 14%;
+    width: 21%;
+    padding: 6px;
+    border-radius: 13% / 6.4%;
+    background: #2a0a1c;
+    box-shadow: 0 40px 70px -25px rgba(20, 0, 10, 0.9);
+    transform: rotate(4deg);
+  }
+  .media__phone img { width: 100%; height: auto; border-radius: 11.5% / 5.4%; }
+  .media__pj { position: absolute; bottom: -3%; width: 15%; height: auto; }
+  .media__pj--l { left: 3%; }
+  .media__pj--r { right: 28%; }
+  .media__cta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
+  .is-static { pointer-events: none; }
+  @media (max-width: 760px) {
+    .media__frame { aspect-ratio: 4 / 5; }
+    .media__rays { width: 260%; }
+    .media__web { left: -6%; top: 8%; width: 100%; }
+    .media__phone { right: 8%; top: 32%; width: 42%; }
+    .media__pj { width: 30%; }
+    .media__pj--r { right: auto; left: 28%; }
+  }
+
+  /* ---------------- Games ---------------- */
+  .games { padding-top: 0; }
+  .games__grid {
+    list-style: none;
+    margin: clamp(2rem, 4vw, 3.5rem) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.6rem, 1vw, 1rem);
+  }
+  .game {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 17rem;
+    padding: 1.4rem;
+    border-radius: 20px;
+    background: var(--c);
+    color: #fff;
+  }
+  .game img { width: 4.4rem; height: auto; margin-bottom: auto; transition: transform 0.7s var(--ease); }
+  .game:hover img { transform: rotate(-10deg) scale(1.18); }
+  .game h3 { margin: 1rem 0 0; font-size: 1.3rem; font-weight: 550; line-height: 1.1; letter-spacing: -0.03em; }
+  .game p { margin: 0; font-size: 0.93rem; line-height: 1.4; }
+  .game span { font-size: 0.8rem; font-weight: 550; }
+  .game--soon { background: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+  @media (max-width: 1080px) { .games__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .games__grid { grid-template-columns: 1fr 1fr; }
+    .game { min-height: 15rem; padding: 1.1rem; }
+    .game img { width: 3.4rem; }
+    .game h3 { font-size: 1.1rem; }
+    .game p { font-size: 0.86rem; }
+  }
+
+  /* The store posters already draw their own phone */
+  .poster { padding: 0; background: none; box-shadow: 0 40px 60px -30px rgba(0, 0, 0, 0.8); border-radius: 22px; }
+  .poster img { border-radius: 22px; height: auto; }
+
+  /* ---------------- Cast ---------------- */
+  .cast { overflow: hidden; border-radius: 28px; background: #ffc93c; color: #2a0a1c; }
+  .cast__text { display: grid; gap: 1rem; padding-top: clamp(4rem, 8vw, 7rem); }
+  .cast__text h2, .cast__text p { margin: 0; }
+  .cast__text .body-l { max-width: 36rem; }
+  .cast__row {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-inline: 2vw;
+  }
+  .cast__row img { flex: 0 0 auto; width: 9.6vw; height: auto; margin: 0 -0.8vw -1vw; }
+  .cast__row img:nth-child(even) { position: relative; z-index: 1; }
+  @media (max-width: 760px) {
+    .cast__row { flex-wrap: wrap; }
+    .cast__row img { width: 27vw; margin: 0 -2.5vw -5vw; }
+  }
+
+  .built { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 860px) { .built { grid-template-columns: 1fr; } }
+</style>

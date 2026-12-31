@@ -15,7 +15,8 @@ const FILTERS = [
 <Base
   page="projects"
   title="Proyectos"
-  description="Proyectos de Giralabs, como Bipsy, la app de citas para peluquerías, barberías y estética, y Pera Arcade, los juegos de fiesta en los que cada móvil es un mando."
+  seoTitle="Proyectos: apps, webs y juegos que hemos hecho"
+  description="Apps, webs y juegos de Giralabs: Bipsy, para pedir cita en peluquerías; Pera Arcade, juegos de fiesta; Fitmingo y el portfolio 3D de Daniel Rayo."
 >
   <section class="pj" aria-labelledby="pj-title">
     <header class="pj__head">
@@ -50,7 +51,7 @@ const FILTERS = [
         </a>
 
         <!-- Pera Arcade -->
-        <a class="card card--pera" href="https://peraarcade.com" target="_blank" rel="noopener" data-card data-tags="all app web" data-cursor="Jugar" draggable="false">
+        <a class="card card--pera" href="/proyectos/pera-arcade" data-card data-tags="all app web" data-cursor="Ver caso" draggable="false">
           <div class="card__in">
           <div class="card__media"><ProjectCover project="pera" /></div>
           <div class="card__info">
@@ -62,8 +63,8 @@ const FILTERS = [
           </div>
         </a>
 
-        <!-- Fitmingo: nothing public to link to yet -->
-        <div class="card card--fit" data-card data-tags="all app" data-cursor="Muy pronto">
+        <!-- Fitmingo -->
+        <a class="card card--fit" href="/proyectos/fitmingo" data-card data-tags="all app" data-cursor="Ver caso" draggable="false">
           <div class="card__in">
           <div class="card__media"><ProjectCover project="fitmingo" /></div>
           <div class="card__info">
@@ -73,10 +74,10 @@ const FILTERS = [
             <span class="card__year">En desarrollo</span>
           </div>
           </div>
-        </div>
+        </a>
 
         <!-- Dani Rayo 3D -->
-        <a class="card card--dr" href="https://www.danirayo3d.es/" target="_blank" rel="noopener" data-card data-tags="all web 3d" data-cursor="Visitar web" draggable="false">
+        <a class="card card--dr" href="/proyectos/daniel-rayo" data-card data-tags="all web 3d" data-cursor="Ver caso" draggable="false">
           <div class="card__in">
           <div class="card__media">
             <video class="card__video" autoplay muted loop playsinline preload="metadata" poster="/img/projects/danirayo-cover.jpg" aria-label="Portada animada de danirayo3d.es: planetas en órbita alrededor del nombre Daniel Rayo">
@@ -141,22 +142,22 @@ const FILTERS = [
         <span role="cell"><i class="dot dot--on"></i> App Store y Google Play</span>
         <span role="cell">2026</span>
       </a>
-      <a class="index__row" href="https://peraarcade.com" target="_blank" rel="noopener" role="row" data-cursor="Jugar">
+      <a class="index__row" href="/proyectos/pera-arcade" role="row" data-cursor="Ver caso">
         <span role="cell" class="index__name">Pera Arcade <span class="muted">· con Grupo Pera</span></span>
         <span role="cell">Juegos en tiempo real, Angular, backend, apps nativas</span>
         <span role="cell"><i class="dot dot--on"></i> Web online<br /><i class="dot dot--soon"></i> iOS y Android, próximamente</span>
         <span role="cell">2026</span>
       </a>
-      <div class="index__row" role="row">
+      <a class="index__row" href="/proyectos/fitmingo" role="row" data-cursor="Ver caso">
         <span role="cell" class="index__name">Fitmingo</span>
         <span role="cell">Producto, ilustración, app de fitness</span>
         <span role="cell"><i class="dot dot--soon"></i> En desarrollo</span>
         <span role="cell">2026</span>
-      </div>
-      <a class="index__row" href="https://www.danirayo3d.es/" target="_blank" rel="noopener" role="row" data-cursor="Visitar web">
+      </a>
+      <a class="index__row" href="/proyectos/daniel-rayo" role="row" data-cursor="Ver caso">
         <span role="cell" class="index__name">Daniel Rayo <span class="muted">· Portfolio 3D</span></span>
         <span role="cell">Diseño web, 3D interactivo, desarrollo</span>
-        <span role="cell"><i class="dot dot--on"></i> Online</span>
+        <span role="cell"><i class="dot dot--on"></i> Terminado</span>
         <span role="cell">2026</span>
       </a>
       <a class="index__row index__row--ghost" href="/contacto" role="row" data-cursor="Hablemos">
