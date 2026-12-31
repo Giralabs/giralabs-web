@@ -63,10 +63,6 @@ body {
   overflow-x: hidden;
 }
 
-body.is-locked {
-  overflow: hidden;
-}
-
 img,
 video,
 canvas {
@@ -209,12 +205,12 @@ sup.count {
   text-indent: 0;
   padding-bottom: 0.2em;
   margin-bottom: -0.2em;
-  padding-right: 0.04em;
-  margin-right: -0.04em;
+  /* tight tracking pulls the last letter past its box: leave it room */
+  padding-right: 0.12em;
+  margin-right: -0.12em;
 }
 .split-line > span {
   display: inline-block;
-  will-change: transform;
 }
 
 /* ==========================================================================
@@ -308,6 +304,11 @@ sup.count {
 .pill:hover .arrow {
   transform: rotate(-45deg);
 }
+.store-icon {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+}
 .pill .roll {
   display: inline-grid;
   overflow: hidden;
@@ -378,22 +379,18 @@ sup.count {
    ========================================================================== */
 .grain {
   position: fixed;
-  inset: -50%;
-  width: 200%;
-  height: 200%;
+  inset: 0;
   z-index: 900;
   pointer-events: none;
   opacity: 0.09;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 0.9s steps(6) infinite;
+  /* still on purpose: moving it means repainting the whole screen */
+  transform: translateZ(0);
 }
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-4%, 3%); }
-  40% { transform: translate(3%, -5%); }
-  60% { transform: translate(-6%, -2%); }
-  80% { transform: translate(5%, 4%); }
-  100% { transform: translate(0, 0); }
+
+.is-resting,
+.is-resting * {
+  animation-play-state: paused !important;
 }
 
 /* ==========================================================================
@@ -402,7 +399,7 @@ sup.count {
 [data-fade] {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 1.1s var(--ease), transform 1.1s var(--ease);
+  transition: opacity 0.8s var(--ease), transform 0.9s var(--ease);
 }
 [data-fade].is-in {
   opacity: 1;
@@ -411,7 +408,7 @@ sup.count {
 
 [data-clip] {
   clip-path: inset(18% 8% 18% 8% round 28px);
-  transition: clip-path 1.6s var(--ease);
+  transition: clip-path 1.2s var(--ease);
 }
 [data-clip].is-in {
   clip-path: inset(0 0 0 0 round 22px);
@@ -430,4 +427,10 @@ sup.count {
     transform: none;
     clip-path: none;
   }
+}
+
+/* Idle sway of the loose capsules (contact, 404) */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-8px) rotate(6deg); }
 }

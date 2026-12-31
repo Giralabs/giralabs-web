@@ -1,0 +1,330 @@
+---
+import Base from '../../layouts/Base.astro';
+import Footer from '../../components/Footer.astro';
+import Arrow from '../../components/Arrow.astro';
+import { projectSchema } from '../../data/seo';
+import '../../styles/case-study.css';
+
+const STATS = [
+  { name: 'Fuerza', color: '#ff9dc0', level: 4, body: 'Tu mejor serie de cada movimiento en los últimos 90 días, comparada con tu peso.' },
+  { name: 'Cardio', color: '#8eeec3', level: 2, body: 'Los minutos de las últimas cuatro semanas y tu sesión más larga.' },
+  { name: 'Disciplina', color: '#b59cff', level: 5, body: 'Los días distintos que has entrenado en 28 días. Ir también cuenta.' },
+];
+
+const SCREENS = [
+  { img: 'home', title: 'Estado', body: 'Tus tres niveles, del uno al cinco.' },
+  { img: 'phone', title: 'Mensajes', body: 'Los entrenadores te escriben. Y les puedes contestar.' },
+  { img: 'quest', title: 'Misiones', body: 'Un objetivo con tus propios números y un premio al acabar.' },
+  { img: 'train', title: 'Entreno', body: 'Marcas series, descansas con el temporizador y sigues.' },
+  { img: 'me', title: 'Tu perfil', body: 'Duración, volumen y repeticiones, semana a semana.' },
+  { img: 'video', title: 'Vídeo', body: 'Tus datos en un vídeo vertical, listo para compartir.' },
+];
+
+const TRAINERS = [
+  { who: 'charly', color: '#9bdc86', name: 'Charly Hierro', about: 'Fuerza', line: 'En mi calle, al que tira la barra se le recuerda.' },
+  { who: 'travis', color: '#ff8f6b', name: 'Travis Zancada', about: 'Pierna', line: 'Estoy tranquilo. ¡MUY TRANQUILO!' },
+  { who: 'goran', color: '#8fd8f0', name: 'El Primo Goran', about: 'Cardio', line: 'Primo, tengo un plan. Cógeme el teléfono.' },
+  { who: 'tony', color: '#5cc4b8', name: 'Tony Palmera', about: 'Constancia', line: 'Tengo un trato para ti. Pásate a firmar.' },
+  { who: 'tray', color: '#ffc93d', name: 'Don Bandeja', about: 'Comida', line: 'Aquí se come, y se come bien.' },
+  { who: 'luz', color: '#c3aeff', name: 'Luz Marea', about: 'Todoterreno', line: 'Tengo el plan. Falta que digas que sí.' },
+  { who: 'tito', color: '#ffb46b', name: 'Tito Mancuerna', about: 'Opinar de todo', line: '¿Quién eres y qué has hecho con mi cliente el flojo?' },
+];
+
+const BUILT = [
+  { title: 'Dibujado con código', body: 'No hay archivos de imagen para los personajes: 558 piezas y colores que se combinan al momento, del mullet al cono de tráfico.' },
+  { title: 'Dos apps, unas reglas', body: 'La versión de iPhone, en SwiftUI, y la web comparten las mismas reglas, los mismos chistes y los mismos dibujos.' },
+  { title: 'Tus datos, contigo', body: 'Sin base de datos y sin analítica. Los entrenos se guardan solo en tu dispositivo y se borran al desconectar.' },
+];
+
+const ROADMAP = [
+  { phase: 'Idea y reglas del juego', state: 'done', label: 'Hecho', body: 'Qué mide cada nivel y cuánto cuesta subirlo.' },
+  { phase: 'Personajes y voces', state: 'done', label: 'Hecho', body: 'Siete entrenadores, cada uno insoportable a su manera, en español y en inglés.' },
+  { phase: 'App y web', state: 'active', label: 'En desarrollo', body: 'Probando las misiones, los premios y los mensajes con entrenos de verdad.' },
+  { phase: 'Lanzamiento', state: 'next', label: 'Por anunciar', body: 'Lo contaremos aquí cuando haya fecha.' },
+];
+
+const schema = projectSchema('CreativeWork', '/proyectos/fitmingo', {
+  name: 'Fitmingo',
+  description: 'App en desarrollo que convierte los entrenos de gimnasio en un videojuego.',
+  creativeWorkStatus: 'En desarrollo',
+});
+---
+
+<Base
+  page="project"
+  title="Fitmingo"
+  seoTitle="Fitmingo: tu gimnasio es un videojuego"
+  image="/img/og/fitmingo.jpg"
+  imageAlt="Fitmingo"
+  schema={[schema]}
+  description="Fitmingo convierte tu gimnasio en un videojuego: cada serie sube de nivel a tu personaje y siete entrenadores opinan. App de Giralabs, en desarrollo."
+>
+  <section class="cs-hero wrap" aria-labelledby="cs-title" style="--title-size: clamp(5rem, 24vw, 27rem)">
+    <div class="cs-hero__top">
+      <a class="eyebrow u-link" href="/proyectos">← Proyectos</a>
+      <span class="eyebrow muted">Caso de estudio · 03</span>
+    </div>
+    <h1 id="cs-title" class="cs-hero__title" style="letter-spacing: -0.055em" data-split data-stagger="0.06">Fitmingo</h1>
+    <p class="cs-hero__lead lead" data-split data-delay="0.1">
+      <span class="serif">Tu gimnasio es un videojuego.</span> Y los entrenadores opinan.
+    </p>
+    <dl class="cs-meta">
+      <div data-fade data-delay="0.15"><dt>Año</dt><dd>2026</dd></div>
+      <div data-fade data-delay="0.17"><dt>Tipo</dt><dd>Producto propio</dd></div>
+      <div data-fade data-delay="0.2"><dt>Disciplinas</dt><dd>Producto, ilustración, guion, SwiftUI, web</dd></div>
+      <div data-fade data-delay="0.23"><dt>Idiomas</dt><dd>Español e inglés</dd></div>
+      <div data-fade data-delay="0.25"><dt>Estado</dt><dd><i class="live live--soon"></i> En desarrollo</dd></div>
+    </dl>
+  </section>
+
+  <section class="media wrap" aria-label="Fitmingo, misiones y mensajes">
+    <div class="media__frame" data-clip>
+      <span class="media__rays" aria-hidden="true"></span>
+      <div class="media__phone media__phone--l"><img src="/img/projects/fitmingo/phone.webp" alt="Mensajes de Travis Zancada en Fitmingo" width="640" height="1389" /></div>
+      <div class="media__phone media__phone--r"><img src="/img/projects/fitmingo/quest.webp" alt="Una misión de Fitmingo" width="640" height="1389" /></div>
+      <img class="media__pj" src="/img/projects/fitmingo/travis.svg" alt="Travis Zancada, entrenador de pierna" width="114" height="114" />
+    </div>
+  </section>
+
+  <section class="section cs-intro wrap" aria-labelledby="ch-title">
+    <h2 id="ch-title" class="eyebrow muted">El reto</h2>
+    <p class="cs-intro__text" data-scrub>
+      Apuntar los entrenos es útil, pero se parece mucho a rellenar una hoja de cálculo.
+      Queríamos que cada serie sirviera para algo más: que subiera de nivel a tu personaje, que ganara un premio absurdo
+      y que alguien te lo echara en cara si otra vez te has saltado la pierna.
+    </p>
+  </section>
+
+  <section class="section stats wrap" aria-labelledby="lv-title">
+    <h2 id="lv-title" class="h1" data-split>Tres niveles, <span class="serif">sin trampas.</span></h2>
+    <div class="stats__grid">
+      {STATS.map((s, i) => (
+        <article class="stat" style={`--c:${s.color}`} data-fade data-delay={String(i * 0.08)}>
+          <div class="stat__top"><h3>{s.name}</h3><span>Nivel {s.level}/5</span></div>
+          <div class="stat__bar" aria-hidden="true">{[1, 2, 3, 4, 5].map((n) => <i class:list={{ on: n <= s.level }}></i>)}</div>
+          <p>{s.body}</p>
+        </article>
+      ))}
+    </div>
+    <p class="body-l stats__note" data-fade>Solo cuentan los entrenos que has hecho de verdad: Fitmingo los lee de Hevy, la app donde ya los apuntas. Nada se puede marcar a mano.</p>
+  </section>
+
+  <section class="screens" aria-labelledby="sc-title" data-screens style="--case: #ff9dc0">
+    <div class="screens__pin">
+      <div class="screens__head wrap">
+        <h2 id="sc-title" class="eyebrow">Pantallas</h2>
+        <span class="eyebrow screens__count"><span data-screen-i>01</span> / {String(SCREENS.length).padStart(2, '0')}</span>
+      </div>
+      <div class="screens__track" data-screens-track>
+        <div class="screens__intro">
+          <p class="h2">Entrenas,<br /><span class="serif">y pasa algo.</span></p>
+          <p class="body-l">Capturas de la versión en desarrollo, con los datos de ejemplo de Paco Flamenco.</p>
+        </div>
+        {SCREENS.map((s, i) => (
+          <figure class="screen">
+            <div class="screen__phone">
+              <img src={`/img/projects/fitmingo/${s.img}.webp`} alt={`Fitmingo: ${s.title}`} width="640" height="1389" loading="lazy" />
+            </div>
+            <figcaption>
+              <span class="screen__n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="screen__t">{s.title}</span>
+              <span class="screen__b">{s.body}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="screens__bar"><i data-screens-bar></i></div>
+    </div>
+  </section>
+
+  <section class="section team wrap" aria-labelledby="tm-title">
+    <h2 id="tm-title" class="h1" data-split>Siete entrenadores, <span class="serif">cero filtros.</span></h2>
+    <ul class="team__grid" role="list">
+      {TRAINERS.map((t, i) => (
+        <li class="coach" style={`--c:${t.color}`} data-fade data-delay={String((i % 4) * 0.06)}>
+          <img src={`/img/projects/fitmingo/${t.who}.svg`} alt="" width="114" height="114" loading="lazy" />
+          <div class="coach__body">
+            <h3>{t.name}</h3>
+            <span>{t.about}</span>
+            <p>«{t.line}»</p>
+          </div>
+        </li>
+      ))}
+      <li class="coach coach--prize" data-fade>
+        <div class="coach__body">
+          <h3>Y un cono de tráfico</h3>
+          <p>Cada campaña tiene seis misiones. Se ganan ropa, cadenas y fondos para tu personaje. No se compran.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section cs-steps wrap" aria-labelledby="bl-title">
+    <div class="cs-steps__head">
+      <h2 id="bl-title" class="eyebrow muted">Por dentro</h2>
+      <p class="h2" data-split>Ni una imagen <span class="serif">de los personajes.</span></p>
+    </div>
+    <ul class="cs-steps__list built" role="list">
+      {BUILT.map((b, i) => (
+        <li class="step" data-fade data-delay={String(i * 0.1)}>
+          <h3 class="h3">{b.title}</h3>
+          <p>{b.body}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section cs-road wrap" aria-labelledby="rd-title">
+    <h2 id="rd-title" class="h1" data-split>Hoja <span class="serif">de ruta</span></h2>
+    <ol class="road">
+      {ROADMAP.map((r, i) => (
+        <li class:list={['road__item', `is-${r.state}`]}>
+          <hr class="rule" data-line />
+          <div class="road__row">
+            <span class="road__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="road__t">{r.phase}</h3>
+            <p class="road__b">{r.body}</p>
+            <span class="road__s"><i></i>{r.label}</span>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="legal">Proyecto independiente hecho con la API pública de Hevy, sin relación con Hevy ni con ningún estudio de videojuegos. Todos los personajes son inventados.</p>
+  </section>
+
+  <section class="next" aria-label="Siguiente proyecto">
+    <a class="next__link" href="/proyectos/daniel-rayo" data-cursor="Ver caso" style="--next-size: clamp(3.4rem, 14vw, 15rem)">
+      <span class="eyebrow">Siguiente proyecto</span>
+      <span class="next__big">Daniel <span class="serif">Rayo</span> <Arrow dir="e" class="next__arrow" /></span>
+    </a>
+  </section>
+
+  <Footer cta={false} />
+</Base>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { onEnter, reducedMotion } from '../../scripts/state';
+  import { pinScreens } from '../../scripts/screens';
+  gsap.registerPlugin(ScrollTrigger);
+
+  onEnter(() => {
+    pinScreens();
+    if (reducedMotion) return;
+    gsap.to('.media__rays', {
+      rotate: 40,
+      ease: 'none',
+      scrollTrigger: { trigger: '.media__frame', start: 'top bottom', end: 'bottom top', scrub: true },
+    });
+    // Levels fill up step by step
+    gsap.from('.stat__bar .on', {
+      scaleX: 0,
+      transformOrigin: 'left',
+      duration: 0.5,
+      ease: 'expo.out',
+      stagger: 0.07,
+      scrollTrigger: { trigger: '.stats__grid', start: 'top 75%', once: true },
+    });
+  });
+</script>
+
+<style>
+  .live--soon { background: #ff2e93; box-shadow: 0 0 0 3px rgba(255, 46, 147, 0.2); }
+
+  /* ---------------- Media ---------------- */
+  .media { padding-top: clamp(2.5rem, 5vw, 4rem); }
+  .media__frame {
+    position: relative;
+    aspect-ratio: 16 / 9.4;
+    max-height: 90vh;
+    width: 100%;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #ff2e93;
+  }
+  .media__rays {
+    position: absolute;
+    left: 50%;
+    top: 60%;
+    width: 150%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: repeating-conic-gradient(transparent 0 7.5deg, #ff52a7 7.5deg 15deg);
+  }
+  .media__phone {
+    position: absolute;
+    top: 11%;
+    width: 23%;
+    padding: 6px;
+    border-radius: 13% / 6.4%;
+    background: #15101c;
+    box-shadow: 0 40px 70px -25px rgba(60, 0, 30, 0.8);
+  }
+  .media__phone img { width: 100%; height: auto; border-radius: 11.5% / 5.4%; }
+  .media__phone--l { left: 10%; transform: rotate(-5deg); }
+  .media__phone--r { right: 10%; transform: rotate(5deg); }
+  .media__pj { position: absolute; left: 50%; bottom: -1%; width: 42%; height: auto; transform: translateX(-50%); }
+  @media (max-width: 760px) {
+    .media__frame { aspect-ratio: 4 / 5; }
+    .media__rays { width: 260%; }
+    .media__phone { top: 7%; width: 42%; }
+    .media__phone--l { left: 5%; }
+    .media__phone--r { right: 5%; }
+    .media__pj { width: 68%; }
+  }
+
+  /* ---------------- Levels ---------------- */
+  .stats { padding-top: 0; }
+  .stats__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.6rem, 1vw, 1rem);
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+  .stat { display: grid; gap: 1.2rem; align-content: start; padding: 1.6rem; border-radius: 20px; background: #0e0b14; color: #fff; }
+  .stat__top { display: flex; justify-content: space-between; align-items: baseline; }
+  .stat h3 { margin: 0; color: var(--c); font-size: clamp(1.5rem, 2.2vw, 2.1rem); font-weight: 500; letter-spacing: -0.03em; }
+  .stat__bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+  .stat__bar i { height: 12px; border-radius: 4px; background: rgba(255, 255, 255, 0.14); }
+  .stat__bar .on { background: var(--c); }
+  .stat p { margin: 0; color: rgba(255, 255, 255, 0.75); }
+  .stats__note { max-width: 40rem; margin: 1.8rem 0 0; }
+  @media (max-width: 860px) { .stats__grid { grid-template-columns: 1fr; } }
+
+  /* ---------------- Trainers ---------------- */
+  .team__grid {
+    list-style: none;
+    margin: clamp(2rem, 4vw, 3.5rem) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.6rem, 1vw, 1rem);
+  }
+  .coach { display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; background: #0e0b14; color: #fff; }
+  .coach img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    padding: 8% 8% 0;
+    background: repeating-conic-gradient(from 4deg at 50% 70%, transparent 0 7.5deg, rgba(255, 255, 255, 0.22) 7.5deg 15deg), var(--c);
+    object-fit: contain;
+    object-position: 50% 100%;
+  }
+  .coach__body { display: grid; gap: 0.3rem; padding: 1.2rem; }
+  .coach h3 { margin: 0; font-size: 1.25rem; font-weight: 550; letter-spacing: -0.03em; }
+  .coach span { font-size: 0.85rem; color: rgba(255, 255, 255, 0.65); }
+  .coach p { margin: 0.5rem 0 0; font-size: 0.95rem; line-height: 1.4; }
+  .coach--prize { justify-content: flex-end; background: #ff2e93; color: #15101c; }
+  .coach--prize h3 { font-size: clamp(1.5rem, 2.3vw, 2.2rem); line-height: 1; }
+  @media (max-width: 1080px) { .team__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) {
+    .coach__body { padding: 0.9rem; }
+    .coach h3 { font-size: 1.05rem; }
+    .coach p { font-size: 0.86rem; }
+  }
+
+  .built { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 860px) { .built { grid-template-columns: 1fr; } }
+  .legal { margin: 2rem 0 0; max-width: 46rem; font-size: 0.85rem; color: var(--ink-2); }
+</style>

@@ -3,16 +3,22 @@ import Arrow from './Arrow.astro';
 import { SITE, NAV } from '../data/site';
 interface Props { cta?: boolean }
 const { cta = true } = Astro.props;
+const letters = (s: string) => [...s].map((c) => (c === ' ' ? '\u00a0' : c));
 ---
 
 <footer class="footer">
   {cta && (
     <section class="footer__cta" aria-label="Contacto">
-      <div class="marquee" aria-hidden="true">
+      <div class="marquee" data-cta-marquee aria-hidden="true">
         <div class="marquee__track">
           {[0, 1].map(() => (
             <span class="marquee__item">
-              ¿Hablamos? <img src="/img/brand/capsule.webp" alt="" width="90" height="94" loading="lazy" /> <span class="serif">Cuéntanos tu idea</span> <img src="/img/brand/capsule.webp" alt="" width="90" height="94" loading="lazy" />
+              <span class="marquee__phrase">
+                {letters('¿Hab').map((c) => <span class="ch">{c}</span>)}
+                <span class="ch pill-l"><i></i><i></i></span>
+                {letters('amos?').map((c) => <span class="ch">{c}</span>)}
+              </span>
+              <span class="marquee__phrase serif">{letters('Cuéntanos tu idea').map((c) => <span class="ch">{c}</span>)}</span>
             </span>
           ))}
         </div>
@@ -32,6 +38,7 @@ const { cta = true } = Astro.props;
       <div class="footer__col">
         <p class="eyebrow muted">Navegación</p>
         {NAV.map((n) => <a class="u-link" href={n.href}>{n.label}</a>)}
+        <a class="u-link" href="/empleo">Trabaja con nosotros</a>
       </div>
       <div class="footer__col">
         <p class="eyebrow muted">Contacto</p>
@@ -51,9 +58,7 @@ const { cta = true } = Astro.props;
       </div>
     </div>
 
-    <div class="footer__brand" aria-hidden="true">
-      <span>gira</span><span class="serif">labs</span><sup>®</sup>
-    </div>
+    <div class="footer__brand" aria-hidden="true"></div>
 
     <div class="footer__bottom">
       <span>©2026 Giralabs Estudio de Software S.L.</span>
@@ -70,6 +75,105 @@ const { cta = true } = Astro.props;
       l ? l.scrollTo(0, { duration: 2 }) : window.scrollTo({ top: 0, behavior: 'smooth' });
     }),
   );
+
+  // Closing marquee: letters pop in, ripple under the pointer and lean with the
+  // scroll; the capsule spins with it and always lands upright, as an "l" again.
+  const marquee = document.querySelector<HTMLElement>('[data-cta-marquee]');
+  if (marquee && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const track = marquee.querySelector<HTMLElement>('.marquee__track')!;
+    const items = [...track.querySelectorAll<HTMLElement>('.marquee__item')];
+    const chars = items.flatMap((item) =>
+      [...item.querySelectorAll<HTMLElement>('.ch')].map((el, i) => {
+        el.style.setProperty('--i', String(i));
+        return { el, pill: el.classList.contains('pill-l'), x: 0, lift: 0 };
+      }),
+    );
+    let em = 0;
+    const measure = () => {
+      em = parseFloat(getComputedStyle(items[0]).fontSize);
+      const left = track.getBoundingClientRect().left;
+      chars.forEach((c) => {
+        const r = c.el.getBoundingClientRect();
+        c.x = r.left + r.width / 2 - left;
+      });
+    };
+
+    marquee.classList.add('is-primed');
+    let pointer: number | null = null;
+    let angle = 0;
+    let home = 0; // upright position the spring pulls towards, in whole turns
+    let spin = 0;
+    let lean = 0;
+    let visible = false;
+    let raf = 0;
+    let last = 0;
+    let nextFlip = 0;
+    let shutAt = 0;
+    const pills = chars.filter((c) => c.pill);
+    const open = (now: number, ms: number) => {
+      shutAt = now + ms;
+      pills.forEach((p) => p.el.classList.add('is-open'));
+    };
+
+    const frame = (now: number) => {
+      const dt = Math.min(0.04, (now - last) / 1000);
+      last = now;
+      const ease = 1 - Math.exp(-dt * 11);
+      const velocity = Math.max(-60, Math.min(60, (window as any).__lenis?.velocity ?? 0));
+
+      // A full turn now and then, so it is alive even when nobody touches it
+      if (now > nextFlip) {
+        nextFlip = now + 5200;
+        home += 360;
+        open(now, 620);
+      }
+      if (shutAt && now > shutAt) {
+        shutAt = 0;
+        pills.forEach((p) => p.el.classList.remove('is-open'));
+      }
+      // The scroll pushes it round; past half a turn it settles on the next one
+      spin += velocity * 160 * dt;
+      if (velocity && Math.abs(angle - home) > 180) home = Math.round(angle / 360) * 360;
+      spin += ((home - angle) * 38 - spin * 7) * dt;
+      angle += spin * dt;
+      lean += (velocity * -0.32 - lean) * ease;
+      items.forEach((i) => (i.style.transform = Math.abs(lean) > 0.02 ? `skewX(${lean.toFixed(2)}deg)` : ''));
+
+      const left = pointer === null ? 0 : track.getBoundingClientRect().left;
+      chars.forEach((c) => {
+        const d = pointer === null ? 9 : (left + c.x - pointer) / (em * 0.62);
+        const want = Math.abs(d) < 3 ? Math.exp(-d * d) : 0;
+        c.lift += (want - c.lift) * ease;
+        if (c.lift < 0.002) c.lift = 0;
+        const y = (-0.13 * c.lift).toFixed(4);
+        c.el.style.transform = c.pill ? `translateY(${y}em) rotate(${angle.toFixed(2)}deg)` : c.lift ? `translateY(${y}em)` : '';
+        if (c.pill && want > 0.75 && pointer !== null) open(now, 260);
+      });
+      raf = visible ? requestAnimationFrame(frame) : 0;
+    };
+
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (entry.intersectionRatio > 0.35) marquee.classList.remove('is-primed');
+        if (visible && !raf) {
+          measure();
+          last = performance.now();
+          nextFlip = last + 2600;
+          raf = requestAnimationFrame(frame);
+        }
+      },
+      { threshold: [0, 0.4] },
+    ).observe(marquee);
+    addEventListener('resize', measure);
+    document.fonts?.ready.then(measure);
+    marquee.addEventListener('pointermove', (e) => (pointer = e.clientX));
+    marquee.addEventListener('pointerleave', () => (pointer = null));
+    marquee.addEventListener('click', () => {
+      home += 720;
+      open(performance.now(), 700);
+    });
+  }
 </script>
 
 <style>
@@ -83,7 +187,7 @@ const { cta = true } = Astro.props;
     margin-top: -28px;
   }
   .footer__cta {
-    padding-top: clamp(4rem, 9vw, 8rem);
+    padding-top: clamp(2.5rem, 6vw, 5.5rem);
   }
   .marquee {
     overflow: hidden;
@@ -96,11 +200,12 @@ const { cta = true } = Astro.props;
   }
   .marquee__item {
     display: inline-flex;
-    align-items: center;
-    gap: 0.3em;
-    padding-right: 0.3em;
+    align-items: baseline;
+    gap: 0.34em;
+    padding-right: 0.34em;
     font-size: clamp(4.5rem, 14vw, 15rem);
-    line-height: 1;
+    /* tall enough for the tail of the ¿, which hangs below the baseline */
+    line-height: 1.3;
     letter-spacing: -0.06em;
     font-weight: 450;
   }
@@ -108,13 +213,51 @@ const { cta = true } = Astro.props;
     letter-spacing: -0.03em;
     color: var(--apricot-2);
   }
-  .marquee__item img {
-    width: 0.62em;
-    height: auto;
-    animation: wobble 5s ease-in-out infinite;
+  .marquee__item,
+  .marquee__phrase {
+    flex: none;
   }
-  @keyframes wobble {
-    50% { transform: rotate(35deg) translateY(-0.05em); }
+  .marquee__phrase {
+    display: inline-flex;
+    align-items: baseline;
+  }
+  /* "translate" belongs to the entrance and "transform" to the pointer wave */
+  .ch {
+    display: inline-block;
+    transition: translate 1s cubic-bezier(0.2, 1.25, 0.35, 1) calc(var(--i, 0) * 28ms);
+  }
+  .is-primed .ch {
+    translate: 0 135%;
+  }
+
+  /* The brand capsule stands in for the "l" of Hablamos */
+  .pill-l {
+    position: relative;
+    z-index: 1;
+    width: 0.33em;
+    height: 0.76em;
+    margin: 0 0.05em 0 0.055em;
+  }
+  .is-primed .pill-l {
+    translate: 0 -190%;
+  }
+  .pill-l i {
+    position: absolute;
+    inset: 0;
+    background: url('/img/brand/capsule-upright.webp') center / 100% 100% no-repeat;
+    transition: translate 0.55s cubic-bezier(0.3, 1.6, 0.4, 1);
+  }
+  .pill-l i:first-child {
+    clip-path: inset(0 0 47% 0);
+  }
+  .pill-l i:last-child {
+    clip-path: inset(53% 0 0 0);
+  }
+  .pill-l.is-open i:first-child {
+    translate: 0 -13%;
+  }
+  .pill-l.is-open i:last-child {
+    translate: 0 13%;
   }
   @keyframes marquee {
     to { transform: translateX(-50%); }
@@ -155,27 +298,13 @@ const { cta = true } = Astro.props;
     margin: 0 0 0.6rem;
     color: rgba(255, 250, 246, 0.45);
   }
+  /* The official wordmark, used as a mask so it takes the footer's white */
   .footer__brand {
-    display: flex;
-    align-items: baseline;
-    justify-content: center;
-    margin: clamp(3rem, 8vw, 6rem) 0 0;
-    font-size: clamp(5rem, 24.5vw, 26rem);
-    line-height: 0.78;
-    letter-spacing: -0.075em;
-    font-weight: 500;
-    color: var(--white);
-  }
-  .footer__brand .serif {
-    font-size: 1.1em;
-    margin-left: 0.02em;
-    color: var(--apricot-2);
-  }
-  .footer__brand sup {
-    font-size: 0.12em;
-    font-weight: 400;
-    letter-spacing: 0;
-    transform: translateY(-4.6em);
+    aspect-ratio: 1695 / 312;
+    margin: clamp(3rem, 8vw, 6rem) 0 clamp(0.5rem, 2vw, 1.5rem);
+    background: var(--white);
+    -webkit-mask: url('/img/brand/wordmark_black.webp') center / contain no-repeat;
+    mask: url('/img/brand/wordmark_black.webp') center / contain no-repeat;
   }
   .footer__bottom {
     display: flex;

@@ -23,9 +23,18 @@ export const NAV = [
 export const BIPSY = {
   appStore: 'https://apps.apple.com/es/app/bipsy/id6828380156',
   appStoreBusiness: 'https://apps.apple.com/es/app/bipsy-business/id6828380398',
+  playStore: 'https://play.google.com/store/apps/details?id=com.gipsi.gipsi',
+  playStoreBusiness: 'https://play.google.com/store/apps/details?id=com.gipsi.gipsi_business',
   web: 'https://bipsy.es',
   webBusiness: 'https://business.bipsy.es',
 };
+
+export const PERA_ARCADE = 'https://peraarcade.com';
+export const GRUPO_PERA = 'https://grupopera.es';
+
+/** danirayo3d.es does not resolve since at least 2027-01-01. Put its address
+    back here and the case study shows the link to the site again. */
+export const DANIEL_RAYO = '';
 
 export const FAQ = [
   {

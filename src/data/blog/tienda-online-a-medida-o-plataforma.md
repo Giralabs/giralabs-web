@@ -1,5 +1,6 @@
 ---
 title: "Tienda online: plataforma o desarrollo a medida (y el punto medio que casi siempre gana)"
+seoTitle: "Tienda online: plataforma o desarrollo a medida"
 slug: "tienda-online-a-medida-o-plataforma"
 description: "Shopify, WooCommerce o e-commerce a medida: costes reales, comisiones, límites de cada opción y cómo decidir según tu catálogo, tu volumen y tu operativa."
 date: "2026-10-14"

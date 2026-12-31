@@ -105,7 +105,11 @@ const chars = (s: string) => Array.from(s);
     // so it never sits on the name you are reading or under the cursor.
     const anchor = () => innerWidth * 0.6;
     let x = 0, y = 0, tx = 0, ty = 0, vx = 0, active = false;
+    let raf = 0;
+    let restAt = 0;
+    const wake = () => (raf ||= requestAnimationFrame(loop));
     const loop = () => {
+      raf = 0;
       const px = x;
       const k = reducedMotion ? 1 : 0.12;
       const gx = anchor() + (tx - anchor()) * 0.12;
@@ -114,9 +118,9 @@ const chars = (s: string) => Array.from(s);
       vx += ((x - px) - vx) * 0.2;
       const rot = Math.max(-6, Math.min(6, vx * 0.8));
       preview.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) rotate(${rot}deg) scale(${active ? 1 : 0.85})`;
-      requestAnimationFrame(loop);
+      // keep going a little after leaving, so the card fades out in motion
+      if (active || performance.now() < restAt) wake();
     };
-    loop();
 
     root.addEventListener('pointermove', (e) => {
       tx = e.clientX;
@@ -130,6 +134,7 @@ const chars = (s: string) => Array.from(s);
           x = anchor() + (tx - anchor()) * 0.12;
         }
         active = true;
+        wake();
         root.classList.add('is-hover');
         preview.classList.add('is-on');
         strip.style.transform = `translateY(${-i * 100}%)`;
@@ -138,6 +143,7 @@ const chars = (s: string) => Array.from(s);
     );
     root.querySelector('.svx__list')!.addEventListener('pointerleave', () => {
       active = false;
+      restAt = performance.now() + 700;
       root.classList.remove('is-hover');
       preview.classList.remove('is-on');
       items.forEach((o) => o.classList.remove('is-current'));

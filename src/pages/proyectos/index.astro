@@ -2,11 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import Footer from '../../components/Footer.astro';
 import Arrow from '../../components/Arrow.astro';
+import ProjectCover from '../../components/ProjectCover.astro';
 
 const FILTERS = [
-  { id: 'all', label: 'Todos', count: 2 },
-  { id: 'app', label: 'Apps', count: 1 },
-  { id: 'web', label: 'Web', count: 2 },
+  { id: 'all', label: 'Todos', count: 4 },
+  { id: 'app', label: 'Apps', count: 3 },
+  { id: 'web', label: 'Web', count: 3 },
   { id: '3d', label: '3D', count: 1 },
 ];
 ---
@@ -14,7 +15,8 @@ const FILTERS = [
 <Base
   page="projects"
   title="Proyectos"
-  description="Proyectos de Giralabs, como Bipsy: la app de citas para peluquerías, barberías y estética, con Bipsy Business para los negocios. Ya en el App Store."
+  seoTitle="Proyectos: apps, webs y juegos que hemos hecho"
+  description="Apps, webs y juegos de Giralabs: Bipsy, para pedir cita en peluquerías; Pera Arcade, juegos de fiesta; Fitmingo y el portfolio 3D de Daniel Rayo."
 >
   <section class="pj" aria-labelledby="pj-title">
     <header class="pj__head">
@@ -32,6 +34,7 @@ const FILTERS = [
       <div class="gal__track" data-track>
         <!-- Bipsy -->
         <a class="card card--bipsy" href="/proyectos/bipsy" data-card data-tags="all app web" data-cursor="Ver caso" draggable="false">
+          <div class="card__in">
           <div class="card__media">
             <div class="card__bg"></div>
             <img src="/img/bipsy/bip-hello.webp" alt="" class="card__bip" width="518" height="900" draggable="false" />
@@ -41,13 +44,41 @@ const FILTERS = [
           <div class="card__info">
             <span class="card__n">01</span>
             <span class="card__name">Bipsy</span>
-            <span class="card__kind">App iOS · Marca · Producto propio</span>
+            <span class="card__kind">App iOS y Android · Marca · Producto propio</span>
             <span class="card__year">2026</span>
+          </div>
+          </div>
+        </a>
+
+        <!-- Pera Arcade -->
+        <a class="card card--pera" href="/proyectos/pera-arcade" data-card data-tags="all app web" data-cursor="Ver caso" draggable="false">
+          <div class="card__in">
+          <div class="card__media"><ProjectCover project="pera" /></div>
+          <div class="card__info">
+            <span class="card__n">02</span>
+            <span class="card__name">Pera Arcade</span>
+            <span class="card__kind">Juegos de fiesta · Ya en la web, próximamente en iOS y Android · +18</span>
+            <span class="card__year">2026</span>
+          </div>
+          </div>
+        </a>
+
+        <!-- Fitmingo -->
+        <a class="card card--fit" href="/proyectos/fitmingo" data-card data-tags="all app" data-cursor="Ver caso" draggable="false">
+          <div class="card__in">
+          <div class="card__media"><ProjectCover project="fitmingo" /></div>
+          <div class="card__info">
+            <span class="card__n">03</span>
+            <span class="card__name">Fitmingo</span>
+            <span class="card__kind">App de fitness · Tu gimnasio, convertido en videojuego</span>
+            <span class="card__year">En desarrollo</span>
+          </div>
           </div>
         </a>
 
         <!-- Dani Rayo 3D -->
-        <a class="card card--dr" href="https://www.danirayo3d.es/" target="_blank" rel="noopener" data-card data-tags="all web 3d" data-cursor="Visitar web" draggable="false">
+        <a class="card card--dr" href="/proyectos/daniel-rayo" data-card data-tags="all web 3d" data-cursor="Ver caso" draggable="false">
+          <div class="card__in">
           <div class="card__media">
             <video class="card__video" autoplay muted loop playsinline preload="metadata" poster="/img/projects/danirayo-cover.jpg" aria-label="Portada animada de danirayo3d.es: planetas en órbita alrededor del nombre Daniel Rayo">
               <source src="/img/projects/danirayo-cover.webm" type="video/webm" />
@@ -55,25 +86,28 @@ const FILTERS = [
             </video>
           </div>
           <div class="card__info">
-            <span class="card__n">02</span>
+            <span class="card__n">04</span>
             <span class="card__name">Daniel Rayo</span>
             <span class="card__kind">Web · Portfolio 3D interactivo · Artista 3D en Sevilla</span>
             <span class="card__year">2026</span>
+          </div>
           </div>
         </a>
 
         <!-- Next one -->
         <a class="card card--next" href="/contacto" data-card data-tags="all app web 3d" data-cursor="Hablemos" draggable="false">
+          <div class="card__in">
           <div class="card__media">
             <span class="card__next-fill" aria-hidden="true"></span>
             <p class="card__next-text">Aquí cabe<br /><span class="serif">tu proyecto.</span></p>
             <span class="card__next-go" aria-hidden="true"><Arrow dir="ne" /></span>
           </div>
           <div class="card__info">
-            <span class="card__n">03</span>
+            <span class="card__n">05</span>
             <span class="card__name">Tu proyecto</span>
             <span class="card__kind">App · Web · Software a medida</span>
             <span class="card__year">Hablemos</span>
+          </div>
           </div>
         </a>
       </div>
@@ -85,7 +119,7 @@ const FILTERS = [
     </div>
 
     <div class="pj__foot">
-      <span class="eyebrow" data-counter>01 / 03</span>
+      <span class="eyebrow" data-counter>01 / 05</span>
       <span class="eyebrow pj__hint">Arrastra o usa la rueda</span>
       <div class="pj__arrows">
         <button class="round-btn" data-prev aria-label="Anterior"><Arrow dir="w" /></button>
@@ -105,13 +139,25 @@ const FILTERS = [
       <a class="index__row" href="/proyectos/bipsy" role="row" data-cursor="Ver caso">
         <span role="cell" class="index__name">Bipsy <span class="serif">& Bipsy Business</span></span>
         <span role="cell">Producto, marca, UX/UI, Flutter, backend</span>
-        <span role="cell"><i class="dot dot--on"></i> En el App Store</span>
+        <span role="cell"><i class="dot dot--on"></i> App Store y Google Play</span>
         <span role="cell">2026</span>
       </a>
-      <a class="index__row" href="https://www.danirayo3d.es/" target="_blank" rel="noopener" role="row" data-cursor="Visitar web">
+      <a class="index__row" href="/proyectos/pera-arcade" role="row" data-cursor="Ver caso">
+        <span role="cell" class="index__name">Pera Arcade <span class="muted">· con Grupo Pera</span></span>
+        <span role="cell">Juegos en tiempo real, Angular, backend, apps nativas</span>
+        <span role="cell"><i class="dot dot--on"></i> Web online<br /><i class="dot dot--soon"></i> iOS y Android, próximamente</span>
+        <span role="cell">2026</span>
+      </a>
+      <a class="index__row" href="/proyectos/fitmingo" role="row" data-cursor="Ver caso">
+        <span role="cell" class="index__name">Fitmingo</span>
+        <span role="cell">Producto, ilustración, app de fitness</span>
+        <span role="cell"><i class="dot dot--soon"></i> En desarrollo</span>
+        <span role="cell">2026</span>
+      </a>
+      <a class="index__row" href="/proyectos/daniel-rayo" role="row" data-cursor="Ver caso">
         <span role="cell" class="index__name">Daniel Rayo <span class="muted">· Portfolio 3D</span></span>
         <span role="cell">Diseño web, 3D interactivo, desarrollo</span>
-        <span role="cell"><i class="dot dot--on"></i> Online</span>
+        <span role="cell"><i class="dot dot--on"></i> Terminado</span>
         <span role="cell">2026</span>
       </a>
       <a class="index__row index__row--ghost" href="/contacto" role="row" data-cursor="Hablemos">
@@ -126,15 +172,6 @@ const FILTERS = [
   <Footer />
 </Base>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="liquid" x="-10%" y="-10%" width="120%" height="120%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="3" result="n">
-      <animate attributeName="baseFrequency" dur="14s" values="0.008 0.012;0.012 0.008;0.008 0.012" repeatCount="indefinite" />
-    </feTurbulence>
-    <feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" data-disp />
-  </filter>
-</svg>
-
 <script>
   import { gsap } from 'gsap';
   import { onEnter, reducedMotion } from '../../scripts/state';
@@ -144,139 +181,180 @@ const FILTERS = [
   const allCards = Array.from(document.querySelectorAll<HTMLElement>('[data-card]'));
   const counter = document.querySelector('[data-counter]')!;
   const empty = document.querySelector<HTMLElement>('[data-empty]')!;
-  const disp = document.querySelector('[data-disp]');
 
   let cards = allCards.slice();
   let pos = 0; // current scroll offset in px
   let target = 0;
-  let vel = 0;
   let step = 0;
+  let vw = innerWidth;
+  let shown = -1;
 
   const measure = () => {
+    vw = innerWidth;
     const c = cards[0];
     if (!c) return;
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    step = c.offsetWidth + gap;
+    step = c.offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0);
+  };
+  const clampT = (v: number) => Math.max(0, Math.min((cards.length - 1) * step, v));
+  const setTarget = (v: number) => {
+    target = v;
+    wake();
+  };
+  const snap = () => setTarget(clampT(Math.round(target / step) * step));
+
+  // ----- RENDER --------------------
+  // Frames are only drawn while something moves: once the cards settle the loop
+  // stops, and the next interaction wakes it up again.
+  let raf = 0;
+  let last = 0;
+  const wake = () => {
+    if (raf) return;
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  const frame = (now: number) => {
+    // time based, so it feels the same at 60 and at 120 Hz
+    const dt = Math.min(48, now - last);
+    last = now;
+    pos += (target - pos) * (reducedMotion ? 1 : 1 - Math.exp(-dt / 110));
+    if (Math.abs(target - pos) < 0.3) pos = target;
+    draw();
+    raf = pos !== target || dragging ? requestAnimationFrame(frame) : 0;
+  };
+  const draw = () => {
+    track.style.transform = `translate3d(${-pos}px,0,0)`;
+    cards.forEach((c, i) => {
+      const n = (i * step - pos) / vw; // distance from the centre, in screens
+      const off = Math.abs(n) > 1.3;
+      c.style.visibility = off ? 'hidden' : '';
+      if (off) return;
+      c.style.transform = `perspective(1400px) translateZ(${-Math.abs(n) * 220}px) rotateY(${n * -24}deg)`;
+      c.style.opacity = String(1 - Math.min(0.5, Math.abs(n) * 0.6));
+    });
+    const idx = step ? Math.round(pos / step) : 0;
+    if (idx === shown) return;
+    shown = idx;
+    cards.forEach((c, i) => c.classList.toggle('is-current', i === idx));
+    counter.textContent = `${String(Math.min(idx + 1, cards.length)).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
   };
 
-  const clampT = (v: number) => Math.max(0, Math.min((cards.length - 1) * step, v));
-  const snap = () => (target = clampT(Math.round(target / step) * step));
-
-  // Drag
+  // ----- DRAG --------------------
   let dragging = false;
   let moved = 0;
   let startX = 0;
   let startT = 0;
+  let lastX = 0;
+  let lastMove = 0;
+  let flick = 0; // px per ms
   gallery.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
     dragging = true;
-    moved = 0;
-    startX = e.clientX;
+    moved = flick = 0;
+    startX = lastX = e.clientX;
+    lastMove = e.timeStamp;
     startT = target;
     gallery.classList.add('is-dragging');
   });
   window.addEventListener('pointermove', (e) => {
     if (!dragging) return;
     const dx = e.clientX - startX;
+    const dt = e.timeStamp - lastMove;
+    if (dt > 0) flick = flick * 0.6 + ((e.clientX - lastX) / dt) * 0.4;
+    lastX = e.clientX;
+    lastMove = e.timeStamp;
     moved = Math.max(moved, Math.abs(dx));
-    target = startT - dx * 1.3;
-  });
-  window.addEventListener('pointerup', () => {
+    setTarget(startT - dx * 1.2);
+  }, { passive: true });
+  const release = (e: PointerEvent) => {
     if (!dragging) return;
     dragging = false;
     gallery.classList.remove('is-dragging');
-    snap();
-  });
+    // a quick flick carries on to the next card
+    const from = Math.round(startT / step);
+    let to = Math.round(target / step);
+    if (to === from && moved > 12 && e.timeStamp - lastMove < 80 && Math.abs(flick) > 0.35) to -= Math.sign(flick);
+    setTarget(clampT(to * step));
+  };
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
   gallery.addEventListener('click', (e) => {
-    if (moved > 6) e.preventDefault();
+    if (moved > 6) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
   }, true);
 
-  // Wheel (horizontal or vertical while hovering the gallery)
+  // ----- WHEEL, ARROWS, KEYS --------------------
   let wheelTimer = 0;
   gallery.addEventListener('wheel', (e) => {
     const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    const atStart = target <= 0 && d < 0;
-    const atEnd = target >= (cards.length - 1) * step && d > 0;
-    if (atStart || atEnd) return; // let the page scroll
+    if ((target <= 0 && d < 0) || (target >= (cards.length - 1) * step && d > 0)) return; // let the page scroll
     e.preventDefault();
-    target = clampT(target + d * 1.2);
+    setTarget(clampT(target + d * 1.2));
     clearTimeout(wheelTimer);
     wheelTimer = window.setTimeout(snap, 140);
   }, { passive: false });
 
-  const go = (dir: number) => {
-    target = clampT((Math.round(target / step) + dir) * step);
-  };
+  const go = (dir: number) => setTarget(clampT((Math.round(target / step) + dir) * step));
   document.querySelector('[data-prev]')?.addEventListener('click', () => go(-1));
   document.querySelector('[data-next]')?.addEventListener('click', () => go(1));
   window.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') go(1);
     if (e.key === 'ArrowLeft') go(-1);
   });
-
-  // Render: curve the cards on a cylinder, skew with velocity
-  const render = () => {
-    const prev = pos;
-    pos += (target - pos) * (reducedMotion ? 1 : 0.09);
-    vel += ((pos - prev) - vel) * 0.25;
-    if (!dragging && Math.abs(target - pos) < 0.5) {
-      pos = target;
-      if (Math.abs(vel) < 0.05) vel = 0;
+  // Tabbing to a card that is off to the side brings it to the centre
+  track.addEventListener('focusin', (e) => {
+    const i = cards.indexOf((e.target as HTMLElement).closest<HTMLElement>('[data-card]')!);
+    if (i >= 0 && !dragging) {
+      gallery.scrollLeft = 0;
+      if ((e.target as HTMLElement).matches(':focus-visible')) setTarget(i * step);
     }
-    track.style.transform = `translate3d(${-pos}px,0,0)`;
-    const vw = innerWidth;
-    cards.forEach((c, i) => {
-      const center = i * step - pos; // px from centre
-      const n = center / vw;
-      const rot = n * -28;
-      const z = -Math.abs(n) * 220;
-      const skew = Math.max(-6, Math.min(6, vel * 0.08));
-      c.style.transform = `perspective(1400px) translateZ(${z}px) rotateY(${rot}deg) skewX(${skew}deg)`;
-      c.style.opacity = String(1 - Math.min(0.55, Math.abs(n) * 0.6));
-    });
-    if (disp) disp.setAttribute('scale', String(Math.min(60, Math.abs(vel) * 1.6)));
-    const idx = step ? Math.round(pos / step) : 0;
-    counter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
-    requestAnimationFrame(render);
-  };
+  });
 
   measure();
+  draw();
   window.addEventListener('resize', () => {
+    const i = step ? Math.round(target / step) : 0;
     measure();
-    snap();
+    pos = target = clampT(i * step);
+    draw();
   });
-  render();
 
-  // Filters
-  document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((btn) =>
+  // ----- FILTERS --------------------
+  const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  filters.forEach((btn) =>
     btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-filter]').forEach((b) => {
+      filters.forEach((b) => {
         b.classList.toggle('is-active', b === btn);
         b.setAttribute('aria-selected', String(b === btn));
       });
-      const f = btn.dataset.filter!;
-      const real = allCards.filter((c) => !c.classList.contains('card--next') && c.dataset.tags!.split(' ').includes(f));
-      const show = real.length ? allCards.filter((c) => c.dataset.tags!.split(' ').includes(f)) : [];
-      gsap.to(track, {
+      const show = allCards.filter((c) => c.dataset.tags!.split(' ').includes(btn.dataset.filter!));
+      gsap.to(gallery, {
         opacity: 0,
-        y: 20,
-        duration: 0.3,
+        duration: 0.2,
+        overwrite: true,
         onComplete: () => {
           allCards.forEach((c) => (c.hidden = !show.includes(c)));
           cards = show;
           empty.hidden = show.length > 0;
           target = pos = 0;
+          shown = -1;
           measure();
-          gsap.to(track, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' });
+          draw();
+          gsap.to(gallery, { opacity: 1, duration: 0.5, ease: 'power2.out' });
+          if (!reducedMotion) gsap.fromTo(show.map((c) => c.querySelector('.card__in')), { x: 80 }, { x: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06, overwrite: true });
         },
       });
     }),
   );
 
-  // Entrance
-  gsap.set(allCards, { yPercent: 30, opacity: 0 });
-  onEnter(() => {
-    gsap.to(allCards, { yPercent: 0, opacity: 1, duration: 1.6, ease: 'expo.out', stagger: 0.12, delay: 0.3, clearProps: 'opacity' });
-  });
+  // ----- ENTRANCE --------------------
+  // On the inner wrapper: the card itself is positioned by draw()
+  if (!reducedMotion) {
+    const inner = allCards.map((c) => c.querySelector('.card__in'));
+    gsap.set(inner, { y: 90, opacity: 0 });
+    onEnter(() => gsap.to(inner, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.08, delay: 0.1, clearProps: 'transform,opacity' }));
+  }
 </script>
 
 <style>
@@ -347,6 +425,9 @@ const FILTERS = [
     padding-left: calc(50vw - var(--card-w) / 2);
     will-change: transform;
   }
+  .gal.is-dragging .card__media {
+    transform: scale(0.98);
+  }
   .card {
     flex: 0 0 var(--card-w);
     display: block;
@@ -360,8 +441,9 @@ const FILTERS = [
     position: relative;
     aspect-ratio: 16 / 10;
     border-radius: 22px;
+    transition: transform 0.6s var(--ease);
     overflow: hidden;
-    filter: url(#liquid);
+    box-shadow: 0 30px 50px -34px rgba(60, 30, 20, 0.5);
   }
   .card__info {
     display: grid;
@@ -469,6 +551,10 @@ const FILTERS = [
     border-radius: 50%;
     background: var(--ink-3);
   }
+  .dot--soon {
+    background: var(--apricot);
+    box-shadow: 0 0 0 3px rgba(255, 159, 107, 0.25);
+  }
   .dot--on {
     background: #46b37a;
     box-shadow: 0 0 0 3px rgba(70, 179, 122, 0.2);
@@ -479,7 +565,7 @@ const FILTERS = [
   .card--next .card__media {
     background: transparent;
     box-shadow: inset 0 0 0 1px var(--line);
-    transition: color 0.6s var(--ease);
+    transition: color 0.6s var(--ease), transform 0.6s var(--ease);
   }
   .card__next-fill {
     position: absolute;

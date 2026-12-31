@@ -3,18 +3,32 @@ import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import Arrow from '../components/Arrow.astro';
 import { SITE, NAV } from '../data/site';
+import { siteSchema, breadcrumbs } from '../data/seo';
 
 interface Props {
   title: string;
   description: string;
-  page: 'home' | 'projects' | 'project' | 'studio' | 'blog' | 'contact' | '404' | 'legal';
+  page: 'home' | 'projects' | 'project' | 'studio' | 'blog' | 'contact' | 'careers' | '404' | 'legal';
   image?: string;
+  imageAlt?: string;
+  /** Title for search results, when the page's own is too long for them. */
+  seoTitle?: string;
+  noindex?: boolean;
+  /** ISO date: marks the page as an article. */
+  published?: string;
+  /** Extra schema.org nodes, on top of the organisation and the breadcrumbs. */
+  schema?: object[];
 }
 
-const { title, description, page, image = '/og-image.png' } = Astro.props;
+const {
+  title, description, page, image = '/og-image.png', imageAlt = title, seoTitle = title,
+  noindex = false, published, schema = [],
+} = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const fullTitle = page === 'home' ? title : `${title} — Giralabs®`;
+// The brand goes last, and only while the whole title still fits in Google
+const fullTitle = page === 'home' || seoTitle.length > 52 ? seoTitle : `${seoTitle} | Giralabs`;
 const canonical = new URL(path, SITE.origin).href;
+const graph = { '@context': 'https://schema.org', '@graph': [...siteSchema, ...breadcrumbs(path, title), ...schema] };
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
@@ -25,51 +39,37 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="max-image-preview:large" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#efe5df" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={fullTitle} />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
+    {published && <meta property="article:published_time" content={published} />}
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(image, SITE.origin).href} />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:locale" content="es_ES" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(graph)} />
     <script is:inline>
-      // Decide before first paint whether to show the intro (first visit of the
-      // session) or the page-transition curtain (arriving from another page).
+      // Decide before first paint whether to show the page-transition curtain
+      // (arriving from another page).
       (function () {
         var d = document.documentElement;
         try {
-          if (!sessionStorage.getItem('gl-entered')) d.classList.add('has-intro');
-          else if (sessionStorage.getItem('gl-nav')) d.classList.add('is-arriving');
+          if (sessionStorage.getItem('gl-nav')) d.classList.add('is-arriving');
           sessionStorage.removeItem('gl-nav');
         } catch (e) {}
       })();
     </script>
+    <link rel="preload" as="image" type="image/webp" href="/img/brand/wordmark_black.webp" crossorigin />
   </head>
   <body>
     <a class="skip-link" href="#main">Saltar al contenido</a>
-
-    <!-- ============ Intro ============ -->
-    <div class="intro" data-intro aria-live="polite">
-      <div class="intro__inner">
-        <img class="intro__capsule" src="/img/brand/capsule.webp" alt="" width="120" height="126" />
-        <p class="intro__name">Giralabs<sup>®</sup></p>
-        <p class="intro__text">
-          Un estudio de software de Sevilla que diseña y programa
-          apps, webs y software a medida que la gente usa de verdad.
-        </p>
-        <div class="intro__action">
-          <span class="intro__count" data-intro-count>00</span>
-          <button class="pill intro__enter" data-enter="sound" disabled>
-            <span class="roll"><span>Entrar</span><span>Entrar</span></span>
-            <Arrow />
-          </button>
-        </div>
-      </div>
-      <button class="intro__mute u-link" data-enter="mute" disabled>Entrar sin sonido</button>
-    </div>
 
     <!-- ============ Page transition ============ -->
     <div class="curtain" aria-hidden="true">
@@ -109,9 +109,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
           ))}
         </ul>
         <div class="menu__info">
-          <a href={`mailto:${SITE.email}`}>⮡ {SITE.email}</a>
-          <a href={SITE.phoneHref}>⮡ {SITE.phone}</a>
-          {SITE.socials.map((s) => <a href={s.href} target="_blank" rel="noopener">⮡ {s.label}</a>)}
+          <a href={`mailto:${SITE.email}`}><Arrow dir="e" /> {SITE.email}</a>
+          <a href={SITE.phoneHref}><Arrow dir="e" /> {SITE.phone}</a>
+          {SITE.socials.map((s) => <a href={s.href} target="_blank" rel="noopener"><Arrow dir="e" /> {s.label}</a>)}
         </div>
         <p class="menu__foot"><span>Sevilla, España</span><span data-clock>--:--</span></p>
       </div>
@@ -150,99 +150,6 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 </html>
 
 <style is:global>
-  /* ---------------- Intro ---------------- */
-  .intro {
-    position: fixed;
-    inset: 0;
-    z-index: 1200;
-    display: none;
-    place-items: center;
-    background: var(--bg);
-    text-align: center;
-  }
-  .has-intro .intro {
-    display: grid;
-  }
-  .intro__inner {
-    display: grid;
-    justify-items: center;
-    gap: 0.9rem;
-    max-width: 22rem;
-    padding: 1rem;
-  }
-  .intro__capsule {
-    width: 64px;
-    height: auto;
-    margin-bottom: 0.6rem;
-    animation: float 4s ease-in-out infinite;
-    filter: drop-shadow(0 12px 18px rgba(120, 80, 60, 0.18));
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0) rotate(-8deg); }
-    50% { transform: translateY(-8px) rotate(6deg); }
-  }
-  .intro__name {
-    margin: 0;
-    font-size: 0.95rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-  }
-  .intro__name sup {
-    font-size: 0.6em;
-  }
-  .intro__text {
-    margin: 0;
-    font-size: 0.9rem;
-    line-height: 1.3;
-    color: var(--ink-2);
-  }
-  .intro__action {
-    display: grid;
-    place-items: center;
-    margin-top: 1.2rem;
-    height: 2.6rem;
-  }
-  .intro__action > * {
-    grid-area: 1 / 1;
-  }
-  .intro__count {
-    font-size: 0.8rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--ink-3);
-    transition: opacity 0.4s;
-  }
-  .intro__enter {
-    opacity: 0;
-    transform: scale(0.85);
-    transition: opacity 0.6s var(--ease), transform 0.8s var(--ease), color 0.45s var(--ease);
-  }
-  .intro.is-ready .intro__count {
-    opacity: 0;
-  }
-  .intro.is-ready .intro__enter {
-    opacity: 1;
-    transform: none;
-  }
-  .intro__mute {
-    position: absolute;
-    bottom: 2.2rem;
-    left: 50%;
-    translate: -50% 0;
-    font-size: 0.68rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    opacity: 0;
-    transition: opacity 0.6s;
-  }
-  .intro__mute::after {
-    transform: scaleX(1);
-  }
-  .intro.is-ready .intro__mute {
-    opacity: 1;
-  }
-
   /* ---------------- Curtain ---------------- */
   .curtain {
     position: fixed;
@@ -264,7 +171,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     transform: none;
   }
   .curtain__logo {
-    font-size: clamp(2rem, 5vw, 3.4rem);
+    --logo-size: clamp(1.6rem, 4vw, 3rem);
   }
 
   /* ---------------- Header ---------------- */
@@ -351,7 +258,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     opacity: 0;
-    transition: opacity 0.6s var(--ease);
+    visibility: hidden;
+    transition: opacity 0.4s var(--ease), visibility 0s 0.4s;
   }
   .menu__card {
     position: absolute;
@@ -366,19 +274,21 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     transform: scale(0.6) translateY(-10px);
     opacity: 0;
     visibility: hidden;
-    transition: transform 0.7s var(--ease), opacity 0.4s var(--ease), visibility 0s 0.7s;
+    transition: transform 0.5s var(--ease), opacity 0.3s var(--ease), visibility 0s 0.5s;
   }
   .menu-open .menu {
     pointer-events: auto;
   }
   .menu-open .menu__scrim {
     opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s var(--ease), visibility 0s;
   }
   .menu-open .menu__card {
     transform: none;
     opacity: 1;
     visibility: visible;
-    transition: transform 0.7s var(--ease), opacity 0.4s var(--ease), visibility 0s;
+    transition: transform 0.5s var(--ease), opacity 0.3s var(--ease), visibility 0s;
   }
   .menu__list {
     list-style: none;
@@ -390,7 +300,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     align-items: flex-start;
     gap: 0.6rem;
     padding: 0.1rem 0;
-    font-size: clamp(2.6rem, 5vw, 3.4rem);
+    font-size: clamp(2.4rem, 4.6vw, 3.1rem);
     line-height: 1.02;
     letter-spacing: -0.05em;
     font-weight: 450;
@@ -444,6 +354,12 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     border-top: 1px solid var(--line);
     font-size: 0.88rem;
     color: var(--ink-2);
+  }
+  .menu__info .arrow {
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    margin-right: 0.25em;
   }
   .menu__info a:hover {
     color: var(--ink);

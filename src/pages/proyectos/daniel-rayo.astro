@@ -1,0 +1,197 @@
+---
+import Base from '../../layouts/Base.astro';
+import Footer from '../../components/Footer.astro';
+import Arrow from '../../components/Arrow.astro';
+import { DANIEL_RAYO } from '../../data/site';
+import { projectSchema } from '../../data/seo';
+import '../../styles/case-study.css';
+
+const PLANETS = [
+  { color: '#3aa7c9', name: 'Sobre mí', body: 'Quién es Daniel y cómo trabaja.' },
+  { color: '#e0a030', name: 'Proyectos', body: 'Diez trabajos, cada uno con su ficha.' },
+  { color: '#a12fe0', name: 'Tech Arsenal', body: 'Los programas y las técnicas que usa.' },
+  { color: '#1f9d5a', name: 'Experiencia', body: 'Su recorrido hasta hoy.' },
+  { color: '#e0487a', name: 'Contacto', body: 'La forma más corta de escribirle.' },
+];
+
+const DECISIONS = [
+  { title: 'El menú es el espacio', body: 'No hay una barra con enlaces y un 3D de adorno: los planetas son la navegación. Tocas uno y entras.' },
+  { title: 'Los renders, a oscuras', body: 'Las fichas de proyecto son sobrias, con fondo negro y texto pequeño, para que la luz la ponga cada imagen.' },
+  { title: 'En el móvil, otro mapa', body: 'La misma idea recolocada en vertical, con los planetas al alcance del pulgar y su nombre siempre a la vista.' },
+];
+
+const schema = projectSchema('CreativeWork', '/proyectos/daniel-rayo', {
+  name: 'Portfolio de Daniel Rayo',
+  description: 'Portfolio web interactivo en 3D de Daniel Rayo, artista 3D en Sevilla.',
+  about: { '@type': 'Person', name: 'Daniel Rayo', jobTitle: 'Artista 3D' },
+});
+---
+
+<Base
+  page="project"
+  title="Daniel Rayo"
+  seoTitle="Daniel Rayo: portfolio 3D interactivo"
+  image="/img/og/daniel-rayo.jpg"
+  imageAlt="Portfolio 3D de Daniel Rayo"
+  schema={[schema]}
+  description="El portfolio interactivo de Daniel Rayo, artista 3D en Sevilla: un sistema solar que se recorre planeta a planeta. Diseñado y programado por Giralabs."
+>
+  <section class="cs-hero wrap" aria-labelledby="cs-title" style="--title-size: clamp(4rem, 18.4vw, 21rem)">
+    <div class="cs-hero__top">
+      <a class="eyebrow u-link" href="/proyectos">← Proyectos</a>
+      <span class="eyebrow muted">Caso de estudio · 04</span>
+    </div>
+    <h1 id="cs-title" class="cs-hero__title" data-split data-stagger="0.05">Daniel Rayo</h1>
+    <p class="cs-hero__lead lead" data-split data-delay="0.1">
+      <span class="serif">Un portfolio con órbita propia.</span> Cada sección es un planeta.
+    </p>
+    <dl class="cs-meta">
+      <div data-fade data-delay="0.15"><dt>Año</dt><dd>2026</dd></div>
+      <div data-fade data-delay="0.17"><dt>Cliente</dt><dd>Daniel Rayo, artista 3D en Sevilla</dd></div>
+      <div data-fade data-delay="0.2"><dt>Disciplinas</dt><dd>Diseño web, 3D interactivo, desarrollo</dd></div>
+      <div data-fade data-delay="0.23"><dt>Idiomas</dt><dd>Español e inglés</dd></div>
+      <div data-fade data-delay="0.25"><dt>Estado</dt><dd><i class="live"></i> Terminado</dd></div>
+    </dl>
+  </section>
+
+  <section class="media wrap" aria-label="Portada animada del portfolio">
+    <div class="media__frame" data-clip>
+      <video autoplay muted loop playsinline preload="metadata" poster="/img/projects/danirayo-cover.jpg" aria-label="Planetas en órbita alrededor del nombre Daniel Rayo">
+        <source src="/img/projects/danirayo-cover.webm" type="video/webm" />
+        <source src="/img/projects/danirayo-cover.mp4" type="video/mp4" />
+      </video>
+    </div>
+    {DANIEL_RAYO && (
+      <div class="media__cta">
+        <a class="pill pill--dark" href={DANIEL_RAYO} target="_blank" rel="noopener"><span class="roll"><span>Visitar la web</span><span>Visitar la web</span></span><Arrow dir="ne" /></a>
+      </div>
+    )}
+  </section>
+
+  <section class="section cs-intro wrap" aria-labelledby="ch-title">
+    <h2 id="ch-title" class="eyebrow muted">El reto</h2>
+    <p class="cs-intro__text" data-scrub>
+      Un artista 3D no puede enseñar su trabajo en una cuadrícula de miniaturas como la de todo el mundo.
+      La web tenía que ser la primera pieza del portfolio: algo que apeteciera tocar, y que aun así
+      llevara a cada proyecto en un par de clics.
+    </p>
+  </section>
+
+  <section class="orbit" aria-labelledby="or-title">
+    <div class="wrap orbit__in">
+      <h2 id="or-title" class="h1" data-split>Cinco planetas, <span class="serif">una web.</span></h2>
+      <ul class="orbit__list" role="list">
+        {PLANETS.map((p, i) => (
+          <li style={`--c:${p.color}`} data-fade data-delay={String(i * 0.07)}>
+            <span class="planet" aria-hidden="true"><i></i></span>
+            <h3>{p.name}</h3>
+            <p>{p.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section views wrap" aria-label="El portfolio por dentro">
+    <figure class="views__wide" data-fade>
+      <div class="web__frame">
+        <div class="web__bar"><i></i><i></i><i></i><span>Jungla Remasterizada</span></div>
+        <img src="/img/projects/danirayo-project.jpg" alt="Ficha del proyecto Jungla Remasterizada" width="1600" height="1000" loading="lazy" />
+      </div>
+      <figcaption>Cada proyecto cuenta la historia detrás del render y el software que hay debajo.</figcaption>
+    </figure>
+    <figure class="views__tall" data-fade data-delay="0.1">
+      <div class="views__phone"><img src="/img/projects/danirayo-mobile.jpg" alt="El portfolio en el móvil, con los planetas en vertical" width="430" height="932" loading="lazy" /></div>
+      <figcaption>En el móvil: toca un planeta para explorar.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section cs-steps wrap" aria-labelledby="dc-title">
+    <div class="cs-steps__head">
+      <h2 id="dc-title" class="eyebrow muted">Decisiones</h2>
+      <p class="h2" data-split>Espectáculo fuera, <span class="serif">calma dentro.</span></p>
+    </div>
+    <ul class="cs-steps__list built" role="list">
+      {DECISIONS.map((d, i) => (
+        <li class="step" data-fade data-delay={String(i * 0.1)}>
+          <h3 class="h3">{d.title}</h3>
+          <p>{d.body}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="next" aria-label="Siguiente proyecto">
+    <a class="next__link" href="/contacto" data-cursor="Hablemos">
+      <span class="eyebrow">Siguiente proyecto</span>
+      <span class="next__big">El <span class="serif">tuyo</span> <Arrow dir="e" class="next__arrow" /></span>
+    </a>
+  </section>
+
+  <Footer cta={false} />
+</Base>
+
+<style>
+  .media { padding-top: clamp(2.5rem, 5vw, 4rem); }
+  .media__frame { aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: #050505; }
+  .media__frame video { width: 100%; height: 100%; object-fit: cover; }
+  .media__cta { margin-top: 1.2rem; }
+
+  /* ---------------- Planets ---------------- */
+  .orbit { border-radius: 28px; background: #070607; color: #fff; }
+  .orbit__in { padding-block: clamp(4rem, 9vw, 8rem); }
+  .orbit__list {
+    list-style: none;
+    margin: clamp(2.5rem, 5vw, 4.5rem) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--pad);
+  }
+  .orbit h3 { margin: 1.6rem 0 0.3rem; font-size: 1.3rem; font-weight: 500; letter-spacing: -0.03em; }
+  .orbit p { margin: 0; color: rgba(255, 255, 255, 0.7); }
+  .planet {
+    position: relative;
+    display: block;
+    width: min(100%, 9rem);
+    aspect-ratio: 1;
+  }
+  .planet::before {
+    content: '';
+    position: absolute;
+    inset: 16%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 28%, #fff 0, color-mix(in srgb, var(--c) 70%, #fff) 14%, var(--c) 42%, #0a0508 105%);
+  }
+  .planet i {
+    position: absolute;
+    inset: 33% -2%;
+    border: 1.5px solid var(--c);
+    border-radius: 50%;
+    transform: rotate(-22deg);
+    transition: transform 1.2s var(--ease);
+  }
+  .orbit li:nth-child(even) .planet i { transform: rotate(18deg); }
+  .orbit li:hover .planet i { transform: rotate(158deg); }
+  @media (max-width: 860px) {
+    .orbit__list { grid-template-columns: 1fr; gap: 1.6rem; }
+    .orbit li { display: grid; grid-template-columns: 5rem 1fr; column-gap: 1.2rem; align-items: center; }
+    .orbit .planet { grid-row: span 2; width: 5rem; }
+    .orbit h3 { margin: 0; align-self: end; }
+    .orbit li p { align-self: start; }
+  }
+
+  /* ---------------- Views ---------------- */
+  .views { display: grid; grid-template-columns: minmax(0, 3.1fr) minmax(0, 1fr); gap: var(--pad); align-items: end; }
+  .views figure { margin: 0; }
+  .views figcaption { margin-top: 1rem; color: var(--ink-2); }
+  .views__phone { padding: 6px; border-radius: 13% / 6.2%; background: #1c1815; }
+  .views__phone img { width: 100%; height: auto; border-radius: 11.5% / 5.3%; }
+  @media (max-width: 760px) {
+    .views { grid-template-columns: 1fr; gap: 2.5rem; }
+    .views__phone { width: 66%; }
+  }
+
+  .built { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 860px) { .built { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,358 @@
+---
+import Base from '../../layouts/Base.astro';
+import Footer from '../../components/Footer.astro';
+import Arrow from '../../components/Arrow.astro';
+import { SITE } from '../../data/site';
+import { JOBS, jobBlocks, jobPosting, type Job } from '../../data/careers';
+
+export function getStaticPaths() {
+  return JOBS.map((job) => ({ params: { slug: job.slug }, props: { job } }));
+}
+const { job } = Astro.props as { job: Job };
+
+const BLOCKS = jobBlocks(job);
+
+const schema = jobPosting(job);
+---
+
+<Base page="careers" noindex={!job.open} title={`Empleo: ${job.shortTitle}`} description={job.open ? job.metaDescription : `Oferta cerrada: ${job.title} en Giralabs. Puedes enviarnos una candidatura espontánea.`}>
+  {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />}
+
+  <header class="of-hero wrap">
+    <a class="eyebrow u-link" href="/empleo">← Todas las ofertas</a>
+    <h1 class="h1 of-hero__title" data-split data-stagger="0.05">{job.shortTitle}</h1>
+    <p class="lead of-hero__lead" data-fade data-delay="0.15">{job.summary}</p>
+    {job.open ? (
+      <a class="pill pill--dark pill--lg" href="#candidatura" data-fade data-delay="0.25">
+        <span class="roll"><span>Enviar candidatura</span><span>Enviar candidatura</span></span>
+        <Arrow />
+      </a>
+    ) : (
+      <p class="of-closed" data-fade><strong>Esta oferta ya está cerrada.</strong> Gracias por tu interés. Si quieres trabajar con nosotros, <a class="u-link is-active" href={`mailto:${SITE.email}?subject=${encodeURIComponent('Candidatura espontánea')}`}>envíanos una candidatura espontánea</a>.</p>
+    )}
+  </header>
+
+  <div class="of wrap">
+    <aside class="of__aside" data-fade>
+      <dl>
+        {job.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+      </dl>
+      <p class="of__stack">{job.stack.join(', ')}</p>
+    </aside>
+
+    <article class="of__body">
+      <section data-fade>
+        <h2 class="h3">Sobre Bipsy</h2>
+        {job.about.map((p) => <p>{p}</p>)}
+        <p><a class="u-link is-active" href="/proyectos/bipsy">Ver el proyecto</a></p>
+      </section>
+      {BLOCKS.map((b) => (
+        <section data-fade>
+          <h2 class="h3">{b.title}</h2>
+          <ul>{b.items.map((i) => <li>{i}</li>)}</ul>
+        </section>
+      ))}
+      <section data-fade>
+        <h2 class="h3">Proceso de selección</h2>
+        <ol class="of__steps">
+          {job.process.map((s) => <li><strong>{s.title}</strong><span>{s.desc}</span></li>)}
+        </ol>
+      </section>
+    </article>
+  </div>
+
+  {job.open && (
+    <section class="ap" id="candidatura" aria-labelledby="ap-title">
+      <div class="ap__in wrap">
+        <div>
+          <h2 id="ap-title" class="h1" data-split>¿Encajas <span class="serif">en el puesto?</span></h2>
+          <p class="ap__sub">Leemos todas las candidaturas y respondemos a todas.</p>
+          <p class="ap__sub">¿Prefieres el correo? Escríbenos con tu CV a <a class="u-link is-active" href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Candidatura: ${job.shortTitle}`)}`}>{SITE.email}</a>.</p>
+        </div>
+
+        <div class="ap__card">
+          <form class="apf" action={SITE.formAction} method="POST" data-apply novalidate>
+            <input type="hidden" name="_subject" value={`Candidatura: ${job.shortTitle}`} />
+            <input type="hidden" name="tipo_consulta" value="Candidatura" />
+            <input type="hidden" name="puesto" value={job.shortTitle} />
+            <!-- Honeypot: people never see it, bots fill it in -->
+            <input class="apf__hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <label class="apf__f"><span>Nombre y apellidos</span><input name="nombre" type="text" autocomplete="name" maxlength="120" required /></label>
+            <label class="apf__f"><span>Correo electrónico</span><input name="email" type="email" autocomplete="email" maxlength="160" required /></label>
+            <label class="apf__f"><span>Teléfono</span><input name="telefono" type="tel" autocomplete="tel" maxlength="30" required /></label>
+            <label class="apf__f"><span>Ciudad</span><input name="ciudad" type="text" autocomplete="address-level2" maxlength="120" required /></label>
+            <label class="apf__f"><span>Años de experiencia</span>
+              <select name="experiencia" required>
+                <option value="">Selecciona una opción</option>
+                {['Menos de 1 año', 'Entre 1 y 2 años', 'Entre 2 y 4 años', 'Más de 4 años'].map((o) => <option>{o}</option>)}
+              </select>
+            </label>
+            <label class="apf__f"><span>Disponibilidad</span>
+              <select name="disponibilidad" required>
+                <option value="">Selecciona una opción</option>
+                {['Inmediata', 'En 15 días', 'En 1 mes', 'Más de 1 mes'].map((o) => <option>{o}</option>)}
+              </select>
+            </label>
+            <label class="apf__f apf__f--w"><span>Enlace a tu CV</span><input name="cv" type="url" placeholder="https://" aria-describedby="cv-h" required /><small id="cv-h">Drive, Dropbox o LinkedIn. Comprueba que se puede abrir sin pedir permiso.</small></label>
+            <label class="apf__f apf__f--w"><span>GitHub o portfolio (opcional)</span><input name="portfolio" type="url" placeholder="https://" /></label>
+            <label class="apf__f apf__f--w"><span>¿Por qué te interesa trabajar en Bipsy?</span><textarea name="mensaje" rows="5" minlength="50" maxlength="3000" aria-describedby="msg-h" required></textarea><small id="msg-h">Cuéntanos tu experiencia más relevante y un proyecto del que estés orgulloso/a. Mínimo 50 caracteres.</small></label>
+
+            <label class="apf__ok apf__f--w">
+              <input type="checkbox" name="acepta_privacidad" required />
+              <span>He leído y acepto la <a class="u-link is-active" href="/privacidad" target="_blank" rel="noopener">política de privacidad</a> y consiento el tratamiento de mis datos para este proceso de selección. Los conservamos un máximo de 12 meses.</span>
+            </label>
+            <div class="apf__foot apf__f--w">
+              <p role="status" data-apply-status></p>
+              <button class="pill pill--dark pill--lg" type="submit"><span class="roll"><span>Enviar candidatura</span><span>Enviar candidatura</span></span><Arrow dir="e" /></button>
+            </div>
+          </form>
+          <div class="ap__sent" data-apply-sent tabindex="-1" hidden>
+            <p class="h2">¡Candidatura <span class="serif">recibida!</span></p>
+            <p class="body-l">Gracias por tu interés en Bipsy. Te responderemos en un máximo de 10 días laborables.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <Footer cta={false} />
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-apply]');
+  const status = document.querySelector<HTMLElement>('[data-apply-status]');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.classList.add('was-validated');
+      status!.textContent = 'Revisa los campos marcados antes de enviar.';
+      form.querySelector<HTMLElement>('input:invalid, select:invalid, textarea:invalid')?.focus();
+      return;
+    }
+    const btn = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+    btn.disabled = true;
+    status!.textContent = 'Enviando candidatura…';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error();
+      form.hidden = true;
+      const sent = document.querySelector<HTMLElement>('[data-apply-sent]')!;
+      sent.hidden = false;
+      sent.focus();
+    } catch {
+      status!.textContent = 'No se ha podido enviar. Escríbenos a soporte@giralabs.es con tu CV.';
+      btn.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .of-hero {
+    display: grid;
+    justify-items: start;
+    gap: 1.8rem;
+    padding-top: calc(var(--header-h) + 2.5rem);
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .of-hero__lead {
+    max-width: 48ch;
+    font-size: clamp(1.15rem, 1.7vw, 1.6rem);
+    line-height: 1.35;
+  }
+  .of-closed {
+    margin: 0;
+    max-width: 48ch;
+    padding: 1rem 1.3rem;
+    border-radius: 16px;
+    background: var(--bg-2);
+  }
+
+  .of {
+    display: grid;
+    grid-template-columns: minmax(15rem, 1fr) minmax(0, 2.2fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+    padding-bottom: clamp(5rem, 10vw, 9rem);
+  }
+  .of__aside {
+    position: sticky;
+    top: calc(var(--header-h) + 1rem);
+    padding: 1.6rem;
+    border-radius: 22px;
+    background: var(--white);
+  }
+  .of__aside dl {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+  }
+  .of__aside dt {
+    font-size: 0.8rem;
+    color: #756a62;
+  }
+  .of__aside dd {
+    margin: 0;
+  }
+  .of__stack {
+    margin: 1.4rem 0 0;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.92rem;
+    color: var(--ink-2);
+  }
+  .of__body {
+    display: grid;
+    gap: clamp(2.5rem, 4vw, 3.8rem);
+    max-width: 46rem;
+    color: var(--ink-2);
+  }
+  .of__body h2 {
+    margin-bottom: 1rem;
+    color: var(--ink);
+  }
+  .of__body ul {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+  .of__body li::marker {
+    color: var(--apricot);
+  }
+  .of__steps {
+    display: grid;
+    gap: 1.1rem;
+    margin: 0;
+    padding-left: 1.3rem;
+  }
+  .of__steps strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 550;
+  }
+
+  .ap {
+    background: var(--bg-2);
+    border-radius: 28px 28px 0 0;
+    padding-block: clamp(4rem, 8vw, 7rem) calc(clamp(4rem, 8vw, 7rem) + 28px);
+    scroll-margin-top: 0;
+  }
+  .ap__in {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+  .ap .h1 {
+    font-size: clamp(2.6rem, 5.6vw, 5.4rem);
+  }
+  .ap__sub {
+    margin: 1.4rem 0 0;
+    max-width: 36ch;
+    color: var(--ink-2);
+  }
+  .ap__card {
+    padding: clamp(1.2rem, 2.5vw, 2.2rem);
+    border-radius: 26px;
+    background: var(--white);
+  }
+  .apf {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem 0.9rem;
+  }
+  .apf[hidden],
+  .ap__sent[hidden] {
+    display: none;
+  }
+  .apf__hp {
+    position: absolute;
+    left: -9999px;
+  }
+  .apf__f {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+  }
+  .apf__f--w {
+    grid-column: 1 / -1;
+  }
+  .apf__f input,
+  .apf__f select,
+  .apf__f textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.9rem;
+    border: 0;
+    border-radius: 12px;
+    background: var(--bg-3);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    resize: vertical;
+    transition: box-shadow 0.2s;
+  }
+  .apf__f :is(input, select, textarea):focus {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+  .was-validated .apf__f :invalid {
+    box-shadow: inset 0 0 0 2px #c2432a;
+  }
+  .apf small {
+    font-size: 0.8rem;
+    color: #756a62;
+  }
+  .apf__ok {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    font-size: 0.85rem;
+    color: var(--ink-2);
+  }
+  .apf__ok input {
+    margin-top: 0.2rem;
+    accent-color: var(--ink);
+  }
+  .was-validated .apf__ok input:invalid {
+    outline: 2px solid #c2432a;
+  }
+  .apf__foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .apf__foot p {
+    margin: 0;
+    font-size: 0.88rem;
+  }
+  .apf__foot button:disabled {
+    opacity: 0.5;
+  }
+  .ap__sent {
+    display: grid;
+    gap: 1.2rem;
+    padding: 3rem 0;
+    outline: none;
+  }
+
+  @media (max-width: 860px) {
+    .of,
+    .ap__in {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .of__aside {
+      position: static;
+    }
+  }
+  @media (max-width: 520px) {
+    .apf {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

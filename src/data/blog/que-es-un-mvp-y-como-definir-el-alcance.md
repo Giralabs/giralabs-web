@@ -1,5 +1,6 @@
 ---
 title: "Qué es un MVP y cómo definir el alcance sin quedarte corto ni arruinarte"
+seoTitle: "Qué es un MVP y cómo definir su alcance"
 slug: "que-es-un-mvp-y-como-definir-el-alcance"
 description: "Qué es realmente un MVP, en qué se diferencia de una versión incompleta y cómo decidir qué entra y qué no en la primera versión de tu producto digital."
 date: "2026-09-08"
@@ -88,4 +89,4 @@ La fase de descubrimiento existe exactamente para esto. Antes de dar un precio, 
 
 Con frecuencia el resultado es un proyecto más pequeño —y por tanto más barato— que el que venía a pedir el cliente. No es generosidad: es que los proyectos pequeños se terminan y los grandes se atascan.
 
-Aplicamos exactamente esto en [Bipsy](/proyectos/bipsy), nuestro producto propio, ya publicado en el App Store, y lo contamos en abierto. Si estás definiendo el alcance de algo, [escríbenos](/contacto) y lo miramos juntos.
+Aplicamos exactamente esto en [Bipsy](/proyectos/bipsy), nuestro producto propio, ya publicado en el App Store y en Google Play, y lo contamos en abierto. Si estás definiendo el alcance de algo, [escríbenos](/contacto) y lo miramos juntos.

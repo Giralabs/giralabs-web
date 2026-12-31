@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Footer from '../../components/Footer.astro';
 import Arrow from '../../components/Arrow.astro';
 import { POSTS, fmtDate, type Post } from '../../data/posts';
-import { SITE } from '../../data/site';
+import { articleSchema } from '../../data/seo';
 
 export function getStaticPaths() {
   return POSTS.map((post) => ({ params: { slug: post.frontmatter.slug }, props: { post } }));
@@ -15,22 +15,9 @@ const { Content } = post;
 const idx = POSTS.indexOf(post);
 const more = [...POSTS.slice(idx + 1), ...POSTS.slice(0, idx)].slice(0, 2);
 const CAROUSEL = m.carousel === 'bipsy-launch' ? [1, 2, 3, 4, 5].map((n) => `/img/bipsy/carrusel-${n}.webp`) : [];
-
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: m.title,
-  description: m.description,
-  datePublished: m.date,
-  image: m.image ? new URL(m.image, SITE.origin).href : undefined,
-  author: { '@type': 'Organization', name: 'Giralabs' },
-  publisher: { '@type': 'Organization', name: 'Giralabs' },
-  mainEntityOfPage: new URL(`/blog/${m.slug}`, SITE.origin).href,
-};
 ---
 
-<Base page="blog" title={m.title} description={m.description} image={m.image}>
-  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+<Base page="blog" title={m.title} seoTitle={m.seoTitle} description={m.description} image={m.image} published={m.date} schema={[articleSchema(m)]}>
 
   <div class="progress" aria-hidden="true"><i data-progress></i></div>
 

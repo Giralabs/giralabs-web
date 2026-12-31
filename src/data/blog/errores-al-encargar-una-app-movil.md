@@ -1,5 +1,6 @@
 ---
 title: "Siete errores caros al encargar una app móvil (los vemos casi todas las semanas)"
+seoTitle: "Siete errores caros al encargar una app móvil"
 slug: "errores-al-encargar-una-app-movil"
 description: "Los errores más frecuentes al contratar el desarrollo de una aplicación móvil y cómo evitarlos: alcance mal definido, propiedad del código, mantenimiento y validación."
 date: "2026-09-17"

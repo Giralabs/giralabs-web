@@ -12,6 +12,7 @@ const topics = Array.from(new Set(rest.map((p) => p.frontmatter.tags?.[0]).filte
 <Base
   page="blog"
   title="Blog"
+  seoTitle="Blog sobre apps, webs y software a medida"
   description="El blog de Giralabs: ideas y guías sobre desarrollo de apps móviles, páginas web, software a medida, diseño e inteligencia artificial."
 >
   <section class="bl-hero wrap" aria-labelledby="bl-title">
@@ -103,13 +104,15 @@ const topics = Array.from(new Set(rest.map((p) => p.frontmatter.tags?.[0]).filte
   const peekImg = document.querySelector<HTMLImageElement>('[data-peek-img]')!;
   if (finePointer) {
     let x = 0, y = 0, tx = 0, ty = 0, on = false;
+    let raf = 0;
+    const wake = () => (raf ||= requestAnimationFrame(loop));
     const loop = () => {
+      raf = 0;
       x += (tx - x) * 0.15;
       y += (ty - y) * 0.15;
       peek.style.transform = `translate3d(${x + 24}px, ${y - 90}px, 0) scale(${on ? 1 : 0.6})`;
-      requestAnimationFrame(loop);
+      if (on) wake();
     };
-    loop();
     window.addEventListener('pointermove', (e) => {
       tx = e.clientX;
       ty = e.clientY;
@@ -122,6 +125,7 @@ const topics = Array.from(new Set(rest.map((p) => p.frontmatter.tags?.[0]).filte
         }
         if (p.dataset.img) peekImg.src = p.dataset.img;
         on = true;
+        wake();
         peek.classList.add('is-on');
       });
       p.addEventListener('pointerleave', () => {

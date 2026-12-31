@@ -1,5 +1,6 @@
 ---
 title: "Software a medida o software estándar: cómo decidir sin arrepentirte a los dos años"
+seoTitle: "Software a medida o estándar: cómo elegir"
 slug: "software-a-medida-o-estandar-como-elegir"
 description: "Criterios prácticos para decidir entre comprar software estándar o desarrollar a medida en tu empresa: costes reales, riesgos de cada opción y señales de que te estás equivocando."
 date: "2026-07-14"

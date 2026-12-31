@@ -4,7 +4,9 @@ import Footer from '../components/Footer.astro';
 import Arrow from '../components/Arrow.astro';
 import Services from '../components/Services.astro';
 import BipsyStage from '../components/BipsyStage.astro';
+import ProjectCover from '../components/ProjectCover.astro';
 import { FAQ } from '../data/site';
+import { faqSchema } from '../data/seo';
 
 const LINE1 = 'Apps que la gente';
 const LINE2 = 'usa de verdad';
@@ -12,7 +14,8 @@ const LINE2 = 'usa de verdad';
 
 <Base
   page="home"
-  title="Giralabs® — Estudio de software y apps móviles en Sevilla"
+  title="Desarrollo de apps, webs y software en Sevilla | Giralabs"
+  schema={[faqSchema]}
   description="Giralabs es un estudio de Sevilla que diseña y programa apps para iOS y Android, páginas web y software a medida que la gente usa de verdad."
 >
   <!-- ================= HERO ================= -->
@@ -90,11 +93,27 @@ const LINE2 = 'usa de verdad';
           </div>
           <div class="wcard__info">
             <h3 class="wcard__name">Bipsy</h3>
-            <p class="wcard__kind">App iOS · Producto propio</p>
+            <p class="wcard__kind">App iOS y Android · Producto propio</p>
             <span class="wcard__year">2026</span>
           </div>
         </a>
-        <a class="wcard" href="https://www.danirayo3d.es/" target="_blank" rel="noopener" data-cursor="Visitar web" data-fade data-delay="0.12">
+        <a class="wcard" href="/proyectos/pera-arcade" data-cursor="Ver caso" data-fade data-delay="0.12">
+          <div class="wcard__media"><ProjectCover project="pera" /></div>
+          <div class="wcard__info">
+            <h3 class="wcard__name">Pera Arcade</h3>
+            <p class="wcard__kind">Juegos de fiesta · Próximamente en iOS y Android</p>
+            <span class="wcard__year">2026</span>
+          </div>
+        </a>
+        <a class="wcard" href="/proyectos/fitmingo" data-cursor="Ver caso" data-fade>
+          <div class="wcard__media"><ProjectCover project="fitmingo" /></div>
+          <div class="wcard__info">
+            <h3 class="wcard__name">Fitmingo</h3>
+            <p class="wcard__kind">App de fitness · Tu gimnasio, convertido en videojuego</p>
+            <span class="wcard__year">En desarrollo</span>
+          </div>
+        </a>
+        <a class="wcard" href="/proyectos/daniel-rayo" data-cursor="Ver caso" data-fade data-delay="0.12">
           <div class="wcard__media wcard__media--dr">
             <video autoplay muted loop playsinline preload="metadata" poster="/img/projects/danirayo-cover.jpg" aria-label="Portada animada de danirayo3d.es">
               <source src="/img/projects/danirayo-cover.webm" type="video/webm" />
@@ -139,17 +158,15 @@ const LINE2 = 'usa de verdad';
   createScene({ canvas, line1: canvas.dataset.line1!, line2: canvas.dataset.line2! });
 
   const ins = document.querySelectorAll('[data-hero-in]');
-  gsap.set(ins, { opacity: 0, y: 16, filter: 'blur(8px)' });
+  gsap.set(ins, { opacity: 0, y: 16 });
   onEnter(() => {
     gsap.to(ins, {
       opacity: 1,
       y: 0,
-      filter: 'blur(0px)',
-      duration: reducedMotion ? 0 : 1.4,
+      duration: reducedMotion ? 0 : 1,
       ease: 'expo.out',
-      stagger: 0.15,
-      delay: 1.2,
-      clearProps: 'filter',
+      stagger: 0.1,
+      delay: 0.7,
     });
   });
 
@@ -376,7 +393,7 @@ const LINE2 = 'usa de verdad';
   .work__grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--pad);
+    gap: clamp(2.5rem, 4vw, 4rem) var(--pad);
   }
   .wcard {
     display: block;
@@ -538,6 +555,19 @@ const LINE2 = 'usa de verdad';
   }
   .faq__item[open] summary i::after {
     transform: rotate(0deg);
+  }
+  .faq__item {
+    interpolate-size: allow-keywords;
+  }
+  .faq__item::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: block-size 0.5s var(--ease), opacity 0.35s, content-visibility 0.5s allow-discrete;
+  }
+  .faq__item[open]::details-content {
+    block-size: auto;
+    opacity: 1;
   }
   .faq__a p {
     margin: 0 0 1.6rem;

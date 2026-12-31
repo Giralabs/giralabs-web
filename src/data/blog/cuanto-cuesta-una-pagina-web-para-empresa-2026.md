@@ -1,5 +1,6 @@
 ---
 title: "Cuánto cuesta una página web para una empresa en 2026 (y por qué hay presupuestos de 300 € y de 30.000 €)"
+seoTitle: "Cuánto cuesta una página web para empresa en 2026"
 slug: "cuanto-cuesta-una-pagina-web-para-empresa-2026"
 description: "Precios reales de una página web corporativa en España en 2026, qué incluye cada rango, costes de mantenimiento y cómo saber qué necesita de verdad tu empresa."
 date: "2026-10-07"

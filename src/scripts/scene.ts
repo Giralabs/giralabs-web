@@ -137,7 +137,6 @@ export interface SceneOptions {
 }
 
 export function createScene({ canvas, line1, line2 }: SceneOptions) {
-  let progress = 0;
   const isMobile = matchMedia('(max-width: 760px)').matches;
 
   let renderer: THREE.WebGLRenderer;
@@ -147,12 +146,19 @@ export function createScene({ canvas, line1, line2 }: SceneOptions) {
     document.documentElement.classList.add('no-webgl');
     return null;
   }
-  const dpr = Math.min(window.devicePixelRatio, isMobile ? 1.5 : 1.75);
+  // Starting resolution. The loop lowers it if the machine cannot keep up.
+  const maxDpr = Math.min(window.devicePixelRatio, 1.5);
+  let dpr = maxDpr;
   renderer.setPixelRatio(dpr);
   renderer.setSize(innerWidth, innerHeight, false);
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.02;
+  // The glass refracts a copy of the scene; half the pixels look the same in it
+  renderer.transmissionResolutionScale = 0.5;
   renderer.shadowMap.enabled = true;
+  // Only the capsule moves, so the loop refreshes the shadows now and then
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
@@ -200,7 +206,7 @@ export function createScene({ canvas, line1, line2 }: SceneOptions) {
   sun.position.set(10, 9, 3);
   sun.target.position.set(0, 0, -1);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(isMobile ? 1024 : 2048, isMobile ? 1024 : 2048);
+  sun.shadow.mapSize.set(1024, 1024);
   sun.shadow.camera.left = -12;
   sun.shadow.camera.right = 12;
   sun.shadow.camera.top = 12;
@@ -670,7 +676,7 @@ export function createScene({ canvas, line1, line2 }: SceneOptions) {
   };
 
   /* ---------------- Post-processing ---------------- */
-  const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: isMobile ? 2 : 4 });
+  const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 2 });
   const composer = new EffectComposer(renderer, rt);
   composer.setPixelRatio(dpr);
   composer.addPass(new RenderPass(scene, camera));
@@ -778,6 +784,13 @@ export function createScene({ canvas, line1, line2 }: SceneOptions) {
   resize();
   window.addEventListener('resize', resize);
 
+  const setDpr = (v: number) => {
+    dpr = v;
+    renderer.setPixelRatio(dpr);
+    composer.setPixelRatio(dpr);
+    water.getRenderTarget().setSize(Math.floor(W * dpr * reflScale), Math.floor(H * dpr * reflScale));
+  };
+
   /* ---------------- Interaction ---------------- */
   const mouse = new THREE.Vector2();
   const mouseLerp = new THREE.Vector2();
@@ -864,18 +877,43 @@ export function createScene({ canvas, line1, line2 }: SceneOptions) {
   let elapsed = 0;
   let running = true;
   let visible = true;
+  let hidden = false;
   document.addEventListener('visibilitychange', () => (visible = !document.hidden));
+
+  // Average frame time over a window of frames, ignoring the pauses of a
+  // background tab. Steps down only, so the picture never flickers up and down.
+  let frames = 0;
+  let spent = 0;
+  let frameNo = 0;
+  const watchSpeed = (ms: number) => {
+    if (ms > 200) return;
+    frames++;
+    spent += ms;
+    if (frames < 40) return;
+    if (spent / frames > 21 && dpr > 0.8) setDpr(Math.max(0.8, dpr * 0.8));
+    frames = spent = 0;
+  };
 
   const tmp = new THREE.Vector3();
   const loop = () => {
     requestAnimationFrame(loop);
     const now = performance.now();
-    const dt = Math.min((now - lastT) / 1000, 0.05);
+    const ms = now - lastT;
+    const dt = Math.min(ms / 1000, 0.05);
     lastT = now;
     elapsed += dt;
     const t = elapsed;
     if (!visible || !running) return;
-    if (scrollP > 1.2) return; // hero is off screen: skip rendering
+    // The sheet covers the hero from one screen down: nothing to draw
+    const covered = scrollP > 1.02;
+    if (covered !== hidden) {
+      hidden = covered;
+      canvas.style.visibility = covered ? 'hidden' : '';
+      frames = spent = 0;
+    }
+    if (covered) return;
+    watchSpeed(ms);
+    if (frameNo++ % 3 === 0) renderer.shadowMap.needsUpdate = true;
 
     mouseLerp.lerp(mouse, 0.05);
     mouseVel *= 0.9;
@@ -944,19 +982,15 @@ export function createScene({ canvas, line1, line2 }: SceneOptions) {
         document.fonts.load(`500 100px "Inter Tight Variable"`),
       ]);
     } catch {}
-    progress = 0.4;
     drawText();
-    progress = 0.55;
     try {
       await renderer.compileAsync(scene, camera);
     } catch {}
-    progress = 0.9;
     composer.render(0);
-    progress = 1;
     loop();
   })();
 
-  registerLoader(ready, () => progress);
+  registerLoader(ready);
   onEnter(() => ready.then(() => setTimeout(reveal, 150)));
 
   return {

@@ -2,6 +2,8 @@ import type { MarkdownInstance } from 'astro';
 
 export interface PostFrontmatter {
   title: string;
+  /** Shorter title for search results (about 60 characters). */
+  seoTitle?: string;
   slug: string;
   description: string;
   date: string;
