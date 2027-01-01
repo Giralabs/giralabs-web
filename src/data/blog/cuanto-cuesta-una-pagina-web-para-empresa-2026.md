@@ -72,7 +72,7 @@ Respóndete a esto:
 
 **¿Vas a actualizarla tú?** Si sí, necesitas un gestor de contenidos y eso encarece. Si la vas a dejar quieta dos años, te ahorras esa parte.
 
-**¿Vendes online?** Entonces no es una web, es una tienda, y esa es otra conversación: la tienes en [tiendas online](/estudio#servicios).
+**¿Vendes online?** Entonces no es una web, es una tienda, y esa es otra conversación: la tienes en [tiendas online](/servicios/tiendas-online).
 
 
 ## Dos errores caros
@@ -81,4 +81,4 @@ Respóndete a esto:
 
 **Pagar por lo que no vas a usar.** Un gestor de contenidos completo para una empresa que nunca va a tocar la web es dinero tirado. Igual que un multiidioma para un negocio que solo vende en España.
 
-Si quieres una estimación ajustada a lo que realmente necesitas —y no a lo que se vende más fácil—, [cuéntanos el caso](/contacto). Y si te interesa el detalle de cómo trabajamos, está en [páginas web](/estudio#servicios).
+Si quieres una estimación ajustada a lo que realmente necesitas, y no a lo que se vende más fácil, [cuéntanos el caso](/contacto). Y si te interesa el detalle de cómo trabajamos, está en [páginas web](/servicios/paginas-web).

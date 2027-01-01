@@ -20,7 +20,7 @@ Un producto mínimo viable es **la versión más pequeña que ya resuelve el pro
 
 La analogía que mejor lo explica: si el problema es desplazarse, un MVP no es la rueda de un coche. Es un patinete. Feo, limitado, incómodo, pero **te lleva de A a B**. La rueda sola no vale para nada por muy bien hecha que esté.
 
-Aplicado a software: si estás construyendo una app de reservas, el MVP no es "la pantalla de reservas sin el pago". Es el ciclo completo —buscar, elegir, reservar, recibir confirmación— aunque sea para un solo tipo de negocio, sin filtros avanzados y con un panel de administración feo.
+Aplicado a software: si estás construyendo una app de reservas, el MVP no es "la pantalla de reservas sin el pago". Es el ciclo completo (buscar, elegir, reservar, recibir confirmación), aunque sea para un solo tipo de negocio, sin filtros avanzados y con un panel de administración feo.
 
 Un usuario tiene que poder resolver su problema de principio a fin. Si no, no has hecho un MVP: has hecho un trozo.
 
@@ -87,6 +87,6 @@ Reid Hoffman, fundador de LinkedIn, lo dijo mejor que nadie: si no te avergüenz
 
 La fase de descubrimiento existe exactamente para esto. Antes de dar un precio, dedicamos un par de semanas a convertir la idea en un recorrido concreto y a decidir qué entra en la primera versión.
 
-Con frecuencia el resultado es un proyecto más pequeño —y por tanto más barato— que el que venía a pedir el cliente. No es generosidad: es que los proyectos pequeños se terminan y los grandes se atascan.
+Con frecuencia el resultado es un proyecto más pequeño, y por tanto más barato, que el que venía a pedir el cliente. No es generosidad: es que los proyectos pequeños se terminan y los grandes se atascan.
 
 Aplicamos exactamente esto en [Bipsy](/proyectos/bipsy), nuestro producto propio, ya publicado en el App Store y en Google Play, y lo contamos en abierto. Si estás definiendo el alcance de algo, [escríbenos](/contacto) y lo miramos juntos.

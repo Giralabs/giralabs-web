@@ -63,7 +63,7 @@ Si te reconoces en dos o más de estas, la plataforma te va a quedar pequeña, y
 
 Hay una tercera vía que en los últimos años se ha vuelto muy razonable: **usar una plataforma como motor y construir a medida solo la parte visible**.
 
-La plataforma se ocupa de lo aburrido y crítico —catálogo, pagos, impuestos, pedidos, seguridad— y tú construyes la experiencia de compra que quieres encima, sin las limitaciones de sus plantillas.
+La plataforma se ocupa de lo aburrido y crítico (catálogo, pagos, impuestos, pedidos, seguridad) y tú construyes la experiencia de compra que quieres encima, sin las limitaciones de sus plantillas.
 
 Ventajas: la web va muy rápida (que Google mide y tus clientes notan), controlas el diseño por completo, y no reconstruyes lo que ya está resuelto.
 
@@ -88,4 +88,4 @@ Inconveniente: es más caro que una plantilla y necesitas a alguien que lo mante
 
 Y una recomendación general: si no estás seguro, **empieza con plataforma**. Migrar de plataforma a medida cuando el negocio ya funciona es una decisión informada. Empezar a medida sin saber si vas a vender es una apuesta cara.
 
-Si quieres que miremos tu caso concreto antes de decidir, [cuéntanoslo](/contacto). El detalle de cómo abordamos estos proyectos está en [tiendas online](/estudio#servicios).
+Si quieres que miremos tu caso concreto antes de decidir, [cuéntanoslo](/contacto). El detalle de cómo abordamos estos proyectos está en [tiendas online](/servicios/tiendas-online).

@@ -2,7 +2,7 @@
 title: "Integrar IA en una pyme: por dónde empezar sin quemar el presupuesto"
 seoTitle: "Integrar IA en una pyme: por dónde empezar"
 slug: "integrar-ia-en-una-pyme-por-donde-empezar"
-description: "Cómo aplicar inteligencia artificial en una pyme de forma útil: qué casos compensan de verdad, qué cuesta, qué riesgos hay y cómo evitar proyectos que no aportan nada."
+description: "Cómo aplicar inteligencia artificial en una pyme: qué casos compensan de verdad, qué cuesta, qué riesgos tiene y por dónde empezar."
 date: "2026-10-21"
 tags: ["Inteligencia artificial", "Digitalización", "Automatización"]
 readingTime: "9 min"
@@ -88,6 +88,6 @@ Frente a eso, el ahorro es fácil de calcular: horas de trabajo repetitivo por c
 3. **Haz una prueba pequeña**, de unas semanas, con datos reales y usuarios reales.
 4. **Compara.** Si el ahorro es claro, amplía. Si no lo es, párate y prueba otro caso.
 
-Este enfoque —una tarea, medida, ampliar si funciona— es aburrido comparado con "vamos a transformar la empresa con IA", pero es el que deja resultados.
+Este enfoque (una tarea, medida, ampliar si funciona) es aburrido comparado con "vamos a transformar la empresa con IA", pero es el que deja resultados.
 
-Si quieres que miremos qué caso concreto tendría sentido en tu empresa, [cuéntanos cómo trabajáis](/contacto) y lo valoramos sin compromiso. El detalle de cómo abordamos estos proyectos está en [integración de IA](/estudio#servicios).
+Si quieres que miremos qué caso concreto tendría sentido en tu empresa, [cuéntanos cómo trabajáis](/contacto) y lo valoramos sin compromiso. El detalle de cómo abordamos estos proyectos está en [integración de IA](/servicios/integracion-ia).

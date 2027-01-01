@@ -2,7 +2,7 @@
 title: "Siete errores caros al encargar una app móvil (los vemos casi todas las semanas)"
 seoTitle: "Siete errores caros al encargar una app móvil"
 slug: "errores-al-encargar-una-app-movil"
-description: "Los errores más frecuentes al contratar el desarrollo de una aplicación móvil y cómo evitarlos: alcance mal definido, propiedad del código, mantenimiento y validación."
+description: "Los errores más frecuentes al encargar una app móvil y cómo evitarlos: alcance mal definido, propiedad del código, mantenimiento y validación."
 date: "2026-09-17"
 tags: ["Aplicaciones móviles", "Contratación", "Producto"]
 readingTime: "8 min"
@@ -59,7 +59,7 @@ Relacionado con el anterior y fuente inagotable de discusiones. El cliente cree 
 
 Se invierten meses y decenas de miles de euros en una app que nadie ha pedido. Se lanza. No la descarga nadie. Y entonces empieza la conversación sobre marketing, cuando el problema estaba antes.
 
-**Cómo evitarlo:** habla con veinte usuarios potenciales antes de escribir código. No les preguntes si usarían tu app —todo el mundo dice que sí por educación—: pregúntales cómo resuelven hoy ese problema y qué les cuesta. Si nadie tiene el problema, no hay app que lo arregle.
+**Cómo evitarlo:** habla con veinte usuarios potenciales antes de escribir código. No les preguntes si usarían tu app (todo el mundo dice que sí por educación): pregúntales cómo resuelven hoy ese problema y qué les cuesta. Si nadie tiene el problema, no hay app que lo arregle.
 
 Es exactamente lo que hicimos con [Bipsy](/proyectos/bipsy) antes de construir nada: entrevistas con barberías y peluquerías sobre cómo gestionan hoy su agenda.
 
@@ -79,4 +79,4 @@ Si te fijas, seis de los siete no son errores técnicos: son errores de expectat
 
 Por eso insistimos tanto en la fase de descubrimiento antes de dar un precio. No es burocracia: es donde se evitan estos siete.
 
-Si estás a punto de encargar una app y quieres una segunda opinión sobre el planteamiento —no sobre el código—, [escríbenos](/contacto). Y si quieres ver cómo estructuramos estos proyectos, está en [creación de aplicaciones móviles](/estudio#servicios).
+Si estás a punto de encargar una app y quieres una segunda opinión sobre el planteamiento, no sobre el código, [escríbenos](/contacto). Y si quieres ver cómo estructuramos estos proyectos, está en [creación de aplicaciones móviles](/servicios/aplicaciones-moviles).

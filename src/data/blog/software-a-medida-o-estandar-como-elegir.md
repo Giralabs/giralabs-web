@@ -2,7 +2,7 @@
 title: "Software a medida o software estándar: cómo decidir sin arrepentirte a los dos años"
 seoTitle: "Software a medida o estándar: cómo elegir"
 slug: "software-a-medida-o-estandar-como-elegir"
-description: "Criterios prácticos para decidir entre comprar software estándar o desarrollar a medida en tu empresa: costes reales, riesgos de cada opción y señales de que te estás equivocando."
+description: "Software estándar o a medida: costes reales, riesgos de cada opción y señales de que te estás equivocando, para decidir con criterio."
 date: "2026-07-14"
 tags: ["Software a medida", "Digitalización", "Estrategia"]
 readingTime: "8 min"
@@ -20,9 +20,9 @@ Vamos a desarrollarlo, porque ese criterio solo suena bien hasta que hay que apl
 
 Coge el proceso que quieres digitalizar y hazte esta pregunta: *¿lo hacemos distinto que nuestra competencia, y eso nos da alguna ventaja?*
 
-Si la respuesta es no —contabilidad, nóminas, facturación, correo, firma de documentos— **compra software estándar**. No hay ninguna ventaja en tener tu propia forma de calcular el IVA. Miles de empresas han pulido esas herramientas durante años y tú no vas a mejorarlas, solo vas a pagar por reinventarlas.
+Si la respuesta es no (contabilidad, nóminas, facturación, correo, firma de documentos), **compra software estándar**. No hay ninguna ventaja en tener tu propia forma de calcular el IVA. Miles de empresas han pulido esas herramientas durante años y tú no vas a mejorarlas, solo vas a pagar por reinventarlas.
 
-Si la respuesta es sí —tu forma particular de planificar rutas, de asignar trabajo a tu equipo, de calcular precios, de coordinarte con tus proveedores— entonces el software estándar te va a obligar a trabajar como trabaja todo el mundo. Y ahí sí, adaptarte a la herramienta significa renunciar precisamente a lo que te diferencia.
+Si la respuesta es sí (tu forma particular de planificar rutas, de asignar trabajo a tu equipo, de calcular precios, de coordinarte con tus proveedores), entonces el software estándar te va a obligar a trabajar como trabaja todo el mundo. Y ahí sí, adaptarte a la herramienta significa renunciar precisamente a lo que te diferencia.
 
 Ese es el eje. Todo lo demás son matices.
 
@@ -75,4 +75,4 @@ Cuando alguien nos llama para un desarrollo a medida, la primera fase no es escr
 
 Perdemos horas de proyecto y ganamos una conversación honesta. A cinco años vista, sale mejor para todos.
 
-Si estás en esa duda ahora mismo, [cuéntanos el caso](/contacto) y lo miramos sin compromiso. Y si quieres ver cómo abordamos estos proyectos, tienes el detalle en [software a medida](/estudio#servicios) y en [digitalización de empresas](/estudio#servicios).
+Si estás en esa duda ahora mismo, [cuéntanos el caso](/contacto) y lo miramos sin compromiso. Y si quieres ver cómo abordamos estos proyectos, tienes el detalle en [software a medida](/servicios/software-a-medida) y en [digitalización de empresas](/servicios/digitalizacion-empresas).

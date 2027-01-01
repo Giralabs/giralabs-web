@@ -2,7 +2,7 @@
 title: "Cómo digitalizar la gestión de citas de una barbería o peluquería sin complicarte la vida"
 seoTitle: "Cómo digitalizar las citas de tu peluquería o barbería"
 slug: "digitalizar-gestion-citas-barberia-peluqueria"
-description: "Guía práctica para dejar el cuaderno y el WhatsApp en la gestión de citas de tu barbería, peluquería o centro de estética: qué opciones hay, qué cuestan y cómo elegir."
+description: "Cómo dejar el cuaderno y el WhatsApp en las citas de tu barbería, peluquería o centro de estética: opciones, precios y cómo elegir."
 date: "2026-08-27"
 tags: ["Digitalización", "Reservas", "Bipsy"]
 readingTime: "8 min"
@@ -54,7 +54,7 @@ Dos cosas que conviene mirar con lupa antes de firmar:
 
 Tiene sentido cuando tu operativa es particular: varios locales, servicios encadenados, cabinas o recursos compartidos, integración con tu TPV o tu facturación. No es la opción por defecto para un salón con dos profesionales, y quien te diga lo contrario te está vendiendo algo que no necesitas.
 
-En [Giralabs](/estudio#servicios) hacemos estos desarrollos, y también decimos que no cuando el caso no lo justifica.
+En [Giralabs](/servicios) hacemos estos desarrollos, y también decimos que no cuando el caso no lo justifica.
 
 
 ## Cómo elegir sin equivocarte

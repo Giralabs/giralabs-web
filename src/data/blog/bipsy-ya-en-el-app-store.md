@@ -1,7 +1,7 @@
 ---
 title: "Bipsy ya está en el App Store"
 slug: "bipsy-ya-en-el-app-store"
-description: "Bipsy y Bipsy Business, nuestras dos apps de reservas para barberías, peluquerías y centros de estética, ya se pueden descargar en iPhone y iPad. Android llega en unas semanas."
+description: "Bipsy y Bipsy Business, nuestras apps de reservas para barberías, peluquerías y centros de estética, ya se pueden descargar en iPhone y iPad."
 date: "2026-11-16"
 tags: ["Bipsy", "Lanzamiento", "Apps móviles"]
 readingTime: "4 min"

@@ -2,7 +2,7 @@
 title: "App nativa, multiplataforma o web app: cuál elegir según tu negocio (y no según la moda)"
 seoTitle: "App nativa, multiplataforma o web app: cuál elegir"
 slug: "app-nativa-multiplataforma-o-web-cual-elegir"
-description: "Diferencias reales entre app nativa, multiplataforma con Flutter y web app progresiva. Qué elegir según presupuesto, tipo de usuario y necesidades técnicas de tu empresa."
+description: "App nativa, multiplataforma con Flutter o web app: en qué se diferencian y cuál elegir según tu presupuesto, tus usuarios y lo que necesitas."
 date: "2026-08-12"
 tags: ["Aplicaciones móviles", "Flutter", "Arquitectura"]
 readingTime: "8 min"
@@ -11,7 +11,7 @@ image: "/img/blog/native_vs_cross.webp"
 
 Casi todas las conversaciones sobre desarrollo móvil empiezan mal: alguien ya ha decidido la tecnología antes de definir el problema. Llega el "quiero una app en Flutter" o el "tiene que ser nativa" sin que nadie haya preguntado quién va a usarla, cada cuánto y para qué.
 
-La elección importa —condiciona coste, plazos y hasta qué funcionalidades vas a poder ofrecer— pero solo tiene sentido después de responder a unas cuantas preguntas de negocio. Vamos por partes.
+La elección importa, porque condiciona coste, plazos y hasta qué funcionalidades vas a poder ofrecer, pero solo tiene sentido después de responder a unas cuantas preguntas de negocio. Vamos por partes.
 
 
 ## Las tres opciones, sin jerga
@@ -89,4 +89,4 @@ No es irreversible, pero es caro. Cambiar de PWA a app suele ser asumible porque
 
 Por eso merece la pena dedicar tiempo a la decisión antes de escribir la primera línea. En nuestros proyectos esa conversación ocurre en la fase de descubrimiento, y a veces termina con nosotros recomendando algo más barato de lo que el cliente venía a pedir.
 
-Si estás en ese punto, [hablemos](/contacto) antes de que la decisión esté tomada. Y si quieres ver el detalle de cómo trabajamos el [desarrollo de aplicaciones móviles](/estudio#servicios), ahí está explicado fase por fase.
+Si estás en ese punto, [hablemos](/contacto) antes de que la decisión esté tomada. Y si quieres ver el detalle de cómo trabajamos el [desarrollo de aplicaciones móviles](/servicios/aplicaciones-moviles), ahí está explicado fase por fase.
