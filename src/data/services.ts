@@ -1,5 +1,5 @@
-// One page per service, at /servicios/<slug>. Prices are market ranges taken
-// from our own blog posts, never a quote: keep both in step.
+// One page per service, at /servicios/<slug>. No figures here: the price
+// depends on each project.
 
 export interface Service {
   slug: string;
@@ -65,7 +65,7 @@ export const SERVICES: Service[] = [
       { t: 'Lanzamiento', b: 'Pruebas, publicación y mejoras con datos reales de uso.' },
     ],
     faq: [
-      { q: '¿Cuánto cuesta desarrollar una app?', a: 'Como referencia del mercado español en 2026, una primera versión bien acotada suele moverse entre 25.000 € y 45.000 €, y un producto completo entre 45.000 € y 90.000 €. Tu precio lo cerramos después de una fase corta de descubrimiento, cuando sabemos qué tiene que hacer.' },
+      { q: '¿Cuánto cuesta desarrollar una app?', a: 'Hacemos apps baratas, pero no hay un precio fijo: depende de lo que tenga que hacer la tuya. Cuéntanos la idea y te damos un presupuesto cerrado, sin compromiso.' },
       { q: '¿Cuánto se tarda?', a: 'Una primera versión suele estar lista en unas 16 semanas, desde el descubrimiento hasta la publicación en las tiendas.' },
       { q: '¿De quién es el código?', a: 'Tuyo, con acceso al repositorio. También recomendamos que las cuentas de Apple y Google estén a nombre de tu empresa.' },
       { q: '¿Y después de publicarla?', a: 'iOS y Android cambian cada año, así que una app necesita mantenimiento. Lo contamos desde el primer presupuesto para que decidas con todos los números delante.' },
@@ -106,7 +106,7 @@ export const SERVICES: Service[] = [
       { t: 'Publicación', b: 'La ponemos en marcha y revisamos que Google la lea bien.' },
     ],
     faq: [
-      { q: '¿Cuánto cuesta una página web para una empresa?', a: 'Como referencia del mercado, una web corporativa con diseño propio suele estar entre 2.500 € y 6.000 €, y entre 6.000 € y 15.000 € si incluye funciones como reservas o área de clientes. El presupuesto exacto depende de lo que necesites.' },
+      { q: '¿Cuánto cuesta una página web para una empresa?', a: 'Depende de lo que necesites: no es lo mismo una web de cinco páginas que una con reservas o área de clientes. Nos ajustamos a tu presupuesto y te damos un precio cerrado antes de empezar.' },
       { q: '¿Saldré el primero en Google?', a: 'Nadie puede garantizarlo. Lo que sí hacemos es dejar la base técnica bien puesta, que es lo que permite a tus contenidos competir.' },
       { q: '¿Podré cambiar los textos yo?', a: 'Sí, si lo necesitas añadimos un gestor de contenidos. Si casi nunca vas a tocarla, te ahorras esa parte y los cambios los hacemos nosotros.' },
       { q: '¿Trabajáis con WordPress?', a: 'Preferimos tecnologías como Astro o Angular: cargan más rápido y necesitan menos mantenimiento que una web llena de plugins.' },
@@ -230,7 +230,7 @@ export const SERVICES: Service[] = [
     ],
     faq: [
       { q: '¿Plataforma o tienda a medida?', a: 'Si vendes productos con precio fijo y envío normal, una plataforma. A medida compensa cuando tu operativa es particular. También hay un punto medio: la plataforma como motor y un diseño propio por delante.' },
-      { q: '¿Cuánto cuesta una tienda online?', a: 'Como referencia del mercado, una plataforma cerrada parte de unos 30 o 40 € al mes más el diseño, y un desarrollo a medida serio, de unos 15.000 a 20.000 €.' },
+      { q: '¿Cuánto cuesta una tienda online?', a: 'Depende de cuántos productos tengas y de cómo vendas. Buscamos la opción más económica que te sirva, aunque sea una plataforma ya hecha, y te damos un precio cerrado.' },
       { q: '¿Qué gastos se suelen olvidar?', a: 'Las fotos y los textos de producto, la comisión de la pasarela de pago, los envíos y las devoluciones, y cumplir con la parte legal.' },
       { q: '¿Podéis pasar mi tienda actual a otra?', a: 'Lo estudiamos contigo: productos, clientes, pedidos y redirecciones, para no perder lo que ya tienes en Google.' },
     ],
@@ -270,7 +270,7 @@ export const SERVICES: Service[] = [
       { t: 'Integrar', b: 'Lo conectamos con vuestros programas, con límites de gasto y supervisión.' },
     ],
     faq: [
-      { q: '¿Cuánto cuesta integrar IA en una pyme?', a: 'Hay dos partes: el desarrollo, desde unos pocos miles de euros si la tarea está acotada, y el consumo, que para el volumen de una pyme suele ser de decenas de euros al mes.' },
+      { q: '¿Cuánto cuesta integrar IA en una pyme?', a: 'Depende de la tarea. Hay dos partes: el desarrollo, que presupuestamos cerrado, y el consumo, que se paga por uso. Empezamos por algo pequeño para que veas si te compensa antes de gastar más.' },
       { q: '¿Qué pasa con nuestros datos?', a: 'Antes de empezar miramos dónde se procesan, si se usan para entrenar modelos y qué exige la protección de datos en tu caso.' },
       { q: '¿Y si la IA se equivoca?', a: 'Pasará alguna vez, y lo diseñamos contando con ello: una persona revisa lo dudoso y las respuestas citan su fuente.' },
       { q: '¿Se puede añadir a un programa que ya tenemos?', a: 'Sí, tanto en apps nuevas como en las que ya tienes, siempre que permitan conectarse.' },
