@@ -1,5 +1,6 @@
 // Structured data (schema.org) shared by every page.
-import { SITE, FAQ } from './site';
+import { SITE } from './site';
+import type { Service } from './services';
 
 export const abs = (path: string) => new URL(path, SITE.origin).href;
 const ORG = { '@id': abs('/#organization') };
@@ -23,7 +24,7 @@ export const siteSchema = [
   { '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: SITE.name, inLanguage: 'es', publisher: ORG },
 ];
 
-const SECTIONS: Record<string, string> = { proyectos: 'Proyectos', blog: 'Blog', empleo: 'Empleo' };
+const SECTIONS: Record<string, string> = { proyectos: 'Proyectos', servicios: 'Servicios', blog: 'Blog', empleo: 'Empleo' };
 
 /** Inicio > section > page. Nothing on the home page. */
 export function breadcrumbs(path: string, title: string) {
@@ -39,10 +40,21 @@ export function breadcrumbs(path: string, title: string) {
   }];
 }
 
-export const faqSchema = {
+export const faqSchema = (items: { q: string; a: string }[]) => ({
   '@type': 'FAQPage',
-  mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-};
+  mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+});
+
+export const serviceSchema = (s: Service) => ({
+  '@type': 'Service',
+  '@id': abs(`/servicios/${s.slug}#service`),
+  name: s.h1.join(' '),
+  serviceType: s.title,
+  description: s.seoDescription,
+  url: abs(`/servicios/${s.slug}`),
+  provider: ORG,
+  areaServed: [{ '@type': 'City', name: 'Sevilla' }, { '@type': 'Country', name: 'España' }],
+});
 
 /** One of our projects. `type` is the schema.org type that fits it best. */
 export const projectSchema = (type: string, path: string, data: Record<string, unknown>) => ({

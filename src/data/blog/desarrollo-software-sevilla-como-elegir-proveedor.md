@@ -2,7 +2,7 @@
 title: "Desarrollo de software en Sevilla: cómo elegir proveedor sin llevarte un disgusto"
 seoTitle: "Desarrollo de software en Sevilla: cómo elegir"
 slug: "desarrollo-software-sevilla-como-elegir-proveedor"
-description: "Guía para elegir empresa de desarrollo de software en Sevilla: qué preguntar, cómo comparar presupuestos, señales de alarma y por qué la proximidad todavía importa."
+description: "Cómo elegir empresa de desarrollo de software en Sevilla: qué preguntar, cómo comparar presupuestos y qué señales de alarma vigilar."
 date: "2026-10-27"
 tags: ["Sevilla", "Desarrollo de software", "Contratación"]
 readingTime: "8 min"
@@ -93,4 +93,4 @@ Llévalas escritas. Las respuestas te van a decir más que cualquier presentaci�
 
 La sexta es la que más información da. Quien no ha rechazado nunca nada, acepta cualquier cosa.
 
-Si estás en ese punto y quieres una conversación sin compromiso, [cuéntanos qué tienes entre manos](/contacto). Y si quieres ver antes cómo enfocamos cada tipo de proyecto, están detallados en [nuestros servicios](/estudio#servicios).
+Si estás en ese punto y quieres una conversación sin compromiso, [cuéntanos qué tienes entre manos](/contacto). Y si quieres ver antes cómo enfocamos cada tipo de proyecto, están detallados en [nuestros servicios](/servicios).

@@ -2,7 +2,7 @@
 title: "Pera Arcade: cómo funciona un juego en el que cada móvil es un mando"
 seoTitle: "Pera Arcade: un juego en el que cada móvil es un mando"
 slug: "pera-arcade-cada-movil-es-un-mando"
-description: "Qué hay detrás de Pera Arcade, los juegos de fiesta que hacemos con Grupo Pera: una pantalla compartida, un código QR y todos los móviles conectados en tiempo real."
+description: "Cómo funciona Pera Arcade, los juegos de fiesta que hacemos con Grupo Pera: una pantalla, un código QR y todos los móviles en tiempo real."
 date: "2026-12-31"
 tags: ["Pera Arcade", "Tiempo real", "Desarrollo de software"]
 readingTime: "5 min"

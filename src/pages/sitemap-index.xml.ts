@@ -3,6 +3,7 @@
 import type { APIRoute } from 'astro';
 import { POSTS } from '../data/posts';
 import { JOBS } from '../data/careers';
+import { SERVICES } from '../data/services';
 import { abs } from '../data/seo';
 
 const HIDDEN = ['/404'];
@@ -15,6 +16,7 @@ const pages = Object.keys(import.meta.glob('./**/*.astro'))
 export const GET: APIRoute = () => {
   const urls = [
     ...pages.map((p) => ({ loc: abs(p), lastmod: p === '/blog' ? POSTS[0].frontmatter.date : undefined })),
+    ...SERVICES.map((s) => ({ loc: abs(`/servicios/${s.slug}`), lastmod: undefined })),
     ...JOBS.filter((j) => j.open).map((j) => ({ loc: abs(`/empleo/${j.slug}`), lastmod: j.datePosted })),
     ...POSTS.map((p) => ({ loc: abs(`/blog/${p.frontmatter.slug}`), lastmod: p.frontmatter.date })),
   ];

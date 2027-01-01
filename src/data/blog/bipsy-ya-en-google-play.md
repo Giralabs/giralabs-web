@@ -1,7 +1,7 @@
 ---
 title: "Bipsy ya está en Google Play"
 slug: "bipsy-ya-en-google-play"
-description: "Bipsy y Bipsy Business ya se pueden descargar en Android. Las dos apps de reservas para barberías, peluquerías y centros de estética, ahora en todos los móviles."
+description: "Bipsy y Bipsy Business ya están en Android: nuestras apps de reservas para barberías, peluquerías y centros de estética, en todos los móviles."
 date: "2026-12-31"
 tags: ["Bipsy", "Lanzamiento", "Android"]
 readingTime: "3 min"

@@ -6,6 +6,7 @@ import Services from '../components/Services.astro';
 import BipsyStage from '../components/BipsyStage.astro';
 import ProjectCover from '../components/ProjectCover.astro';
 import { FAQ } from '../data/site';
+import Faq from '../components/Faq.astro';
 import { faqSchema } from '../data/seo';
 
 const LINE1 = 'Apps que la gente';
@@ -15,7 +16,7 @@ const LINE2 = 'usa de verdad';
 <Base
   page="home"
   title="Desarrollo de apps, webs y software en Sevilla | Giralabs"
-  schema={[faqSchema]}
+  schema={[faqSchema(FAQ)]}
   description="Giralabs es un estudio de Sevilla que diseña y programa apps para iOS y Android, páginas web y software a medida que la gente usa de verdad."
 >
   <!-- ================= HERO ================= -->
@@ -130,19 +131,11 @@ const LINE2 = 'usa de verdad';
     </section>
 
     <!-- FAQ -->
-    <section class="section faqs wrap" aria-labelledby="fq-title">
-      <div class="faqs__head">
+    <section class="section home-faq wrap" aria-labelledby="fq-title">
+      <Faq items={FAQ}>
         <h2 id="fq-title" class="h2" data-split>Preguntas <span class="serif">frecuentes</span></h2>
         <p class="body-l" data-fade>Lo que suelen preguntarnos antes de empezar. Si te queda alguna duda, <a class="u-link" href="/contacto">escríbenos</a>.</p>
-      </div>
-      <div class="faq">
-        {FAQ.map((f, i) => (
-          <details class="faq__item" data-fade data-delay={String(i * 0.05)}>
-            <summary><span>{f.q}</span><i aria-hidden="true"></i></summary>
-            <div class="faq__a"><p>{f.a}</p></div>
-          </details>
-        ))}
-      </div>
+      </Faq>
     </section>
 
     <Footer />
@@ -486,97 +479,8 @@ const LINE2 = 'usa de verdad';
   }
 
   /* ---------------- FAQ ---------------- */
-  .faqs {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-    gap: clamp(2rem, 5vw, 5rem);
+
+  .home-faq {
     padding-top: 0;
-  }
-  .faqs__head {
-    display: grid;
-    align-content: start;
-    gap: 1.2rem;
-  }
-  .faqs__head .body-l {
-    max-width: 26rem;
-  }
-  .faq__item {
-    border-top: 1px solid var(--line);
-  }
-  .faq__item:last-child {
-    border-bottom: 1px solid var(--line);
-  }
-  .faq summary {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.4rem 0;
-    cursor: pointer;
-    list-style: none;
-    font-size: clamp(1.1rem, 1.6vw, 1.45rem);
-    letter-spacing: -0.03em;
-    transition: padding 0.5s var(--ease);
-  }
-  .faq summary:hover {
-    padding-left: 0.5rem;
-  }
-  .faq summary::-webkit-details-marker {
-    display: none;
-  }
-  .faq summary i {
-    position: relative;
-    flex: none;
-    width: 2.2rem;
-    height: 2.2rem;
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 1px var(--line);
-    transition: background 0.4s, transform 0.6s var(--ease);
-  }
-  .faq summary i::before,
-  .faq summary i::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 10px;
-    height: 1.5px;
-    margin: -0.75px 0 0 -5px;
-    background: currentColor;
-    transition: transform 0.5s var(--ease);
-  }
-  .faq summary i::after {
-    transform: rotate(90deg);
-  }
-  .faq__item[open] summary i {
-    background: var(--ink);
-    color: var(--white);
-    transform: rotate(180deg);
-  }
-  .faq__item[open] summary i::after {
-    transform: rotate(0deg);
-  }
-  .faq__item {
-    interpolate-size: allow-keywords;
-  }
-  .faq__item::details-content {
-    block-size: 0;
-    overflow: clip;
-    opacity: 0;
-    transition: block-size 0.5s var(--ease), opacity 0.35s, content-visibility 0.5s allow-discrete;
-  }
-  .faq__item[open]::details-content {
-    block-size: auto;
-    opacity: 1;
-  }
-  .faq__a p {
-    margin: 0 0 1.6rem;
-    max-width: 62ch;
-    color: var(--ink-2);
-  }
-  @media (max-width: 900px) {
-    .faqs {
-      grid-template-columns: 1fr;
-    }
   }
 </style>

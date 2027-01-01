@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import Footer from '../../components/Footer.astro';
+import Services from '../../components/Services.astro';
+---
+
+<Base
+  page="service"
+  title="Servicios"
+  seoTitle="Servicios de desarrollo de software en Sevilla"
+  description="Apps móviles, páginas web, software a medida, digitalización, tiendas online e inteligencia artificial. Todo lo que hace Giralabs, desde Sevilla."
+>
+  <section class="sx wrap" aria-labelledby="sx-title">
+    <h1 id="sx-title" class="display" data-split data-stagger="0.06">Lo que <span class="serif">hacemos</span></h1>
+    <p class="lead" data-fade data-delay="0.3">Seis formas de ayudarte, y un mismo equipo de principio a fin. Elige una y te contamos cómo la hacemos, cuándo te conviene y cuándo no.</p>
+  </section>
+  <div class="sx-list"><Services heading="h2" /></div>
+  <Footer />
+</Base>
+
+<style>
+  .sx {
+    display: grid;
+    gap: 2rem;
+    padding-top: calc(var(--header-h) + 3rem);
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .sx-list { padding-bottom: clamp(4rem, 9vw, 8rem); }
+  .sx h1 { margin: 0; }
+  .sx .lead { max-width: 34ch; margin: 0; }
+</style>
