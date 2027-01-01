@@ -1,6 +1,10 @@
 ---
 import Arrow from './Arrow.astro';
-import { SERVICES } from '../data/site';
+import { SERVICES } from '../data/services';
+
+/** Heading level of each name: h2 when the list comes right after the page title. */
+interface Props { heading?: 'h2' | 'h3' }
+const { heading: Heading = 'h3' } = Astro.props;
 
 /* Each title is split into letters at build time so that hovering a row rolls
    them up one after another. The visible text stays in aria-label. */
@@ -11,9 +15,9 @@ const chars = (s: string) => Array.from(s);
   <ul class="svx__list" role="list">
     {SERVICES.map((s, i) => (
       <li class="svx__item" data-svx-item={i} data-fade data-delay={String(i * 0.06)}>
-        <a class="svx__row wrap" href="/contacto" data-cursor="Hablemos">
+        <a class="svx__row wrap" href={`/servicios/${s.slug}`} data-cursor="Ver servicio">
           <span class="svx__n">{s.n}</span>
-          <h3 class="svx__t" aria-label={s.title}>
+          <Heading class="svx__t" aria-label={s.title}>
             {chars(s.title).map((c, k) =>
               c === ' ' ? (
                 <span class="svx__sp" aria-hidden="true"> </span>
@@ -21,7 +25,7 @@ const chars = (s: string) => Array.from(s);
                 <span class="svx__ch" style={`--k:${k}`} aria-hidden="true"><span>{c}</span><span>{c}</span></span>
               ),
             )}
-          </h3>
+          </Heading>
           <p class="svx__d">{s.desc}</p>
           <span class="svx__tag">{s.tag}</span>
           <span class="svx__go" aria-hidden="true"><Arrow dir="ne" /></span>

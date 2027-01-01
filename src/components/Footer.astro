@@ -1,6 +1,7 @@
 ---
 import Arrow from './Arrow.astro';
 import { SITE, NAV } from '../data/site';
+import { SERVICES } from '../data/services';
 interface Props { cta?: boolean }
 const { cta = true } = Astro.props;
 const letters = (s: string) => [...s].map((c) => (c === ' ' ? '\u00a0' : c));
@@ -39,6 +40,10 @@ const letters = (s: string) => [...s].map((c) => (c === ' ' ? '\u00a0' : c));
         <p class="eyebrow muted">Navegación</p>
         {NAV.map((n) => <a class="u-link" href={n.href}>{n.label}</a>)}
         <a class="u-link" href="/empleo">Trabaja con nosotros</a>
+      </div>
+      <div class="footer__col">
+        <p class="eyebrow muted">Servicios</p>
+        {SERVICES.map((s) => <a class="u-link" href={`/servicios/${s.slug}`}>{s.title}</a>)}
       </div>
       <div class="footer__col">
         <p class="eyebrow muted">Contacto</p>
@@ -284,7 +289,7 @@ const letters = (s: string) => [...s].map((c) => (c === ' ' ? '\u00a0' : c));
   }
   .footer__cols {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 2rem;
   }
   .footer__col {

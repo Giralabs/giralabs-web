@@ -18,14 +18,14 @@ npm run preview
 
 ## Structure
 
-- `src/pages` — routes: home, projects (Bipsy, Pera Arcade, Fitmingo, Daniel Rayo), studio, blog, careers, contact and the legal pages.
+- `src/pages` — routes: home, projects (Bipsy, Pera Arcade, Fitmingo, Daniel Rayo), services, studio, blog, careers, contact and the legal pages.
 - `src/components` — shared pieces such as the services list, the Bipsy stage and the footer.
 - `src/scripts` — the WebGL scene (`scene.ts`), page interactions (`main.ts`) and ambient sound.
-- `src/data` — site copy, navigation, FAQ, legal texts, job offers (`careers.ts`) and the blog posts (`src/data/blog/*.md`).
+- `src/data` — site copy, navigation, FAQ, services (`services.ts`), legal texts, job offers (`careers.ts`) and the blog posts (`src/data/blog/*.md`).
 - `public/img` — images and the project cover video.
 
-Old URLs from the previous site (`/servicios`, `/servicio/*`, `/nosotros`, `/proyecto/bipsy`, …)
-are redirected in `astro.config.mjs`.
+Old URLs from the previous site (`/servicio/*`, `/nosotros`, `/proyecto/bipsy`, …)
+are redirected in `vercel.json`.
 
 The contact form posts to Formspree (`SITE.formAction` in `src/data/site.ts`).
 
