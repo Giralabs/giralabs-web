@@ -12,6 +12,12 @@ export const SITE = {
   ],
 };
 
+// Careers are hidden, not deleted. To bring them back: set this to true, rename
+// src/pages/_empleo to src/pages/empleo, remove the two /empleo redirects from
+// vercel.json (pointing the old addresses back at /empleo), and say in the
+// privacy policy what happens with the applications.
+export const HIRING = false;
+
 export const NAV = [
   { n: '01', label: 'Inicio', href: '/' },
   { n: '02', label: 'Proyectos', href: '/proyectos' },

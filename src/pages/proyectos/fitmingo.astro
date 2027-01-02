@@ -150,7 +150,8 @@ const schema = projectSchema('CreativeWork', '/proyectos/fitmingo', {
           </div>
         </li>
       ))}
-      <li class="coach coach--prize" data-fade>
+      <li class="coach coach--prize" style="--c:#ff2e93" data-fade>
+        <img src="/img/projects/fitmingo/cono.svg" alt="Un personaje de Fitmingo con un cono de tráfico en la cabeza" width="114" height="114" loading="lazy" />
         <div class="coach__body">
           <h3>Y un cono de tráfico</h3>
           <p>Cada campaña tiene seis misiones. Se ganan ropa, cadenas y fondos para tu personaje. No se compran.</p>
@@ -315,7 +316,7 @@ const schema = projectSchema('CreativeWork', '/proyectos/fitmingo', {
   .coach h3 { margin: 0; font-size: 1.25rem; font-weight: 550; letter-spacing: -0.03em; }
   .coach span { font-size: 0.85rem; color: rgba(255, 255, 255, 0.65); }
   .coach p { margin: 0.5rem 0 0; font-size: 0.95rem; line-height: 1.4; }
-  .coach--prize { justify-content: flex-end; background: #ff2e93; color: #15101c; }
+  .coach--prize { background: #ff2e93; color: #15101c; }
   .coach--prize h3 { font-size: clamp(1.5rem, 2.3vw, 2.2rem); line-height: 1; }
   @media (max-width: 1080px) { .team__grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 480px) {

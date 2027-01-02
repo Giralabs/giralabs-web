@@ -4,8 +4,9 @@ import Footer from '../components/Footer.astro';
 import Services from '../components/Services.astro';
 import Arrow from '../components/Arrow.astro';
 import { JOBS } from '../data/careers';
+import { HIRING } from '../data/site';
 
-const openJobs = JOBS.filter((j) => j.open);
+const openJobs = HIRING ? JOBS.filter((j) => j.open) : [];
 
 const VALUES = [
   { title: 'Código bien hecho', body: 'Código limpio y fácil de mantener. Cuidamos que todo vaya rápido y nos tomamos la seguridad en serio desde el primer día.' },
