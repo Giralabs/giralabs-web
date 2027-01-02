@@ -43,6 +43,13 @@ const ROADMAP = [
   { phase: 'Mejora continua', state: 'active', label: 'En marcha', body: 'Nuevas versiones con lo que nos piden los salones y sus clientes.' },
 ];
 
+const POSES = [
+  { img: 'bip-hello', w: 515, label: 'Saluda', alt: 'Bip saludando con la mano' },
+  { img: 'bip-laughing', w: 439, label: 'Se ríe', alt: 'Bip riendo' },
+  { img: 'bip-pockets', w: 477, label: 'Espera', alt: 'Bip con las manos en los bolsillos' },
+  { img: 'bip-recool', w: 434, label: 'Piensa', alt: 'Bip pensando, con la mano en la barbilla' },
+];
+
 const schema = projectSchema('MobileApplication', '/proyectos/bipsy', {
   name: 'Bipsy',
   description: 'App para pedir cita en peluquerías, barberías y centros de estética.',
@@ -201,11 +208,16 @@ const schema = projectSchema('MobileApplication', '/proyectos/bipsy', {
           ))}
         </ul>
       </div>
-      <div class="bip__poses" data-bip-poses>
-        <img class="pose pose--1" src="/img/bipsy/bip_hello_animated.webp" alt="Bip saludando" loading="lazy" />
-        <img class="pose pose--2" src="/img/bipsy/bip-laughing.webp" alt="Bip riendo" loading="lazy" />
-        <img class="pose pose--3" src="/img/bipsy/bip-pockets.webp" alt="Bip con las manos en los bolsillos" loading="lazy" />
-        <img class="pose pose--4" src="/img/bipsy/bip-recool.webp" alt="Bip relajado" loading="lazy" />
+      <div class="bip__show" data-bip-poses>
+        <div class="bip__stage">
+          <span class="bip__floor" aria-hidden="true"></span>
+          {POSES.map((p, i) => (
+            <img class:list={['pose', i === 0 && 'is-on']} src={`/img/bipsy/${p.img}.webp`} alt={p.alt} width={p.w} height="900" loading="lazy" data-pose aria-hidden={i === 0 ? undefined : 'true'} />
+          ))}
+        </div>
+        <div class="bip__picks" role="group" aria-label="Gestos de Bip">
+          {POSES.map((p, i) => <button class="bip__pick" type="button" data-pick aria-pressed={i === 0 ? 'true' : 'false'}>{p.label}</button>)}
+        </div>
       </div>
     </div>
   </section>
@@ -263,27 +275,48 @@ const schema = projectSchema('MobileApplication', '/proyectos/bipsy', {
 </Base>
 
 <script>
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
   import { onEnter, reducedMotion } from '../../scripts/state';
   import { pinScreens } from '../../scripts/screens';
-  gsap.registerPlugin(ScrollTrigger);
 
   onEnter(() => {
     pinScreens();
 
-    // Bip poses fan out on scroll
-    if (!reducedMotion) {
-      gsap.from('.pose', {
-        y: 120,
-        rotate: (i: number) => [-14, 8, -6, 12][i],
-        opacity: 0,
-        stagger: 0.12,
-        duration: 1.4,
-        ease: 'expo.out',
-        scrollTrigger: { trigger: '[data-bip-poses]', start: 'top 75%', once: true },
+    // One Bip that changes its expression: on its own while it is on screen,
+    // until the visitor picks one
+    const show = document.querySelector<HTMLElement>('[data-bip-poses]')!;
+    const poses = show.querySelectorAll<HTMLImageElement>('[data-pose]');
+    const picks = show.querySelectorAll<HTMLButtonElement>('[data-pick]');
+    let current = 0;
+    let timer = 0;
+    let picked = reducedMotion;
+    const go = async (n: number) => {
+      current = n;
+      // swap only once the next picture is ready to paint, or he blinks out
+      poses[n].loading = 'eager';
+      await poses[n].decode().catch(() => {});
+      if (current !== n) return;
+      poses.forEach((p, i) => {
+        p.classList.toggle('is-on', i === n);
+        if (i === n) p.removeAttribute('aria-hidden');
+        else p.setAttribute('aria-hidden', 'true');
       });
-    }
+      picks.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+    };
+    picks.forEach((b, i) =>
+      b.addEventListener('click', () => {
+        picked = true;
+        clearInterval(timer);
+        go(i);
+      }),
+    );
+    new IntersectionObserver(
+      ([e]) => {
+        clearInterval(timer);
+        if (e.isIntersecting) poses.forEach((p) => (p.loading = 'eager'));
+        if (e.isIntersecting && !picked) timer = window.setInterval(() => go((current + 1) % poses.length), 2800);
+      },
+      { threshold: 0.4 },
+    ).observe(show);
   });
 </script>
 
@@ -446,31 +479,92 @@ const schema = projectSchema('MobileApplication', '/proyectos/bipsy', {
     margin: 0;
     color: rgba(24, 38, 33, 0.72);
   }
-  .bip__poses {
+  .bip__show {
+    display: grid;
+    justify-items: center;
+    gap: 1.6rem;
+  }
+  .bip__stage {
     position: relative;
-    height: min(70vh, 640px);
+    width: 100%;
+    height: min(74vh, 46vw, 680px);
+  }
+  /* light behind him and the shadow he stands on */
+  .bip__stage::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 4%;
+    height: 88%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0));
+    transform: translateX(-50%);
+  }
+  .bip__floor {
+    position: absolute;
+    left: 50%;
+    bottom: -1.5%;
+    width: min(46%, 17rem);
+    height: 6%;
+    border-radius: 50%;
+    background: rgba(24, 60, 45, 0.28);
+    filter: blur(10px);
+    transform: translateX(-50%);
   }
   .pose {
     position: absolute;
+    left: 50%;
     bottom: 0;
     width: auto;
-    height: 72%;
-    filter: drop-shadow(0 30px 30px rgba(24, 60, 45, 0.25));
-    transition: transform 0.9s var(--ease);
+    height: 100%;
+    max-width: none;
+    opacity: 0;
+    transform: translateX(-50%) scale(1.05, 0.93);
+    transform-origin: 50% 100%;
+    transition: opacity 0.18s linear;
   }
-  .pose--1 { left: 0; height: 80%; z-index: 2; }
-  .pose--2 { left: 24%; bottom: 12%; height: 60%; z-index: 1; }
-  .pose--3 { left: 48%; height: 76%; z-index: 3; }
-  .pose--4 { right: 0; bottom: 8%; height: 62%; z-index: 1; }
-  .pose:hover {
-    transform: translateY(-6%) rotate(-4deg) scale(1.04);
+  .pose.is-on {
+    opacity: 1;
+    transform: translateX(-50%);
+    animation: poseIn 0.6s var(--ease);
+  }
+  @keyframes poseIn {
+    0% { transform: translateX(-50%) scale(1.05, 0.93); }
+    45% { transform: translateX(-50%) scale(0.98, 1.03); }
+    100% { transform: translateX(-50%); }
+  }
+  .bip__picks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+  .bip__pick {
+    padding: 0.6rem 1.1rem;
+    border-radius: 99px;
+    box-shadow: inset 0 0 0 1px rgba(24, 38, 33, 0.25);
+    color: #182621;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+  }
+  .bip__pick[aria-pressed='true'] {
+    background: #182621;
+    color: #dff1e7;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pose.is-on { animation: none; }
   }
   @media (max-width: 860px) {
     .bip__inner {
       grid-template-columns: 1fr;
     }
-    .bip__poses {
-      height: 90vw;
+    .bip__inner {
+      row-gap: 3rem;
+    }
+    .bip__stage {
+      height: min(110vw, 62vh);
     }
   }
 </style>
