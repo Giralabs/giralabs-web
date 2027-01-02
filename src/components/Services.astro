@@ -56,23 +56,14 @@ const chars = (s: string) => Array.from(s);
           <div class="vis-browser__page"><img src="/img/bipsy/bipsy-es.webp" alt="" loading="lazy" /></div>
         </div>
       </div>
-      <!-- 03 Software -->
+      <!-- 03 Software: the schedule and the team of Bipsy Business -->
       <div class="vis vis--soft">
-        <div class="vis-dash">
-          <div class="vis-dash__kpi"><span>Pedidos hoy</span><b>128</b></div>
-          <svg class="vis-dash__line" viewBox="0 0 200 70" preserveAspectRatio="none"><path d="M0 60 C 25 55, 35 30, 60 36 S 100 58, 120 30 S 165 12, 200 8" /></svg>
-          <div class="vis-dash__bars"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:70%"></i><i style="--h:95%"></i></div>
-        </div>
+        <div class="vis-phone"><div class="vis-phone__screen"><img src="/img/bipsy/business-agenda-hoy.webp" alt="" loading="lazy" /></div></div>
+        <div class="vis-phone"><div class="vis-phone__screen"><img src="/img/bipsy/business-equipo.webp" alt="" loading="lazy" /></div></div>
       </div>
-      <!-- 04 Digitalización -->
-      <div class="vis vis--flow">
-        <div class="vis-flow">
-          <span class="vis-node">Papel</span>
-          <span class="vis-node">Excel suelto</span>
-          <span class="vis-node vis-node--on">Tu panel</span>
-          <svg viewBox="0 0 300 120" preserveAspectRatio="none"><path id="flowpath" d="M40 60 C 90 10, 120 10, 150 60 S 220 110, 260 60" /></svg>
-          <i class="vis-flow__dot"></i><i class="vis-flow__dot" style="animation-delay:-1.2s"></i><i class="vis-flow__dot" style="animation-delay:-2.4s"></i>
-        </div>
+      <!-- 04 Digitalización: a client record of Bipsy Business, instead of a paper card -->
+      <div class="vis vis--record">
+        <div class="vis-record"><img src="/img/bipsy/business-cliente-detail.webp" alt="" loading="lazy" /></div>
       </div>
       <!-- 05 Tiendas -->
       <div class="vis vis--shop">
@@ -126,6 +117,13 @@ const chars = (s: string) => Array.from(s);
       if (active || performance.now() < restAt) wake();
     };
 
+    // Lazy pictures further down the strip would only start loading once their
+    // row is hovered, and the card would show up empty: fetch them all on entry.
+    root.addEventListener(
+      'pointerenter',
+      () => strip.querySelectorAll('img').forEach((img) => (img.loading = 'eager')),
+      { once: true },
+    );
     root.addEventListener('pointermove', (e) => {
       tx = e.clientX;
       ty = e.clientY;
@@ -215,13 +213,16 @@ const chars = (s: string) => Array.from(s);
   }
   .svx__ch {
     display: inline-block;
-    height: 1.12em;
+    /* taller than the line, so the tail of a g or a p is not cut */
+    height: 1.36em;
+    margin-block: -0.12em;
+    line-height: 1.36;
     overflow: hidden;
     vertical-align: top;
   }
   .svx__ch > span {
     display: block;
-    height: 1.12em;
+    height: 1.36em;
     transition: transform 0.7s var(--ease);
     transition-delay: calc(var(--k) * 16ms);
   }
@@ -430,138 +431,49 @@ const chars = (s: string) => Array.from(s);
     0%, 15% { object-position: 50% 0%; }
     85%, 100% { object-position: 50% 100%; }
   }
-  @keyframes pop {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.08); }
-  }
 
   /* 03 software */
   .vis--soft {
-    background: #1c1815;
+    grid-template-columns: 40% 40%;
+    justify-content: center;
+    gap: 5%;
+    background: radial-gradient(70% 80% at 75% 15%, #3f7a5e, transparent 70%), #16231d;
   }
-  .vis-dash {
-    position: relative;
-    width: 84%;
-    height: 72%;
-    padding: 1rem;
-    border-radius: 12px;
-    background: #27221e;
-    color: #fffaf6;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  .vis--soft .vis-phone {
+    width: 100%;
+    transform: none;
+    animation: phoneDrift 7s var(--ease-io) infinite alternate;
   }
-  .vis-dash__kpi {
-    display: grid;
-    font-size: 0.62rem;
-    color: rgba(255, 250, 246, 0.6);
-  }
-  .vis-dash__kpi b {
-    font-size: 1.6rem;
-    font-weight: 500;
-    color: #fffaf6;
-    letter-spacing: -0.04em;
-  }
-  .vis-dash__line {
-    position: absolute;
-    top: 0.9rem;
-    right: 1rem;
-    width: 55%;
-    height: 35%;
-  }
-  .vis-dash__line path {
-    fill: none;
-    stroke: var(--apricot);
-    stroke-width: 2.5;
-    stroke-dasharray: 320;
-    animation: draw 3.4s var(--ease) infinite;
-  }
-  @keyframes draw {
-    0% { stroke-dashoffset: 320; }
-    60%, 100% { stroke-dashoffset: 0; }
-  }
-  .vis-dash__bars {
-    position: absolute;
-    left: 1rem;
-    right: 1rem;
-    bottom: 1rem;
-    height: 42%;
-    display: flex;
-    align-items: flex-end;
-    gap: 6%;
-  }
-  .vis-dash__bars i {
-    flex: 1;
-    height: var(--h);
-    border-radius: 4px 4px 0 0;
-    background: linear-gradient(#ffc08a, #ff9f6b);
-    transform-origin: bottom;
-    animation: grow 3.4s var(--ease) infinite;
-  }
-  .vis-dash__bars i:nth-child(2) { animation-delay: 0.08s; }
-  .vis-dash__bars i:nth-child(3) { animation-delay: 0.16s; }
-  .vis-dash__bars i:nth-child(4) { animation-delay: 0.24s; }
-  .vis-dash__bars i:nth-child(5) { animation-delay: 0.32s; }
-  .vis-dash__bars i:nth-child(6) { animation-delay: 0.4s; }
-  @keyframes grow {
-    0% { transform: scaleY(0.05); }
-    45%, 100% { transform: scaleY(1); }
+  .vis--soft .vis-phone:nth-child(2) { animation-direction: alternate-reverse; }
+  .vis--soft .vis-phone__screen img { animation: none; }
+  @keyframes phoneDrift {
+    from { transform: translateY(22%); }
+    to { transform: translateY(6%); }
   }
 
-  /* 04 flow */
-  .vis--flow {
+  /* 04 client record */
+  .vis--record {
     background: linear-gradient(160deg, #e8e1f6, #f7e6da);
   }
-  .vis-flow {
-    position: relative;
-    width: 88%;
-    height: 60%;
+  .vis-record {
+    align-self: end;
+    width: 76%;
+    height: 88%;
+    overflow: hidden;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 20px 40px -20px rgba(60, 30, 60, 0.5);
   }
-  .vis-flow svg {
-    position: absolute;
-    inset: 0;
+  .vis-record img {
+    display: block;
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    animation: recordScroll 9s var(--ease-io) infinite alternate;
   }
-  .vis-flow path {
-    fill: none;
-    stroke: rgba(28, 24, 21, 0.25);
-    stroke-width: 1.5;
-    stroke-dasharray: 4 5;
-  }
-  .vis-node {
-    position: absolute;
-    z-index: 1;
-    padding: 0.45rem 0.7rem;
-    border-radius: 99px;
-    background: #fff;
-    font-size: 0.7rem;
-    font-weight: 500;
-    transform: translate(-50%, -50%);
-    box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.3);
-  }
-  .vis-node:nth-child(1) { left: 13%; top: 50%; }
-  .vis-node:nth-child(2) { left: 50%; top: 50%; }
-  .vis-node:nth-child(3) { left: 87%; top: 50%; }
-  .vis-node--on {
-    background: var(--ink);
-    color: var(--white);
-    animation: pop 1.8s var(--ease) infinite;
-  }
-  .vis-flow__dot {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 9px;
-    height: 9px;
-    margin: -4.5px 0 0 -4.5px;
-    border-radius: 50%;
-    background: var(--apricot);
-    box-shadow: 0 0 0 4px rgba(255, 159, 107, 0.25);
-    offset-path: path('M40 60 C 90 10, 120 10, 150 60 S 220 110, 260 60');
-    animation: travel 3.6s linear infinite;
-  }
-  @keyframes travel {
-    from { offset-distance: 0%; }
-    to { offset-distance: 100%; }
+  /* starts under the status bar of the phone */
+  @keyframes recordScroll {
+    0%, 15% { object-position: 50% 10%; }
+    85%, 100% { object-position: 50% 92%; }
   }
 
   /* 05 shop */
