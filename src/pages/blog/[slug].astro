@@ -22,22 +22,23 @@ const CAROUSEL = m.carousel === 'bipsy-launch' ? [1, 2, 3, 4, 5].map((n) => `/im
   <div class="progress" aria-hidden="true"><i data-progress></i></div>
 
   <article class="art">
-    <header class="art__head wrap">
-      <a class="art__back u-link" href="/blog" data-fade>← Blog</a>
-      <p class="art__meta" data-fade data-delay="0.1">
-        {m.tags?.map((t) => <span class="art__tag">{t}</span>)}
-      </p>
-      <h1 class="art__title" data-split data-stagger="0.03">{m.title}</h1>
-      <p class="art__sub" data-fade data-delay="0.3">
-        <time datetime={m.date}>{fmtDate(m.date)}</time><span>·</span><span>{m.readingTime} de lectura</span><span>·</span><span>Giralabs</span>
-      </p>
+    <header class:list={['art__head wrap', m.image && 'art__head--cover']}>
+      <div class="art__intro">
+        <a class="art__back u-link" href="/blog" data-fade>← Blog</a>
+        <p class="art__meta" data-fade data-delay="0.1">
+          {m.tags?.map((t) => <span class="art__tag">{t}</span>)}
+        </p>
+        <h1 class="art__title" data-split data-stagger="0.03">{m.title}</h1>
+        <p class="art__sub" data-fade data-delay="0.3">
+          <time datetime={m.date}>{fmtDate(m.date)}</time><span>·</span><span>{m.readingTime} de lectura</span><span>·</span><span>Giralabs</span>
+        </p>
+      </div>
+      {m.image && (
+        <figure class="art__cover" data-fade data-delay="0.15">
+          <img src={m.image} alt="" width="1200" height="800" fetchpriority="high" />
+        </figure>
+      )}
     </header>
-
-    {m.image && (
-      <figure class="art__cover wrap" data-clip>
-        <img src={m.image} alt="" width="1600" height="900" data-parallax="0.05" />
-      </figure>
-    )}
 
     <div class="art__body wrap">
       <aside class="art__aside" aria-label="Resumen">
@@ -106,8 +107,14 @@ const CAROUSEL = m.carousel === 'bipsy-launch' ? [1, 2, 3, 4, 5].map((n) => `/im
     transform-origin: left;
   }
   .art__head {
-    padding-top: calc(var(--header-h) + 2.5rem);
-    max-width: 78rem;
+    padding-top: calc(var(--header-h) + 2rem);
+  }
+  /* The photo sits next to the title, so the text starts on the first screen */
+  .art__head--cover {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: end;
+    gap: clamp(1.5rem, 4vw, 4rem);
   }
   .art__back {
     font-size: 0.85rem;
@@ -117,7 +124,7 @@ const CAROUSEL = m.carousel === 'bipsy-launch' ? [1, 2, 3, 4, 5].map((n) => `/im
     display: flex;
     flex-wrap: wrap;
     gap: 0.35rem;
-    margin: 2rem 0 1.2rem;
+    margin: 1.4rem 0 1.1rem;
   }
   .art__tag {
     padding: 0.3rem 0.75rem;
@@ -132,8 +139,8 @@ const CAROUSEL = m.carousel === 'bipsy-launch' ? [1, 2, 3, 4, 5].map((n) => `/im
   }
   .art__title {
     margin: 0;
-    max-width: 18ch;
-    font-size: clamp(2.4rem, 6vw, 5.8rem);
+    max-width: 20ch;
+    font-size: clamp(2.2rem, 4.5vw, 4.6rem);
     line-height: 0.98;
     letter-spacing: -0.055em;
     font-weight: 450;
@@ -147,23 +154,22 @@ const CAROUSEL = m.carousel === 'bipsy-launch' ? [1, 2, 3, 4, 5].map((n) => `/im
     color: var(--ink-2);
   }
   .art__cover {
-    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    margin: 0;
   }
   .art__cover img {
+    display: block;
     width: 100%;
-    aspect-ratio: 16 / 8;
+    height: auto;
+    aspect-ratio: 3 / 2;
     object-fit: cover;
     border-radius: 22px;
-  }
-  [data-clip].art__cover {
-    clip-path: none;
   }
 
   .art__body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
     gap: clamp(2rem, 6vw, 6rem);
-    padding-top: clamp(3rem, 6vw, 5rem);
+    padding-top: clamp(2rem, 3.5vw, 3.2rem);
   }
   .art__aside {
     position: sticky;
@@ -327,6 +333,15 @@ const CAROUSEL = m.carousel === 'bipsy-launch' ? [1, 2, 3, 4, 5].map((n) => `/im
   }
 
   @media (max-width: 860px) {
+    .art__cover img {
+      aspect-ratio: 2 / 1;
+      border-radius: 16px;
+    }
+    /* The footer already has this button: here it only pushed the text down */
+    .art__aside .pill {
+      display: none;
+    }
+    .art__head--cover,
     .art__body,
     .more__grid {
       grid-template-columns: 1fr;
