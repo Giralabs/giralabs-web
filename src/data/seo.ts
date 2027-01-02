@@ -10,7 +10,6 @@ export const siteSchema = [
     '@type': 'Organization',
     ...ORG,
     name: SITE.name,
-    legalName: 'Giralabs Estudio de Software S.L.',
     url: abs('/'),
     logo: abs('/apple-touch-icon.png'),
     image: abs('/og-image.png'),

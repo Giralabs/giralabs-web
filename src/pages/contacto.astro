@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
-import { SITE } from '../data/site';
+import { SITE, HIRING } from '../data/site';
 
 const TYPES = ['App móvil', 'Página web', 'Software a medida', 'Tienda online', 'Inteligencia artificial', 'Otra cosa'];
 ---
@@ -34,10 +34,12 @@ const TYPES = ['App móvil', 'Página web', 'Software a medida', 'Tienda online'
           <p class="eyebrow muted">Social</p>
           <p class="ct__p">{SITE.socials.map((s, i) => <>{i > 0 && ' · '}<a class="u-link" href={s.href} target="_blank" rel="noopener">{s.label}</a></>)}</p>
         </div>
-        <div>
-          <p class="eyebrow muted">Empleo</p>
-          <p class="ct__p"><a class="u-link" href="/empleo">Trabaja con nosotros</a></p>
-        </div>
+        {HIRING && (
+          <div>
+            <p class="eyebrow muted">Empleo</p>
+            <p class="ct__p"><a class="u-link" href="/empleo">Trabaja con nosotros</a></p>
+          </div>
+        )}
       </div>
     </div>
 

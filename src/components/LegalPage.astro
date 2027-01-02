@@ -15,6 +15,7 @@ const { doc } = Astro.props;
       <p class="eyebrow muted" data-fade>Legal</p>
       <h1 class="lg__title" data-split>{doc.title}</h1>
       <p class="lead lg__lead" data-fade data-delay="0.2">{doc.lead}</p>
+      {doc.updated && <p class="lg__date" data-fade data-delay="0.25">Actualizado el {doc.updated}</p>}
     </header>
     <div class="lg__body">
       {doc.sections.map((s, i) => (
@@ -22,7 +23,9 @@ const { doc } = Astro.props;
           <span class="lg__n">{String(i + 1).padStart(2, '0')}</span>
           <div>
             <h2 class="lg__h">{s.title}</h2>
-            <p class="lg__p">{s.body}</p>
+            <div class="lg__p">
+              {s.body.map((b) => (Array.isArray(b) ? <ul>{b.map((x) => <li set:html={x} />)}</ul> : <p set:html={b} />))}
+            </div>
           </div>
         </section>
       ))}
@@ -80,6 +83,14 @@ const { doc } = Astro.props;
     line-height: 1.65;
     color: var(--ink-2);
   }
+  .lg__p > * { margin: 0; }
+  .lg__p > * + * { margin-top: 0.9rem; }
+  .lg__p ul { padding-left: 1.2rem; }
+  .lg__p li + li { margin-top: 0.35rem; }
+  .lg__p li::marker { color: var(--ink-3); }
+  .lg__p :global(a) { color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+  .lg__p :global(code) { font-size: 0.9em; color: var(--ink); }
+  .lg__date { margin: 1.2rem 0 0; font-size: 0.85rem; color: var(--ink-3); }
   @media (max-width: 600px) {
     .lg__sec {
       grid-template-columns: 1fr;

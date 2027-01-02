@@ -1,6 +1,6 @@
 ---
 import Arrow from './Arrow.astro';
-import { SITE, NAV } from '../data/site';
+import { SITE, NAV, HIRING } from '../data/site';
 import { SERVICES } from '../data/services';
 interface Props { cta?: boolean }
 const { cta = true } = Astro.props;
@@ -39,7 +39,7 @@ const letters = (s: string) => [...s].map((c) => (c === ' ' ? '\u00a0' : c));
       <div class="footer__col">
         <p class="eyebrow muted">Navegación</p>
         {NAV.map((n) => <a class="u-link" href={n.href}>{n.label}</a>)}
-        <a class="u-link" href="/empleo">Trabaja con nosotros</a>
+        {HIRING && <a class="u-link" href="/empleo">Trabaja con nosotros</a>}
       </div>
       <div class="footer__col">
         <p class="eyebrow muted">Servicios</p>
@@ -59,6 +59,7 @@ const letters = (s: string) => [...s].map((c) => (c === ' ' ? '\u00a0' : c));
         <p class="eyebrow muted">Legal</p>
         <a class="u-link" href={`${SITE.origin}/legal`}>Aviso legal</a>
         <a class="u-link" href={`${SITE.origin}/privacidad`}>Privacidad</a>
+        <a class="u-link" href={`${SITE.origin}/cookies`}>Cookies</a>
         <a class="u-link" href={`${SITE.origin}/accesibilidad`}>Accesibilidad</a>
       </div>
     </div>
@@ -66,7 +67,7 @@ const letters = (s: string) => [...s].map((c) => (c === ' ' ? '\u00a0' : c));
     <div class="footer__brand" aria-hidden="true"></div>
 
     <div class="footer__bottom">
-      <span>©2026 Giralabs Estudio de Software S.L.</span>
+      <span>©2027 Giralabs</span>
       <span>Hecho en Sevilla · <span data-clock>--:--</span></span>
       <button class="u-link" type="button" data-top>Volver arriba ↑</button>
     </div>

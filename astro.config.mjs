@@ -13,5 +13,6 @@ export default defineConfig({
   build: { inlineStylesheets: 'auto' },
   // Fetch the next page while the pointer is still on its way to the click
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
-  redirects: Object.fromEntries(vercel.redirects.map((r) => [r.source, r.destination])),
+  // patterns such as /empleo/:slug only mean something to Vercel
+  redirects: Object.fromEntries(vercel.redirects.filter((r) => !r.source.includes(':')).map((r) => [r.source, r.destination])),
 });

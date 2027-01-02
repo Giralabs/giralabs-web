@@ -18,9 +18,11 @@
     { "source": "/privacy", "destination": "/privacidad", "permanent": true },
     { "source": "/accessibility", "destination": "/accesibilidad", "permanent": true },
     { "source": "/project/bipsy", "destination": "/proyectos/bipsy", "permanent": true },
-    { "source": "/careers", "destination": "/empleo", "permanent": true },
-    { "source": "/jobs", "destination": "/empleo", "permanent": true },
-    { "source": "/trabaja-con-nosotros", "destination": "/empleo", "permanent": true },
+    { "source": "/empleo", "destination": "/estudio", "permanent": false },
+    { "source": "/empleo/:slug", "destination": "/estudio", "permanent": false },
+    { "source": "/careers", "destination": "/estudio", "permanent": false },
+    { "source": "/jobs", "destination": "/estudio", "permanent": false },
+    { "source": "/trabaja-con-nosotros", "destination": "/estudio", "permanent": false },
     { "source": "/en", "destination": "/", "permanent": true }
   ]
 }

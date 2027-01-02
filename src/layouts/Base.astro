@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import Arrow from '../components/Arrow.astro';
-import { SITE, NAV } from '../data/site';
+import { SITE, NAV, HIRING } from '../data/site';
 import { siteSchema, breadcrumbs } from '../data/seo';
 
 interface Props {
@@ -112,7 +112,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
           <a href={`mailto:${SITE.email}`}><Arrow dir="e" /> {SITE.email}</a>
           <a href={SITE.phoneHref}><Arrow dir="e" /> {SITE.phone}</a>
           {SITE.socials.map((s) => <a href={s.href} target="_blank" rel="noopener"><Arrow dir="e" /> {s.label}</a>)}
-          <a href="/empleo" aria-current={isActive('/empleo') ? 'page' : undefined}><Arrow dir="e" /> Trabaja con nosotros</a>
+          {HIRING && <a href="/empleo" aria-current={isActive('/empleo') ? 'page' : undefined}><Arrow dir="e" /> Trabaja con nosotros</a>}
         </div>
         <p class="menu__foot"><span>Sevilla, España</span><span data-clock>--:--</span></p>
       </div>
