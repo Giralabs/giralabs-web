@@ -43,11 +43,12 @@ const ROADMAP = [
   { phase: 'Mejora continua', state: 'active', label: 'En marcha', body: 'Nuevas versiones con lo que nos piden los salones y sus clientes.' },
 ];
 
+// One head, one colour and one frame for the four: only the gesture changes.
 const POSES = [
-  { img: 'bip-hello', w: 515, label: 'Saluda', alt: 'Bip saludando con la mano' },
-  { img: 'bip-laughing', w: 439, label: 'Se ríe', alt: 'Bip riendo' },
-  { img: 'bip-pockets', w: 477, label: 'Espera', alt: 'Bip con las manos en los bolsillos' },
-  { img: 'bip-recool', w: 434, label: 'Piensa', alt: 'Bip pensando, con la mano en la barbilla' },
+  { img: 'bip-pose-hello', label: 'Saluda', alt: 'Bip saludando con la mano' },
+  { img: 'bip-pose-laughing', label: 'Se ríe', alt: 'Bip riendo' },
+  { img: 'bip-pose-pockets', label: 'Espera', alt: 'Bip con las manos en los bolsillos' },
+  { img: 'bip-pose-recool', label: 'Piensa', alt: 'Bip pensando, con la mano en la barbilla' },
 ];
 
 const schema = projectSchema('MobileApplication', '/proyectos/bipsy', {
@@ -212,7 +213,7 @@ const schema = projectSchema('MobileApplication', '/proyectos/bipsy', {
         <div class="bip__stage">
           <span class="bip__floor" aria-hidden="true"></span>
           {POSES.map((p, i) => (
-            <img class:list={['pose', i === 0 && 'is-on']} src={`/img/bipsy/${p.img}.webp`} alt={p.alt} width={p.w} height="900" loading="lazy" data-pose aria-hidden={i === 0 ? undefined : 'true'} />
+            <img class:list={['pose', i === 0 && 'is-on']} src={`/img/bipsy/${p.img}.webp`} alt={p.alt} width="747" height="1200" loading="lazy" data-pose aria-hidden={i === 0 ? undefined : 'true'} />
           ))}
         </div>
         <div class="bip__picks" role="group" aria-label="Gestos de Bip">
