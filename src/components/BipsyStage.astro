@@ -333,23 +333,37 @@ import { BIPSY } from '../data/site';
   .bp__bubble {
     position: absolute;
     z-index: 2;
-    left: 6%;
-    bottom: calc(100% + 0.4rem);
+    /* The tail ends on the tip of Bip's leaf: 53% across and 4.6% down the picture */
+    --tail: 2.6rem;
+    left: calc(53% - var(--tail));
+    bottom: calc(95.4% + 10px);
     padding: 0.7rem 1rem;
-    border-radius: 18px 18px 18px 4px;
+    border-radius: 18px;
     background: #13231b;
     color: #e3f1ea;
     font-size: 0.85rem;
     font-weight: 500;
     white-space: nowrap;
     box-shadow: 0 16px 30px -16px rgba(0, 0, 0, 0.5);
+    transform-origin: var(--tail) 100%;
     animation: bubbleIdle 4s ease-in-out infinite;
+  }
+  .bp__bubble::after {
+    content: '';
+    position: absolute;
+    left: var(--tail);
+    top: calc(100% - 1px);
+    width: 18px;
+    height: 10px;
+    margin-left: -9px;
+    background: inherit;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
   }
   .bp__bubble.is-pop {
     animation: bubblePop 0.6s var(--ease), bubbleIdle 4s ease-in-out 0.6s infinite;
   }
   @keyframes bubbleIdle {
-    50% { transform: translateY(-5px); }
+    50% { transform: translateY(-3px); }
   }
   @keyframes bubblePop {
     0% { transform: scale(0.6); opacity: 0; }
@@ -379,7 +393,7 @@ import { BIPSY } from '../data/site';
       left: -2%;
     }
     .bp__bubble {
-      left: 12%;
+      --tail: 1.8rem;
       font-size: 0.75rem;
     }
     .bp__stage {
